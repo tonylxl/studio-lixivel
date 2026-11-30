@@ -1,0 +1,36 @@
+---
+titre: Salon
+ville: Paris
+annee: 2026
+cover: /images/STUDIO LIXIVEL | Rectangle Room 2.png
+coverAlt: >-
+  Un salon chic et contemporain aux accents rétro, où les boiseries sombres, les
+  matières chaleureuses et les touches chromées se mêlent à un éclairage tamisé
+  pour créer une atmosphère élégante et intim
+surface: 15 m2
+formule: "Prestation agencement et décoration à distance "
+duree: 3 mois
+budget: 5 000 €
+brief: >-
+  Le client souhaitait créer un salon chic et élégant, tout en optimisant
+  l’agencement pour profiter pleinement de chaque espace. L’objectif était
+  d’imaginer un intérieur à la fois fonctionnel, confortable et raffiné, avec
+  une ambiance chaleureuse, des matériaux soigneusement choisis et une touche
+  contemporaine aux accents rétro.
+avant:
+  image: /images/IMG_2950.JPG
+apres:
+  image: /images/fhh.png
+videoAvant: >-
+  /images/2026-08-30 validation décoration Proposition 1 florian
+  2-Anonyme-20260830-125625.mp4
+plan: /images/2D après Projet  - Antoine -OJIBE Florian.png
+galerie:
+  - image: /images/jdkjjk.png
+  - image: /images/-OJIBE Florian.png
+  - image: /images/STUDIO LIXIVEL | Rectangle Room 2.png
+  - image: /images/Projet  - Antoine -OJIBE Florian.png
+avis:
+  texte: Magnifique !
+  contexte: "Salon 15 m2 Paris "
+---
