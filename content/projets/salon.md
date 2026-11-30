@@ -18,9 +18,9 @@ brief: >-
   une ambiance chaleureuse, des matériaux soigneusement choisis et une touche
   contemporaine aux accents rétro.
 avant:
-  image: /images/IMG_2950.JPG
+  image: /images/IMG_2949.JPG
 apres:
-  image: /images/fhh.png
+  image: /images/jdkjjk.png
 videoAvant: >-
   /images/2026-08-30 validation décoration Proposition 1 florian
   2-Anonyme-20260830-125625.mp4
