@@ -17,6 +17,12 @@ brief: >-
   d’imaginer un intérieur à la fois fonctionnel, confortable et raffiné, avec
   une ambiance chaleureuse, des matériaux soigneusement choisis et une touche
   contemporaine aux accents rétro.
+contraintes:
+  - >-
+    Pièce assez petite pour une salle, salon. Donc pour agrandir visuellement
+    l’espace et lui apporter davantage de profondeur, nous avons intégré un
+    grand miroir sur le mur face au salon. Un jeu de reflets qui accentue la
+    sensation de volume.
 avant:
   image: /images/IMG_2949.JPG
 apres:
@@ -28,6 +34,10 @@ plan: /images/2D après Projet  - Antoine -OJIBE Florian.png
 galerie:
   - image: /images/jdkjjk.png
   - image: /images/-OJIBE Florian.png
+    alt: >-
+      Un salon élégant et intimiste, où les teintes profondes, les boiseries
+      sombres et le mobilier aux formes arrondies créent une atmosphère
+      chaleureuse et raffinée.
   - image: /images/Projet  - Antoine -OJIBE Florian.png
 avis:
   texte: Magnifique !
