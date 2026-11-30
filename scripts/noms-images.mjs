@@ -51,6 +51,15 @@ if (renommages.length) {
       // Même nom écrit avec des accents composés (Mac) ou précomposés, et sous forme encodée dans une URL.
       for (const forme of new Set([a, a.normalize("NFC"), a.normalize("NFD")])) {
         txt = txt.split(forme).join(n).split(encodeURI(forme)).join(n);
+        // Nom long coupé sur plusieurs lignes par Pages CMS (YAML « >- ») : chaque espace du nom
+        // peut y être devenu un retour à la ligne suivi d'une indentation.
+        if (forme.includes(" ")) {
+          const motif = forme
+            .split(/( +)/)
+            .map((m) => (m.trim() ? m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : `(?:[ \\t]*\\n[ \\t]*| {${m.length}})`))
+            .join("");
+          txt = txt.replace(new RegExp(motif, "g"), n);
+        }
       }
     }
     if (txt !== avant) fs.writeFileSync(f, txt);
