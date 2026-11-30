@@ -1,5 +1,5 @@
 ---
-titre: Salon
+titre: "Salle, Salon "
 ville: Paris
 annee: 2026
 cover: /images/STUDIO LIXIVEL | Rectangle Room 2.png
@@ -32,5 +32,5 @@ galerie:
   - image: /images/Projet  - Antoine -OJIBE Florian.png
 avis:
   texte: Magnifique !
-  contexte: "Salon 15 m2 Paris "
+  contexte: "Salle, Salon 15 m2 Paris "
 ---
