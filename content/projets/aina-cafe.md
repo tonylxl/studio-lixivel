@@ -59,10 +59,6 @@ galerie:
     alt: >-
       Coin coworking avec comptoir en bois festonné, tabourets hauts et
       ordinateur portable
-  - image: /images/4 DOSSIER CAFÉ- AINA.png
-    alt: >-
-      Couloir de l’espace beauté avec portes coulissantes vers les cabines de
-      soin et appliques murales
   - image: /images/AINA - Café-espace coiffure & ongle -20260320-111735.jpg
     alt: >-
       Bar à ongles avec table en bois, fauteuils crème arrondis, lampes de
