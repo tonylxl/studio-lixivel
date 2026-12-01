@@ -55,10 +55,6 @@ galerie:
     alt: >-
       Espace lounge en noyer avec fauteuils bouclette crème et boutique de
       vêtements dans une niche
-  - image: /images/3 DOSSIER CAFÉ- AINA.png
-    alt: >-
-      Coin coworking avec comptoir en bois festonné, tabourets hauts et
-      ordinateur portable
   - image: /images/AINA - Café-café-20260505-115257.jpg
     alt: >-
       Espace enfants et photobooth sous une arche blanche, tabourets hauts en
