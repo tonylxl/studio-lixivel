@@ -73,7 +73,6 @@ galerie:
       bois devant une table haute
   - image: /images/2 DOSSIER CAFÉ- AINA.png
   - image: /images/DOSSIER CAFÉ- AINA.png
-  - image: /images/4 DOSSIER CAFÉ- AINA.png
 avis:
   contexte: "Cooffee shop, coworking beauté - Serris 77 "
 ---
