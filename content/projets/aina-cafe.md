@@ -32,6 +32,7 @@ apres:
     les touches colorées donnent vie à un lieu convivial et élégant, pensé pour
     la détente et le partage.
 planInitial: /images/PHOTO-2025-11-28-11-20-00 2.jpg
+planAvant: /images/Plan West Park Showrooms RDC C004.jpg
 galerie:
   - image: /images/Rectangle Room 2-café-20260114-221338.jpg
     alt: >-
