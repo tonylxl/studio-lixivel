@@ -55,11 +55,11 @@ galerie:
     alt: >-
       Espace lounge en noyer avec fauteuils bouclette crème et boutique de
       vêtements dans une niche
-  - image: /images/AINA - Café-cooworking-20260319-113043.jpg
+  - image: /images/3 DOSSIER CAFÉ- AINA.png
     alt: >-
       Coin coworking avec comptoir en bois festonné, tabourets hauts et
       ordinateur portable
-  - image: /images/AINA - Café-espace coiffure & ongle -20260320-112330.jpg
+  - image: /images/4 DOSSIER CAFÉ- AINA.png
     alt: >-
       Couloir de l’espace beauté avec portes coulissantes vers les cabines de
       soin et appliques murales
@@ -71,6 +71,9 @@ galerie:
     alt: >-
       Espace enfants et photobooth sous une arche blanche, tabourets hauts en
       bois devant une table haute
+  - image: /images/2 DOSSIER CAFÉ- AINA.png
+  - image: /images/DOSSIER CAFÉ- AINA.png
+  - image: /images/4 DOSSIER CAFÉ- AINA.png
 avis:
   contexte: "Cooffee shop, coworking beauté - Serris 77 "
 ---
