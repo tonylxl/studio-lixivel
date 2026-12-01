@@ -59,14 +59,14 @@ galerie:
     alt: >-
       Coin coworking avec comptoir en bois festonné, tabourets hauts et
       ordinateur portable
-  - image: /images/AINA - Café-espace coiffure & ongle -20260320-111735.jpg
-    alt: >-
-      Bar à ongles avec table en bois, fauteuils crème arrondis, lampes de
-      manucure et rangée de vernis
   - image: /images/AINA - Café-café-20260505-115257.jpg
     alt: >-
       Espace enfants et photobooth sous une arche blanche, tabourets hauts en
       bois devant une table haute
+  - image: /images/AINA - Café-espace coiffure & ongle -20260320-111735.jpg
+    alt: >-
+      Bar à ongles avec table en bois, fauteuils crème arrondis, lampes de
+      manucure et rangée de vernis
   - image: /images/2 DOSSIER CAFÉ- AINA.png
   - image: /images/DOSSIER CAFÉ- AINA.png
 avis:
