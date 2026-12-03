@@ -3,7 +3,7 @@ titre: Narcisse coiffure
 sousTitre: salon de coiffure
 ville: Lyon
 annee: 1994
-ordre: -5
+ordre: -4
 cover: /images/Image 03-12-2026 à 12.55.jpg
 coverAlt: >-
   Vue d’un salon de coiffure lumineux, avec un comptoir d’accueil arrondi en
