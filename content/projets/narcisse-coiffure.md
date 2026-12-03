@@ -34,6 +34,6 @@ galerie:
   - image: /images/Déco Fin 2DOSSSIER-NARCISSE.png
   - image: /images/Image 03-12-2026 à 13.12.PNG
   - image: /images/Image 03-12-2026 à 12.46.png
-  - image: /images/FIN 5 DOSSSIER-NARCISSE.png
   - image: /images/Image 03-12-2026 à 13.16.PNG
+  - image: /images/FIN 5 DOSSSIER-NARCISSE.png
 ---
