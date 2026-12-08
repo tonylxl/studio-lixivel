@@ -17,6 +17,10 @@ brief: >-
   cuisine dans la pièce de vie et en créant des rangements fonctionnels. Le tout
   dans une ambiance chic et chaleureuse, avec des matériaux et des aménagements
   soigneusement sélectionnés pour allier élégance et confort.
+avant:
+  image: /images/IMG_2432.jpg
+apres:
+  image: /images/PHOTO-2026-09-29-15-01-58 2 copie.jpg
 videoAvant: /images/farrah.mp4
 planAvant: /images/PHOTO-2026-03-09-11-13-29.jpg
 plan: /images/FARRAH - APPARTEMENT.png
