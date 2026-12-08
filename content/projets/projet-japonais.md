@@ -31,7 +31,7 @@ apres:
     chaleureux, les lignes épurées et les rangements intégrés créent une
     atmosphère douce et apaisante.
 videoAvant: /images/VIDEO 2.MOV
-planAvant: /images/IMG_4107.jpeg
+planAvant: /images/IMG_4107 copie.jpg
 plan: /images/Capture d’écran 2026-08-26 à 15.32.13.png
 galerie:
   - image: /images/Rectangle Room 2-Pièce de vie-20260829-233558.jpg
