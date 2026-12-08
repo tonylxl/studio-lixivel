@@ -1,6 +1,6 @@
 ---
 titre: Studio
-sousTitre: "Pour location "
+sousTitre: Pour location haut de gamme
 ville: Paris
 annee: 2026
 ordre: 4
