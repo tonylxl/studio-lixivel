@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/noms-images.mjs",
-    "build": "next build",
+    "build": "next build && node scripts/images-export.mjs",
     "start": "next start",
     "lint": "next lint",
     "images": "node scripts/optimiser-images.mjs"
@@ -22,6 +22,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "sharp": "^0.35.5",
     "typescript": "^5.6.0"
   }
 }

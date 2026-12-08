@@ -1,0 +1,14 @@
+# En-têtes HTTP, lus par Cloudflare Pages.
+
+# Adresses techniques de Cloudflare (studio-lixivel.pages.dev et ses aperçus de branche) :
+# jamais indexées, pour éviter le contenu en double avec studiolixivel.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Fichiers dont le nom change à chaque version : cache navigateur d’un an.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images redimensionnées au build : le nom ne change pas quand la photo change, cache plus court.
+/_img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

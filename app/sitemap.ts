@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getArticles, getProjets, getVilles } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/services", "/projets", "/le-studio", "/blog", "/guides", "/faq", "/contact", "/architecte-interieur"].map((p) => ({
     url: `${SITE.url}${p}`,

@@ -1,0 +1,36 @@
+# Redirections permanentes (301), lues par Cloudflare Pages. Ancienne place : next.config.mjs (redirects).
+# Format : ancienne-adresse  nouvelle-adresse  301. La première règle qui correspond l’emporte.
+# Les adresses de l’ancien WordPress finissaient par « / » : les deux formes sont listées.
+
+# Journal devenu Blog (10 oct. 2026)
+/journal            /blog         301
+/journal/           /blog         301
+/journal/*          /blog/:splat  301
+
+# Hub Ressources : /ressources n’est pas une page (articles sur /blog, guides sur /guides)
+/ressources         /blog         301
+/ressources/        /blog         301
+
+# Ancien site WordPress (OVH), relevé dans son sitemap le 10 oct. 2026 (docs/anciennes-urls-wordpress.txt)
+/a-propos               /le-studio                    301
+/a-propos/              /le-studio                    301
+/realisations           /projets                      301
+/realisations/          /projets                      301
+/debuter-votre-projet   /contact?source=ancien-site   301
+/debuter-votre-projet/  /contact?source=ancien-site   301
+/thank-you-page         /contact                      301
+/thank-you-page/        /contact                      301
+
+# Plus de boutique (carte cadeau supprimée) : vers les formules. /cgv a sa propre page.
+/shop                   /services   301
+/shop/                  /services   301
+/panier                 /services   301
+/panier/                /services   301
+/commande               /services   301
+/commande/              /services   301
+/produit/*              /services   301
+/categorie-produit/*    /services   301
+
+# Projets : vers la page Projets (à affiner projet par projet une fois les anciens projets repris)
+/portfolio_new/*        /projets    301
+/categorie_portfolio/*  /projets    301

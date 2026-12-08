@@ -1,9 +1,11 @@
 /**
- * Le site n'est indexable que sur le vrai domaine : en production Vercel ET avec NEXT_PUBLIC_SITE_URL renseigné.
- * Tant que l'ancien site tourne sur le domaine, l'adresse .vercel.app reste invisible pour Google (pas de contenu en double).
- * Migration vers Cloudflare : remplacer VERCEL_ENV par la variable équivalente (CF_PAGES_BRANCH === "main").
+ * Le site n'est indexable que sur le vrai domaine : build de production ET NEXT_PUBLIC_SITE_URL renseigné.
+ * Production = branche main sur Cloudflare Pages (CF_PAGES_BRANCH), ou production sur Vercel (adresse de test,
+ * en attendant la bascule). Tant que l'ancien site tourne sur le domaine, les adresses techniques restent
+ * invisibles pour Google (pas de contenu en double). L'adresse .pages.dev reçoit en plus un noindex (public/_headers).
  */
-export const INDEXABLE = process.env.VERCEL_ENV === "production" && Boolean(process.env.NEXT_PUBLIC_SITE_URL);
+const PRODUCTION = process.env.CF_PAGES_BRANCH ? process.env.CF_PAGES_BRANCH === "main" : process.env.VERCEL_ENV === "production";
+export const INDEXABLE = PRODUCTION && Boolean(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const SITE = {
   name: "Studio Lixivel",

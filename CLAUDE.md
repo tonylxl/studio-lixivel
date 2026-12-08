@@ -14,6 +14,7 @@ Site de **Studio Lixivel**, studio d’architecture intérieure de **Cindy** (s�
 - Next.js (App Router) + React 19 + TypeScript, CSS Modules + `app/globals.css` (tokens en variables CSS), pas de Tailwind.
 - `motion` (ex-Framer Motion) pour les animations, `gray-matter` + `marked` pour le Markdown.
 - Police : Schibsted Grotesk via `next/font/google`.
+- **Export statique** (`output: "export"`) pour Cloudflare Pages : pas de route serveur ni de `searchParams` côté serveur ; les routes `robots`, `sitemap`, `llms.txt` sont en `force-static`.
 
 ## Arborescence
 
@@ -63,10 +64,10 @@ Site de **Studio Lixivel**, studio d’architecture intérieure de **Cindy** (s�
 
 - [x] **Premier build** et corrections (`npm run build`), vérification visuelle desktop (1440) et mobile (390).
 - [x] Vérification visuelle tablette (768 et 1024, 10 oct. 2026) : corrigés le bloc « À la une » du blog, les logos presse sur une ligne, la galerie Projets en 2 colonnes, le tarif des formules sans retour à la ligne.
-- [x] Projet Vercel `studio-lixivel` relié au repo (10 oct. 2026) : https://studio-lixivel.vercel.app, déploiement à chaque push. L’identifiant Tally `obr965` est écrit dans `TallyEmbed.tsx` (plus besoin de variable). Le site est en **noindex** tant que `NEXT_PUBLIC_SITE_URL` n’est pas renseigné dans Vercel (`INDEXABLE`, `lib/site.ts`) : à renseigner le jour de la bascule du domaine, en même temps que les redirections 301 ; supprimer le doublon `tonylxl-studio-lixivel`. **Hébergement définitif : Cloudflare Pages (gratuit, usage commercial autorisé), décision du 10 oct. 2026** ; Vercel Hobby (non commercial) ne sert que d’adresse de test. Migration à faire **avant** de brancher studiolixivel.com (export statique, `_redirects`, images optimisées au build, DNS gérés par Cloudflare, domaine et emails restent chez OVH). D’ici là, rien de propre à Vercel : pas de Vercel Analytics, pas de fonctions Vercel (lot 2 → Cloudflare Pages Functions).
+- [x] Projet Vercel `studio-lixivel` relié au repo (10 oct. 2026) : https://studio-lixivel.vercel.app, déploiement à chaque push. L’identifiant Tally `obr965` est écrit dans `TallyEmbed.tsx` (plus besoin de variable). Le site est en **noindex** tant que `NEXT_PUBLIC_SITE_URL` n’est pas renseigné dans Vercel (`INDEXABLE`, `lib/site.ts`) : à renseigner le jour de la bascule du domaine, en même temps que les redirections 301 ; supprimer le doublon `tonylxl-studio-lixivel`. **Hébergement définitif : Cloudflare Pages (gratuit, usage commercial autorisé), décision du 10 oct. 2026** ; Vercel Hobby (non commercial) ne sert que d’adresse de test. **Code adapté le 8 déc. 2026** (export statique `out/`, images WebP générées au build par `scripts/images-export.mjs` + `lib/image-loader.ts`, redirections dans `public/_redirects`, en-têtes dans `public/_headers`, `INDEXABLE` basé sur `CF_PAGES_BRANCH`) ; marche à suivre (création du projet Pages, bascule DNS sans perdre les emails OVH) dans `docs/mise-en-ligne.md`. Plus de `redirects()` dans `next.config.mjs` : toute nouvelle redirection va dans `public/_redirects`. Rien de propre à Vercel : pas de Vercel Analytics, pas de fonctions Vercel (lot 2 → Cloudflare Pages Functions). Fichiers de `public/` limités à 25 Mo (vidéos).
 - [ ] Tester Pages CMS (app.pagescms.org) : vérifier que le champ `body` en rich-text s’affiche bien (intertitres, citation → encadré, `[[produits]]`).
 - [ ] Contenus inventés à valider avec Cindy : réponses FAQ, 3 avis sur 4 (seul Matthieu est réel), texte « L’histoire », chiffres, fiche projet « Studio 30 m² », villes/années des projets, 6 articles d’exemple du journal, liens presse (actuellement `#`), comptes Instagram/TikTok.
-- [ ] Mentions légales : nom, adresse, SIRET (champs entre crochets).
+- [x] Mentions légales : nom, adresse, SIRET renseignés.
 - [ ] Remplacer les photos provisoires par les vraies photos de Cindy, logo.
 - [ ] Domaine (ancien domaine repris), redirections 301 depuis l’ancien site, analytics, Google Search Console (envoyer le sitemap).
 - [ ] Pages villes : faire relire les textes par Cindy, ajouter des villes au fur et à mesure.
