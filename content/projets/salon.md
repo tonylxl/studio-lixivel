@@ -27,9 +27,8 @@ avant:
   image: /images/IMG_2949.JPG
 apres:
   image: /images/jdkjjk.png
-videoAvant: >-
-  /images/2026-08-30 validation décoration Proposition 1 florian
-  2-Anonyme-20260830-125625.mp4
+videoAvant: /images/1787972331.918175share.mov
+planAvant: /images/Plan architectural minimaliste coté.png
 plan: /images/2D après Projet  - Antoine -OJIBE Florian.png
 galerie:
   - image: /images/jdkjjk.png
