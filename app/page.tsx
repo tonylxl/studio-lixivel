@@ -143,11 +143,15 @@ export default function Home() {
             {FORMULES.map((f, i) => (
               <Reveal as="li" key={f.slug} delay={i * 0.06} className={styles.service}>
                 <Link href={`/services#${f.slug}`} className={styles.serviceLink}>
-                  <div className={`media ${styles.serviceMedia}`} data-illu={f.illustration || undefined}>
+                  <div
+                    className={`media ${styles.serviceMedia}`}
+                    data-illu={f.illustration || undefined}
+                    data-plan={f.slug === "conseils" || undefined}
+                  >
                     {f.illustration ? (
-                      <Image src={f.image} alt="" width={200} height={250} className={styles.serviceIllu} />
+                      <Image src={f.image} alt={f.imageAlt} width={200} height={250} className={styles.serviceIllu} />
                     ) : (
-                      <Image src={f.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
+                      <Image src={f.image} alt={f.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                     )}
                   </div>
                   <p className="t-surtitre c-accent">
@@ -177,7 +181,12 @@ export default function Home() {
             </figure>
             <figure>
               <ScrollZoom className={styles.studioImg}>
-                <Image src="/images/plan.jpg" alt="Plan 2D d’un appartement" fill sizes="(max-width: 760px) 100vw, 50vw" />
+                <Image
+                  src="/images/salon-cheminee-arche.webp"
+                  alt="Visuel 3D d’un salon conçu par le studio : cheminée sous une arche, niches éclairées et canapé arrondi en bouclette"
+                  fill
+                  sizes="(max-width: 760px) 100vw, 50vw"
+                />
               </ScrollZoom>
               <figcaption className="t-carte">Plans &amp; visuels 3D</figcaption>
             </figure>

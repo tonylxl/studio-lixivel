@@ -3,7 +3,7 @@ titre: "AINA café "
 sousTitre: "coffee shop, coworking beauté dédies aux professionnels  "
 ville: SERRIS 77
 annee: 2026
-ordre: 2
+ordre: 3
 cover: /images/AINA - Café-café-20260324-000645.jpg
 coverAlt: >-
   Un café au design contemporain et chaleureux, où le bois naturel, les lignes

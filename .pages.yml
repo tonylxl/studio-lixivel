@@ -395,6 +395,11 @@ content:
           - { name: noteTarif, label: Précision sous l’estimation du simulateur, type: string }
           - { name: modifs, label: Modifications, type: string }
           - { name: image, label: Image, type: image }
+          - name: imageAlt
+            label: Description de l’image
+            type: string
+            options: { maxlength: 160 }
+            description: "Décris ce qu’on voit sur l’image en une phrase, pour Google et les personnes malvoyantes. Ex. Salle à manger aux murs boisés avec une table en pierre."
           - { name: illustration, label: "L’image est une illustration (fond coloré)", type: boolean }
       - name: comparatif
         label: Tableau comparatif (page Services)

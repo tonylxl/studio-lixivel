@@ -104,7 +104,7 @@ export default function FormulesOnglets({ formules }: { formules: Formule[] }) {
           >
             <Image
               src={f.image}
-              alt=""
+              alt={f.imageAlt}
               fill
               sizes="(max-width: 760px) 100vw, 45vw"
               priority={f.slug === PAR_DEFAUT}
