@@ -20,6 +20,7 @@ import { AVIS } from "@/data/avis";
 import { JsonLd, faqJsonLd } from "@/lib/seo";
 import { getProjets } from "@/lib/content";
 import { QUALITE_PHOTO, SITE } from "@/lib/site";
+import { INSTAGRAM } from "@/data/instagram";
 import styles from "./home.module.css";
 
 /**
@@ -35,13 +36,6 @@ const PRESSE = [
   { nom: "Maison & Jardin", logo: "/images/presse/maison-jardin.png", ratio: 2.31, poids: 1.1 },
 ];
 
-const INSTA = [
-  { type: "Reel", titre: "Pièce de vie de 50 m² : neutre ou couleur ?", image: "/images/chambre.jpg" },
-  { type: "Post", titre: "Studio 30 m² : le plan avant les travaux", image: "/images/plan.jpg" },
-  { type: "Reel", titre: "Un bureau caché dans 30 m²", image: "/images/bureau.jpg" },
-  { type: "Post", titre: "Quelle couleur pour ma table basse ?", image: null },
-  { type: "Reel", titre: "Avant / après : studio 30 m²", image: "/images/bureau-nb.jpg" },
-];
 
 export default function Home() {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
@@ -244,18 +238,18 @@ export default function Home() {
             </a>
           </SectionHead>
           <ul className={styles.instaList}>
-            {INSTA.map((post) => (
-              <li key={post.titre}>
-                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={styles.instaCard}>
+            {INSTAGRAM.map((post) => (
+              <li key={post.id}>
+                <a href={post.lien} target="_blank" rel="noopener noreferrer" className={styles.instaCard}>
                   <div className={`media media--l ${styles.instaMedia}`} data-illu={!post.image || undefined}>
                     {post.image ? (
-                      <Image src={post.image} alt="" fill sizes="(max-width: 640px) 240px, 20vw" />
+                      <Image src={post.image} alt={post.alt} fill sizes="(max-width: 640px) 240px, 20vw" />
                     ) : (
                       <Image src="/images/lampe.png" alt="" width={140} height={175} className={styles.instaIllu} />
                     )}
                     <span className={`tag ${styles.instaTag}`}>{post.type}</span>
                   </div>
-                  <p className={`t-petit ${styles.instaLegende}`}>{post.titre}</p>
+                  <p className={`t-petit ${styles.instaLegende}`}>{post.legende}</p>
                 </a>
               </li>
             ))}

@@ -1,0 +1,10 @@
+{
+  "maj": null,
+  "publications": [
+    { "id": "provisoire-1", "type": "Reel", "legende": "Pièce de vie de 50 m² : neutre ou couleur ?", "lien": "https://www.instagram.com/studiolixivel/", "image": "/images/chambre.jpg", "alt": "" },
+    { "id": "provisoire-2", "type": "Post", "legende": "Studio 30 m² : le plan avant les travaux", "lien": "https://www.instagram.com/studiolixivel/", "image": "/images/plan.jpg", "alt": "" },
+    { "id": "provisoire-3", "type": "Reel", "legende": "Un bureau caché dans 30 m²", "lien": "https://www.instagram.com/studiolixivel/", "image": "/images/bureau.jpg", "alt": "" },
+    { "id": "provisoire-4", "type": "Post", "legende": "Quelle couleur pour ma table basse ?", "lien": "https://www.instagram.com/studiolixivel/", "image": null, "alt": "" },
+    { "id": "provisoire-5", "type": "Reel", "legende": "Avant / après : studio 30 m²", "lien": "https://www.instagram.com/studiolixivel/", "image": "/images/bureau-nb.jpg", "alt": "" }
+  ]
+}

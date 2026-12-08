@@ -1,0 +1,68 @@
+# Fil Instagram de l'accueil : récupère chaque jour les dernières publications de @studiolixivel
+# (scripts/instagram/maj-fil.mjs) et commit le résultat s'il a changé. Le commit déclenche la mise en ligne.
+# Secrets du dépôt (Settings → Secrets and variables → Actions) :
+#   INSTAGRAM_TOKEN : jeton longue durée de l'API Instagram (voir docs/instagram.md).
+#   GH_PAT (facultatif) : jeton GitHub qui peut modifier les secrets, pour enregistrer le jeton Instagram prolongé.
+name: Fil Instagram
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # chaque jour vers 6 h–7 h (heure de Paris)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      # Le jeton expire au bout de 60 jours sans renouvellement : on le prolonge chaque lundi.
+      - name: Prolonger le jeton Instagram
+        id: jeton
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$INSTAGRAM_TOKEN" ]; then echo "::notice::Secret INSTAGRAM_TOKEN absent : fil non mis à jour (voir docs/instagram.md)."; exit 0; fi
+          if [ "$(date -u +%u)" != "1" ] && [ "${{ github.event_name }}" = "schedule" ]; then exit 0; fi
+          NOUVEAU=$(node scripts/instagram/maj-fil.mjs --rafraichir)
+          echo "::add-mask::$NOUVEAU"
+          if [ "$NOUVEAU" != "$INSTAGRAM_TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              printf '%s' "$NOUVEAU" | gh secret set INSTAGRAM_TOKEN --repo "${{ github.repository }}"
+              echo "Nouveau jeton enregistré dans les secrets."
+            else
+              echo "::warning::Instagram a renvoyé un nouveau jeton, mais GH_PAT est absent : remplacer INSTAGRAM_TOKEN à la main avant 60 jours."
+            fi
+          fi
+
+      - name: Mettre à jour le fil
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: |
+          if [ -z "$INSTAGRAM_TOKEN" ]; then exit 0; fi
+          node scripts/instagram/maj-fil.mjs
+
+      - name: Enregistrer
+        run: |
+          git add content/donnees/instagram.json public/images/instagram
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "Fil Instagram (automatique)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fil Instagram : dernières publications"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
