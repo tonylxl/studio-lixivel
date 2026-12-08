@@ -22,7 +22,7 @@ brief: >-
 contraintes:
   - "un poteau porteur au milieu du local "
 avant:
-  image: /images/Avant Travaux 2.png
+  image: /images/Avant Travaux 2 copie.jpg
 apres:
   image: /images/Déco FIN DOSSSIER-NARCISSE copie.jpg
 videoAvant: /images/1341102590880162.mov
