@@ -26,7 +26,7 @@ avant:
 apres:
   image: /images/Déco FIN DOSSSIER-NARCISSE copie.jpg
 videoAvant: /images/1341102590880162.mov
-planAvant: /images/IMG_6625 copie.jpg
+planAvant: /images/Plan architectural coté en noir et blanc.png
 plan: /images/2025-12-12 nouvelle agencement .jpg
 galerie:
   - image: /images/Image 03-12-2026 à 12.55.jpg
