@@ -18,7 +18,7 @@ brief: >-
   dans une ambiance chic et chaleureuse, avec des matériaux et des aménagements
   soigneusement sélectionnés pour allier élégance et confort.
 avant:
-  image: /images/IMG_2432.jpg
+  image: /images/IMG_2432 copie.jpg
 apres:
   image: /images/PHOTO-2026-09-29-15-01-58 2 copie.jpg
 videoAvant: /images/farrah.mp4
