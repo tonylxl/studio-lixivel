@@ -30,7 +30,7 @@ apres:
     Un espace entièrement repensé dans un esprit japonais, où le bois
     chaleureux, les lignes épurées et les rangements intégrés créent une
     atmosphère douce et apaisante.
-planInitial: /images/IMG_4098.jpeg
+videoAvant: /images/VIDEO 2.MOV
 planAvant: /images/IMG_4107.jpeg
 plan: /images/Capture d’écran 2026-08-26 à 15.32.13.png
 galerie:
