@@ -13,6 +13,8 @@ export type Formule = {
   delai: string;
   tarif: string;
   image: string;
+  /** Texte alternatif de l’image (décrit la photo pour Google et les lecteurs d’écran). */
+  imageAlt: string;
   illustration?: boolean;
   /** Tarif de base en €/m² pour le simulateur (« à partir de »). null = forfait minimum. */
   prix: number | null;
@@ -44,6 +46,7 @@ export const FORMULES: Formule[] = donnees.formules.map((f) => ({
   delai: f.delai,
   tarif: f.tarif,
   image: f.image,
+  imageAlt: "imageAlt" in f && f.imageAlt ? String(f.imageAlt) : "",
   illustration: "illustration" in f ? Boolean(f.illustration) : undefined,
   prix: nombre(f.prixM2),
   minimum: nombre(f.minimum) ?? undefined,

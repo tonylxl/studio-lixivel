@@ -154,6 +154,15 @@
   background: var(--fond-lin);
 }
 
+/* Plan 2D (formule Conseils) : affiché en entier, sur un fond proche du sien. */
+.serviceMedia[data-plan] {
+  background: #f5f6f6;
+}
+
+.serviceMedia[data-plan] img {
+  object-fit: contain;
+}
+
 .serviceIllu {
   width: 200px;
   height: auto;

@@ -3,7 +3,7 @@ titre: Studio
 sousTitre: "Pour location "
 ville: Paris
 annee: 2026
-ordre: 4
+ordre: 2
 cover: /images/PHOTO-2026-09-29-15-01-58 3.jpg
 coverAlt: salon
 surface: 26 m2

@@ -23,7 +23,8 @@
       ],
       "delai": "1 mois",
       "tarif": "À partir de 35 €/m²",
-      "image": "/images/plan.jpg",
+      "image": "/images/services/plan-2d-studio-reamenage.webp",
+      "imageAlt": "Plan 2D d’un studio réaménagé par le studio : cuisine, salle de bain et coin nuit séparés",
       "modifs": "Plusieurs ajustements possibles avant validation",
       "prixM2": 35,
       "minimum": null
@@ -79,7 +80,8 @@
       ],
       "delai": "1 mois pour l’agencement, puis 1 à 6 mois pour la décoration",
       "tarif": "À partir de 55 €/m²",
-      "image": "/images/chambre.jpg",
+      "image": "/images/services/studio-verriere-cannelee.webp",
+      "imageAlt": "Visuel 3D d’un studio décoré : canapé en bouclette, cuisine en bois et chambre derrière une verrière en verre cannelé",
       "modifs": "Plusieurs ajustements possibles avant validation de chaque étape",
       "prixM2": 55,
       "minimum": null
@@ -139,8 +141,8 @@
       ],
       "delai": "1 mois de conception, puis 1 à 8 mois selon le projet",
       "tarif": "À partir de 90 €/m²",
-      "image": "/images/lampe.png",
-      "illustration": true,
+      "image": "/images/services/salle-a-manger-boiseries.webp",
+      "imageAlt": "Visuel 3D d’une salle à manger aux murs boisés, table en pierre, chaises bouclette et suspension à globes",
       "modifs": "Plusieurs ajustements possibles avant validation de chaque étape",
       "prixM2": 90,
       "minimum": null
@@ -216,7 +218,8 @@
       ],
       "delai": "1 mois de conception, puis 1 à 12 mois selon le projet",
       "tarif": "Sur devis",
-      "image": "/images/bureau-nb.jpg",
+      "image": "/images/services/salle-a-manger-ilot-bordeaux.webp",
+      "imageAlt": "Visuel 3D d’une pièce de vie rénovée : îlot en carrelage bordeaux, boiseries, parquet en point de Hongrie et fauteuils vert olive",
       "modifs": "Plusieurs ajustements possibles avant validation de chaque étape",
       "prixM2": null,
       "minimum": null
