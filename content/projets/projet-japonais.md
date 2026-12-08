@@ -13,9 +13,9 @@ formule: "Prestation semi complète "
 duree: 5 mois, dont 3 mois de travaux.
 budget: 35 000 / 40 000 € travaux et mobiliers
 brief: >-
-  Loïc souhaitait transformer un espace en studio destiné à la location courte
-  durée, en créant une ambiance japonaise chaleureuse et apaisante, pour offrir
-  aux voyageurs une expérience unique et dépaysante.
+  Le client souhaitait transformer un espace en studio destiné à la location
+  courte durée, en créant une ambiance japonaise chaleureuse et apaisante, pour
+  offrir aux voyageurs une expérience unique et dépaysante.
 contraintes:
   - "salle de bain trop présente et positionnée au centre du studio. "
   - "studio sous comble "
@@ -64,4 +64,6 @@ galerie:
     alt: >-
       Couloir avec pas japonais au sol, bonsaï devant une fenêtre en shoji et
       cloison en briques de verre
+avis:
+  texte: J'adore !
 ---
