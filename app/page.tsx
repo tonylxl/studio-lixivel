@@ -169,7 +169,12 @@ export default function Home() {
           <div className={styles.studioImgs}>
             <figure>
               <ScrollZoom className={styles.studioImg}>
-                <Image src="/images/portrait.jpg" alt="Cindy, fondatrice du studio, à son bureau" fill sizes="(max-width: 760px) 100vw, 50vw" />
+                <Image
+                  src="/images/cindy-portrait.webp"
+                  alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
+                  fill
+                  sizes="(max-width: 760px) 100vw, 50vw"
+                />
               </ScrollZoom>
               <figcaption className="t-carte">Cindy, fondatrice</figcaption>
             </figure>
