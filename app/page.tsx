@@ -142,10 +142,11 @@ export default function Home() {
                     data-illu={f.illustration || undefined}
                     data-plan={f.slug === "conseils" || undefined}
                   >
+                    {/* Photos en paysage recadrées dans une carte haute : il faut une image plus large que la carte. */}
                     {f.illustration ? (
                       <Image src={f.image} alt={f.imageAlt} width={200} height={250} className={styles.serviceIllu} />
                     ) : (
-                      <Image src={f.image} alt={f.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
+                      <Image src={f.image} alt={f.imageAlt} fill sizes="(max-width: 640px) 170vw, (max-width: 1024px) 90vw, 45vw" />
                     )}
                   </div>
                   <p className="t-surtitre c-accent">
@@ -173,7 +174,7 @@ export default function Home() {
                   src="/images/cindy-portrait.webp"
                   alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
                   fill
-                  sizes="(max-width: 760px) 100vw, 50vw"
+                  sizes="(max-width: 760px) 250vw, 95vw"
                 />
               </ScrollZoom>
               <figcaption className="t-carte">Cindy, fondatrice</figcaption>
@@ -184,7 +185,7 @@ export default function Home() {
                   src="/images/salon-cheminee-arche.webp"
                   alt="Visuel 3D d’un salon conçu par le studio : cheminée sous une arche, niches éclairées et canapé arrondi en bouclette"
                   fill
-                  sizes="(max-width: 760px) 100vw, 50vw"
+                  sizes="(max-width: 760px) 250vw, 95vw"
                 />
               </ScrollZoom>
               <figcaption className="t-carte">Plans &amp; visuels 3D</figcaption>
