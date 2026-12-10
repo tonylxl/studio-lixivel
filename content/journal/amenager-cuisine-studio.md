@@ -6,7 +6,7 @@ duree: 6 min
 brouillon: false
 une: false
 vertical: true
-cover: /images/Studio Episode 4 .jpg
+cover: /images/studio-episode-4.jpg
 coverAlt: >-
   Cuisine de studio sous poutres apparentes, colonnes en bois foncé avec four
   micro-ondes encastré, îlot habillé d’inox avec plaque à induction

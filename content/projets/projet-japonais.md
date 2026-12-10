@@ -30,11 +30,11 @@ apres:
     Un espace entièrement repensé dans un esprit japonais, où le bois
     chaleureux, les lignes épurées et les rangements intégrés créent une
     atmosphère douce et apaisante.
-videoAvant: /images/VIDEO 2.MOV
-planAvant: /images/IMG_4107 copie.jpg
-plan: /images/Capture d’écran 2026-08-26 à 15.32.13.png
+videoAvant: /images/video-2.mov
+planAvant: /images/img-4107-copie.jpg
+plan: /images/capture-d-ecran-2026-08-26-a-15-32-13.png
 galerie:
-  - image: /images/Rectangle Room 2-Pièce de vie-20260829-233558.jpg
+  - image: /images/rectangle-room-2-piece-de-vie-20260829-233558-2.jpg
     alt: coin chambre avec lit sur une estrade
   - image: /images/rectangle-room-2-2-piece-de-vie-20260902-113015.jpg
     alt: "Lit ambiance japonaise "
@@ -42,17 +42,17 @@ galerie:
     alt: >-
       Cuisine en bois clair sous les combles, bloc en bois foncé et coin repas
       japonais avec table basse
-  - image: /images/Rectangle Room 2-Pièce de vie-20260829-233643.jpg
+  - image: /images/rectangle-room-2-piece-de-vie-20260829-233643-3.jpg
     alt: "coin cuisine bois clair "
   - image: /images/rectangle-room-2-piece-de-vie-20260829-233655.jpg
     alt: "salle de bain "
-  - image: /images/Rectangle Room 2-Pièce de vie-20260829-233701.jpg
+  - image: /images/rectangle-room-2-piece-de-vie-20260829-233701.jpg
     alt: Salle de bain en bois clair et blanc, cloison en briques de verre ambrées
-  - image: /images/Rectangle Room 2-Pièce de vie-20260829-233553.jpg
+  - image: /images/rectangle-room-2-piece-de-vie-20260829-233553.jpg
     alt: >-
       Coin détente sur tatamis avec meuble bar en bois, réfrigérateur vitré et
       lampe sculpturale blanche
-  - image: /images/Rectangle Room 2-Pièce de vie-20260829-233550.jpg
+  - image: /images/rectangle-room-2-piece-de-vie-20260829-233550.jpg
     alt: >-
       Coin repas sur tatamis avec table basse en bois foncé, coussins au sol et
       suspension boule en papier

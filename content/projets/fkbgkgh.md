@@ -4,7 +4,7 @@ sousTitre: Pour location haut de gamme
 ville: Paris
 annee: 2026
 ordre: 2
-cover: /images/PHOTO-2026-09-29-15-01-58 3.jpg
+cover: /images/photo-2026-09-29-15-01-58-3.jpg
 coverAlt: salon
 surface: 26 m2
 formule: "Prestation agencement et décoration à distance "
@@ -19,13 +19,13 @@ brief: >-
   soigneusement sélectionnés pour allier élégance et confort.
 videoAvant: /images/farrah.mp4
 planAvant: /images/PHOTO-2026-03-09-11-13-29.jpg
-plan: /images/FARRAH - APPARTEMENT.png
+plan: /images/farrah-appartement.png
 galerie:
-  - image: /images/PHOTO-2026-09-29-15-01-58 3-1.jpg
+  - image: /images/photo-2026-09-29-15-01-58-3-1.jpg
     alt: >-
       Pièce de vie du studio avec canapé en velours bordeaux, table basse en
       travertin et cuisine en bois sous un lustre
-  - image: /images/PHOTO-2026-09-29-15-01-58 2.jpg
+  - image: /images/photo-2026-09-29-15-01-58-2.jpg
     alt: >-
       Placards à miroirs, buffet bas en bois clair et étagères éclairées, vue
       sur les toits de Paris
