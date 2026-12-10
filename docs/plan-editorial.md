@@ -53,10 +53,9 @@ Trois familles :
 Chaque guide est téléchargeable contre un email et lié depuis les articles du même sujet.
 
 1. **Bien mesurer sa pièce** : ce qu’il faut relever, avec un schéma. Il est déjà promis dans la FAQ et sert à toutes les formules à distance.
-2. **Les cotes à connaître** : circulations, hauteurs, distances canapé/table, suspension, tapis.
-3. **Choisir ses couleurs** : nuancier du studio, associations, pièces sombres.
-4. **Préparer sa rénovation** : étapes, devis à demander, budget, calendrier.
-5. **Petits prix du studio** : la liste des enseignes et références que le studio utilise.
+2. **Préparer sa rénovation** : étapes, devis à demander, budget, calendrier.
+
+Les guides « Les cotes à connaître », « Choisir ses couleurs » et « Petits prix du studio » ont été abandonnés le 10 déc. 2026 : leur contenu est déjà dans les autres guides.
 
 ## Règles
 

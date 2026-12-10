@@ -143,16 +143,16 @@ export default function StudioPage() {
             <div className={styles.photos}>
               <div className={`media ${styles.photo}`}>
                 <Image
-                  src="/images/chambre.jpg"
-                  alt="Chambre aux murs rouges et tête de lit en bois"
+                  src="/images/approche-chambre.webp"
+                  alt="Chambre aux murs chocolat, tête de lit en velours et tableau aux deux chapeaux"
                   fill
                   sizes="(max-width: 760px) 100vw, 40vw"
                 />
               </div>
               <div className={`media ${styles.photo}`}>
                 <Image
-                  src="/images/bureau.jpg"
-                  alt="Bureau sur mesure dans un studio rénové"
+                  src="/images/approche-salon.webp"
+                  alt="Salon au canapé bouclette ouvert par une arche rose sur la salle à manger"
                   fill
                   sizes="(max-width: 760px) 100vw, 40vw"
                 />
