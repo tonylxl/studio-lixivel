@@ -171,7 +171,7 @@ export default function Home() {
             <figure>
               <ScrollZoom className={styles.studioImg}>
                 <Image
-                  src="/images/cindy-portrait.webp"
+                  src="/images/cindy-portrait-beige.webp"
                   alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
                   fill
                   sizes="(max-width: 760px) 250vw, 95vw"
