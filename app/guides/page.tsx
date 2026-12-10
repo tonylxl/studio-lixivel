@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import Image from "next/image";
 import RessourceForm from "@/components/RessourceForm";
 import { getGuides } from "@/lib/content";
-import { SITE } from "@/lib/site";
 import styles from "./guides.module.css";
 
 export const metadata: Metadata = {
@@ -28,7 +27,7 @@ export default function GuidesPage() {
       >
         <p>
           Les méthodes que nous utilisons sur chaque projet, en quelques pages à garder sous la main. Gratuits, à
-          télécharger{SITE.brevo ? " en laissant votre email" : ""}.
+          télécharger en laissant votre email.
         </p>
       </Opening>
 

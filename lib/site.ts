@@ -20,8 +20,14 @@ export const SITE = {
   /** Appel de lancement sur Cal.com, au format « utilisateur/type-de-rdv ». Vide tant que le compte n'existe pas. */
   cal: "",
   /**
-   * Adresse du formulaire Brevo (« https://….sibforms.com/serve/… ») qui inscrit à la liste « Ressources du studio ».
-   * Vide : les guides se téléchargent librement, sans formulaire.
+   * Adresse de l'application web Apps Script (« https://script.google.com/macros/s/…/exec ») qui ajoute chaque
+   * téléchargement de guide au Google Sheet « Contacts guides » (voir docs/guides-contacts.md).
+   * Vide : le formulaire s'affiche quand même, mais les contacts ne sont enregistrés nulle part.
+   */
+  guidesSheet: "",
+  /**
+   * Adresse du formulaire Brevo (« https://….sibforms.com/serve/… ») : liste « Ressources du studio ».
+   * Seuls les visiteurs qui ont coché la case d'accord y sont inscrits. Vide : pas d'envoi à Brevo.
    */
   brevo: "",
 };

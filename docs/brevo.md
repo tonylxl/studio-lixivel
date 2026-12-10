@@ -1,8 +1,8 @@
 # Brevo : inscription aux guides de la page Ressources
 
-Sur `/guides` (hub Ressources), le visiteur laisse son prénom et son email, coche le consentement, et télécharge le guide. Son contact est ajouté à la liste Brevo « Ressources du studio ». Une fois inscrit, il télécharge tous les autres guides sans formulaire (mémorisé dans son navigateur).
+Sur `/guides`, le visiteur laisse prénom, email et ville pour télécharger un guide (voir `docs/guides-contacts.md`). Tous les contacts vont dans le Google Sheet « Contacts guides » ; **seuls ceux qui cochent la case d’accord** sont aussi ajoutés à la liste Brevo « Ressources du studio », pour les envois groupés (newsletter, mail de bienvenue).
 
-Tant que `SITE.brevo` est vide (`lib/site.ts`), les guides se téléchargent librement, sans formulaire.
+Tant que `SITE.brevo` est vide (`lib/site.ts`), rien n’est envoyé à Brevo (le Google Sheet suffit).
 
 Le site envoie les données directement au formulaire hébergé par Brevo (« sibforms »), sans serveur : ça marche sur Vercel comme sur Cloudflare.
 
@@ -12,7 +12,7 @@ Le site envoie les données directement au formulaire hébergé par Brevo (« si
 2. **Contacts → Listes → Créer une liste** : « Ressources du studio ».
 3. **Contacts → Formulaires → Créer un formulaire d’inscription** :
    - liste : « Ressources du studio » ;
-   - champs : **EMAIL** (déjà présent) et **PRENOM** (glisser le champ « Prénom » ; son nom technique doit être `PRENOM`) ;
+   - champs : **EMAIL** (déjà présent), **PRENOM** et **VILLE** (créer l’attribut texte `VILLE` dans Contacts → Paramètres → Attributs si besoin) ;
    - case de consentement : l’activer (son nom technique est `OPT_IN`) ;
    - **double opt-in** : recommandé (Brevo envoie un mail de confirmation, c’est la bonne pratique RGPD) ;
    - le design du formulaire Brevo n’a pas d’importance : le site affiche le sien.
@@ -21,7 +21,7 @@ Le site envoie les données directement au formulaire hébergé par Brevo (« si
 
 ## Vérifier
 
-Remplir le formulaire de `/guides` avec son propre email : le contact doit apparaître dans la liste « Ressources du studio » (après confirmation si le double opt-in est activé). Le site ne peut pas lire la réponse de Brevo : si rien n’arrive dans la liste, vérifier les noms techniques des champs (`EMAIL`, `PRENOM`, `OPT_IN`).
+Remplir le formulaire de `/guides` avec son propre email : le contact doit apparaître dans la liste « Ressources du studio » (après confirmation si le double opt-in est activé). Le site ne peut pas lire la réponse de Brevo : si rien n’arrive dans la liste, vérifier les noms techniques des champs (`EMAIL`, `PRENOM`, `VILLE`, `OPT_IN`).
 
 ## Ensuite (facultatif)
 
