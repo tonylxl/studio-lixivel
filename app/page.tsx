@@ -164,8 +164,8 @@ export default function Home() {
         {/* Le studio */}
         <section className={styles.studio} aria-labelledby="titre-studio">
           <SectionHead id="titre-studio" title="Le studio">
-            Cindy, fondatrice du studio : architecte d’intérieur, créatrice de contenus déco et défenseuse des beaux
-            intérieurs à petit budget.
+            Cindy, fondatrice de Studio Lixivel : architecte d’intérieur passionnée, créatrice de contenus déco et animée
+            par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre.
           </SectionHead>
           <div className={styles.studioImgs}>
             <figure>
