@@ -1,0 +1,209 @@
+.section {
+  position: relative;
+  padding-block: 160px;
+}
+
+.numero {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--texte-2, #5a5450);
+  font-variant-numeric: tabular-nums;
+}
+
+.modalite {
+  color: var(--texte-2, #5a5450);
+}
+
+/* Tarif mis en avant */
+.prix {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.prixPrefixe {
+  font-size: 14px;
+  color: var(--texte-2, #5a5450);
+}
+
+.prixMontant {
+  font-weight: 500;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.1;
+}
+
+.ligneMedia[data-plan],
+.vignetteImg[data-plan] {
+  background: #f5f6f6;
+}
+
+.ligneMedia[data-plan] img,
+.vignetteImg[data-plan] img img img img {
+  object-fit: contain;
+}
+
+.listeRacine {
+  position: relative;
+  padding: 0 var(--g);
+}
+
+.liste {
+  list-style: none;
+}
+
+.liste > li + li {
+  border-top: 1px solid var(--bordure);
+}
+
+/* Mêmes colonnes que l'en-tête de section : titre à gauche, texte à partir de --col. */
+.ligne {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr) auto;
+  align-items: start;
+  padding: 40px 0;
+}
+
+.ligne > * {
+  position: relative;
+}
+
+/* Survol : fond rose pâle qui déborde un peu de la gouttière, filets droits. */
+.ligne::before {
+  content: "";
+  position: absolute;
+  inset: 0 -20px;
+  border-radius: var(--r-s);
+  background: var(--fond-survol);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.ligne:hover::before,
+.ligne:focus-visible::before {
+  opacity: 1;
+}
+
+.ligneTitre {
+  padding-right: 40px;
+}
+
+.ligneMedia {
+  display: none;
+}
+
+.ligneTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 330px;
+  padding-top: 6px;
+}
+
+.lignePrix {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-left: 24px;
+  padding-top: 6px;
+  text-align: right;
+}
+
+.lignePrix .prix {
+  align-items: flex-end;
+}
+
+.fleche {
+  font-size: 24px;
+  line-height: 1.2;
+  transition: transform 0.4s var(--ease);
+}
+
+.ligne:hover .fleche {
+  transform: translateX(6px);
+}
+
+/* Photo qui suit le curseur */
+.vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 340px;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vignetteImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: var(--r-m);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85) rotate(-3deg);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.vignetteImg[data-visible] {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(0deg);
+}
+
+/* ───────── Tablette ───────── */
+@media (max-width: 1024px) {
+  .section {
+    padding-block: 120px;
+  }
+  /* Même grille que .split sur tablette (globals.css) */
+  .ligne {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+    column-gap: 24px;
+    row-gap: 20px;
+  }
+  .ligneTitre {
+    padding-right: 0;
+  }
+  .lignePrix {
+    grid-column: 2;
+    margin-left: 0;
+    text-align: left;
+  }
+  .lignePrix .prix {
+    align-items: flex-start;
+  }
+}
+
+/* ───────── Téléphone ───────── */
+@media (max-width: 760px) {
+  .section {
+    padding-block: 80px;
+  }
+  .vignette {
+    display: none;
+  }
+  .ligne {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 28px 0;
+  }
+  .ligne::before {
+    display: none;
+  }
+  .ligneTitre {
+    padding-right: 0;
+  }
+  .ligneMedia {
+    display: block;
+    width: 100%;
+    border-radius: var(--r-m);
+  }
+  .lignePrix {
+    grid-column: auto;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}

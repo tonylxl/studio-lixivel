@@ -3,16 +3,16 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Prix from "./Prix";
-import type { ServiceProto } from "./services";
-import styles from "./services.module.css";
+import ServicesPrix from "./ServicesPrix";
+import type { ServiceAccueil } from "@/data/servicesAccueil";
+import styles from "./ServicesListe.module.css";
 
 /**
- * Variante « Liste » : une grande ligne par formule (numéro, titre, résumé, tarif en grand).
+ * Section Services de l’accueil (choix de Tony du 11 déc. 2026) : une grande ligne par formule (numéro, titre, résumé, tarif en grand).
  * Au survol, la ligne passe en rose pâle et la photo apparaît sous le curseur (ordinateur) ;
  * sur téléphone, la photo est affichée dans chaque ligne.
  */
-export default function ServicesListe({ services }: { services: ServiceProto[] }) {
+export default function ServicesListe({ services }: { services: ServiceAccueil[] }) {
   const liste = useRef<HTMLDivElement>(null);
   const vignette = useRef<HTMLDivElement>(null);
   const [actif, setActif] = useState<number | null>(null);
@@ -41,7 +41,7 @@ export default function ServicesListe({ services }: { services: ServiceProto[] }
                 <p className={`t-petit ${styles.modalite}`}>{s.modalite}</p>
               </div>
               <div className={styles.lignePrix}>
-                <Prix s={s} />
+                <ServicesPrix s={s} />
                 <span className={styles.fleche} aria-hidden>
                   →
                 </span>

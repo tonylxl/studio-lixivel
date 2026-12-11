@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,19 +7,17 @@ import Footer from "@/components/Footer";
 import HeroHome from "@/components/HeroHome";
 import FloatingCta from "@/components/FloatingCta";
 import SectionHead from "@/components/SectionHead";
-import Reveal from "@/components/Reveal";
 import ScrollFadeText from "@/components/ScrollFadeText";
 import MaskReveal from "@/components/MaskReveal";
 import ScrollZoom from "@/components/ScrollZoom";
 import ProcessCards from "@/components/ProcessCards";
+import ServicesAccueil from "@/components/ServicesAccueil";
 import Avis from "@/components/Avis";
 import Accordion from "@/components/Accordion";
-import { FORMULES } from "@/data/services";
 import { FAQ_ACCUEIL } from "@/data/faq";
 import { AVIS } from "@/data/avis";
 import { JsonLd, faqJsonLd } from "@/lib/seo";
 import { getProjets } from "@/lib/content";
-import { ratio } from "@/lib/galerie";
 import { QUALITE_PHOTO, SITE } from "@/lib/site";
 import { INSTAGRAM } from "@/data/instagram";
 import styles from "@/app/home.module.css";
@@ -38,8 +36,8 @@ const PRESSE = [
 ];
 
 
-/** Contenu de la home. `services` remplace la section Services (tests du proto /proto). */
-export default function Accueil({ services }: { services?: ReactNode }) {
+/** Contenu de la home. */
+export default function Accueil() {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
   preload("/images/tabouret.webp", { as: "image", fetchPriority: "high" });
   const projets = getProjets().slice(0, 3);
@@ -130,41 +128,7 @@ export default function Accueil({ services }: { services?: ReactNode }) {
         </section>
 
         {/* Services */}
-        {services ?? (
-        <section className={styles.services} aria-labelledby="titre-services">
-          <SectionHead id="titre-services" title="Services" plain>
-            Des prestations d’architecture intérieure modulables, de la conception à l’accompagnement des travaux, avec une
-            formule à distance à partir de 35 €/m².
-          </SectionHead>
-          <ul className={styles.servicesGrid}>
-            {FORMULES.map((f, i) => (
-              <Reveal as="li" key={f.slug} delay={i * 0.06} className={styles.service}>
-                <Link href={`/services#${f.slug}`} className={styles.serviceLink}>
-                  <div
-                    className={`media ${styles.serviceMedia}`}
-                    data-illu={f.illustration || undefined}
-                    data-plan={f.slug === "conseils" || undefined}
-                    style={f.illustration || f.slug === "conseils" ? undefined : { aspectRatio: ratio(f.image) }}
-                  >
-                    {/* Photos affichées dans leur format, sans recadrage ; plan 2D en entier dans un cadre 16:9. */}
-                    {f.illustration ? (
-                      <Image src={f.image} alt={f.imageAlt} width={200} height={250} className={styles.serviceIllu} />
-                    ) : (
-                      <Image src={f.image} alt={f.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
-                    )}
-                  </div>
-                  <p className="t-surtitre c-accent">
-                    {f.surtitre} · {f.tarif.split(",")[0].toLowerCase()}
-                  </p>
-                  <h3 className="t-accordeon">{f.titre}</h3>
-                  <p className="t-serre c-2">{f.resume}</p>
-                  <span className="link">En savoir plus</span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-        )}
+        <ServicesAccueil />
 
         {/* Le studio */}
         <section className={styles.studio} aria-labelledby="titre-studio">

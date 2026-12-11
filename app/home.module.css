@@ -114,79 +114,6 @@
 }
 
 /* Services */
-.services {
-  padding-block: 160px;
-}
-
-.servicesGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  padding: 0 var(--g);
-}
-
-.servicesGrid {
-  align-items: start;
-}
-
-/* Sous-grille : les textes des 4 cartes restent alignés même si les photos n'ont pas tout à fait le même format. */
-.service {
-  display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-}
-
-.serviceLink {
-  display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
-  justify-items: start;
-  row-gap: 16px;
-}
-
-/* Hauteur donnée par le format de la photo (aspect-ratio en ligne) : aucun recadrage. */
-.serviceMedia {
-  align-self: end;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-bottom: 8px;
-  border-radius: var(--r-m); /* cartes de 180 à 200 px de haut */
-}
-
-.serviceMedia img {
-  transition: transform 0.9s var(--ease);
-}
-
-.serviceLink:hover .serviceMedia img {
-  transform: scale(1.04);
-}
-
-.serviceMedia[data-illu] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--fond-lin);
-}
-
-/* Plan 2D (formule Conseils) : affiché en entier, sur un fond proche du sien. */
-.serviceMedia[data-plan] {
-  background: #f5f6f6;
-}
-
-.serviceMedia[data-plan] img {
-  object-fit: contain;
-}
-
-.serviceIllu {
-  width: 200px;
-  height: auto;
-}
-
-.serviceLink:hover :global(.link) {
-  background-size: 100% 1px;
-}
-
 /* Le studio */
 .studio {
   padding-bottom: 160px;
@@ -308,13 +235,6 @@
   .projet {
     padding: 32px var(--g);
   }
-  .services {
-    padding-block: 120px;
-  }
-  .servicesGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 48px;
-  }
   .studio,
   .processus {
     padding-bottom: 120px;
@@ -376,12 +296,6 @@
   }
   .projet {
     padding: 24px var(--g);
-  }
-  .services {
-    padding-block: 80px;
-  }
-  .servicesGrid {
-    grid-template-columns: minmax(0, 1fr);
   }
   .studio,
   .processus,
