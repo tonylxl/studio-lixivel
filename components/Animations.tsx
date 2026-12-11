@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
@@ -18,6 +18,32 @@ const CIBLES = "h2, h3, .section-head .col-2, p";
 
 export default function Animations() {
   const chemin = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const premier = useRef(true);
+  const retour = useRef(false);
+
+  // Bouton Précédent / Suivant du navigateur : on laisse le navigateur remettre la page où on l’avait laissée.
+  useEffect(() => {
+    const onPop = () => (retour.current = true);
+    addEventListener("popstate", onPop);
+    return () => removeEventListener("popstate", onPop);
+  }, []);
+
+  // Chaque nouvelle page s’ouvre en haut (sauf lien vers une ancre « #… » et retour arrière).
+  // Sans ça, Lenis gardait parfois la position de la page précédente.
+  useLayoutEffect(() => {
+    if (premier.current) {
+      premier.current = false;
+      return;
+    }
+    if (retour.current) {
+      retour.current = false;
+      return;
+    }
+    if (location.hash) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [chemin]);
 
   // Défilement très doux
   useEffect(() => {
@@ -26,12 +52,14 @@ export default function Animations() {
     html.style.scrollBehavior = "auto"; // le scroll-behavior: smooth du site gênerait Lenis
     const enTete = () => (parseFloat(getComputedStyle(html).getPropertyValue("--header-h")) || 72) + 16;
     const lenis = new Lenis({ lerp: 0.06, autoRaf: true, allowNestedScroll: true, anchors: { offset: -enTete() } });
+    lenisRef.current = lenis;
     // Menu plein écran ouvert (overflow: hidden sur <html>) : on bloque le défilement de la page derrière.
     const obs = new MutationObserver(() => (html.style.overflow === "hidden" ? lenis.stop() : lenis.start()));
     obs.observe(html, { attributes: true, attributeFilter: ["style"] });
     return () => {
       obs.disconnect();
       lenis.destroy();
+      lenisRef.current = null;
       html.style.scrollBehavior = "";
     };
   }, []);
