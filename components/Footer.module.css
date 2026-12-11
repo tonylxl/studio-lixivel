@@ -56,56 +56,83 @@
 /* ---------- Infos, sur le même rose ---------- */
 
 .infosBloc {
-  padding: 80px var(--g) 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  min-height: min(100svh, 960px);
+  padding: 56px var(--g) 32px;
   background: var(--fond-rose);
-}
-
-/* Sans cercle (band={false}) : la marge habituelle d'une section en haut */
-.footer > .infosBloc:first-child {
-  padding-top: var(--section);
-}
-
-/* Haut : nom du studio à gauche, infos à droite (à partir de --col, comme les en-têtes de section) */
-.haut {
-  display: grid;
-  grid-template-columns: var(--col) 1fr;
-  gap: 40px 24px;
-}
-
-.marque {
-  align-self: start;
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  font-size: clamp(30px, 2.8vw, 40px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-/* Infos : trois groupes côte à côte, une seule taille de texte */
-.infos {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  justify-content: space-between;
-  gap: 32px 40px;
-  padding-top: 6px;
-}
-
-.liste {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  font-style: normal;
   font-size: 18px;
-  line-height: 1.3;
+  line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
-.discret {
-  margin-top: 16px;
+/* Sans cercle (band={false}) : un peu plus d'air en haut */
+.footer > .infosBloc:first-child {
+  padding-top: 80px;
+}
+
+.gauche,
+.droite {
+  display: flex;
+  flex-direction: column;
+}
+
+.marque {
+  margin-bottom: 32px;
+}
+
+.grandsLiens {
+  font-size: clamp(36px, 3.4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 80px;
+  font-style: normal;
+}
+
+.villes {
+  max-width: 600px;
+  margin-top: 64px;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--texte-2);
+}
+
+/* Droite : petit tabouret en haut, liens secondaires et © alignés à droite en bas */
+.droite {
+  align-items: flex-end;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.tabouret {
+  width: clamp(72px, 7vw, 112px);
+  aspect-ratio: 1;
+  margin-top: 8px;
+  background: var(--texte-accent);
+  rotate: 8deg;
+  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
+  mask: url("/images/tabouret.webp") center / contain no-repeat;
+}
+
+.secondaires {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.secondaires ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 /* Liens : passage au bordeaux au survol (pas de soulignement) */
@@ -118,54 +145,32 @@
   color: var(--texte-accent);
 }
 
-/* Ligne du bas : villes et ©, en petit */
-.bas {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-top: 120px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--texte-2);
-}
-
-.villes {
-  max-width: 640px;
-}
-
-.copy {
-  white-space: nowrap;
-}
-
-@media (max-width: 1024px) {
-  .haut {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .infos {
-    grid-column: 1;
-    justify-content: start;
-  }
-}
-
 @media (max-width: 640px) {
   .scene {
     height: 180svh;
   }
+  /* Téléphone : une colonne, le tabouret reste en haut à droite */
   .infosBloc {
-    padding-top: 56px;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 48px;
+    font-size: 16px;
   }
-  .infos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* Contact sur sa propre ligne, sous la navigation et les mentions (l'email est long) */
   .contact {
-    grid-column: 1 / -1;
-    order: 3;
+    padding-top: 48px;
   }
-  .bas {
-    flex-direction: column;
+  .villes {
+    margin-top: 40px;
+  }
+  .droite {
     align-items: flex-start;
-    margin-top: 80px;
+    text-align: left;
+  }
+  .tabouret {
+    position: absolute;
+    top: 40px;
+    right: var(--g);
+    width: 56px;
   }
 }
