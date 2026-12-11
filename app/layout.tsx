@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={schibsted.variable}>
+    <html lang="fr" className={schibsted.variable} suppressHydrationWarning>
       <body>
         <a className="skip-link" href="#contenu">
           Aller au contenu

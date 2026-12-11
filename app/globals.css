@@ -719,3 +719,8 @@ a:focus-visible > .trait {
 .pa-vu .pa-li {
   transform: none;
 }
+
+/* Loader de l'accueil (components/LoaderAccueil.tsx) : défilement bloqué pendant qu'il se joue */
+html[data-loader] {
+  overflow: hidden;
+}

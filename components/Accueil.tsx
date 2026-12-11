@@ -4,6 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroHome from "@/components/HeroHome";
+import LoaderAccueil from "@/components/LoaderAccueil";
 import FloatingCta from "@/components/FloatingCta";
 import SectionHead from "@/components/SectionHead";
 import ScrollFadeText from "@/components/ScrollFadeText";
@@ -39,13 +40,14 @@ const PRESSE = [
 
 
 /** Contenu de la home. */
-export default function Accueil() {
+export default function Accueil({ loader = true }: { loader?: boolean } = {}) {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
   preload("/images/tabouret.webp", { as: "image", fetchPriority: "high" });
   const projets = getProjets().slice(0, 3);
 
   return (
     <>
+      {loader && <LoaderAccueil />}
       <Header source="header-accueil" variant="overlay" />
       <main id="contenu">
         <HeroHome />

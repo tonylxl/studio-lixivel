@@ -78,6 +78,11 @@
   }
 }
 
+/* Pendant le loader de l'accueil (LoaderAccueil), les arches attendent pour monter à sa sortie */
+:global(html[data-loader-pause]) .arche {
+  animation-play-state: paused;
+}
+
 @keyframes arche-monte {
   from {
     transform: translateY(100%);
