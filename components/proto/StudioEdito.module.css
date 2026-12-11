@@ -1,0 +1,101 @@
+/* Proto · Le studio, version Éditorial (portrait qui grandit, texte en clair sur la photo) */
+.section {
+  height: 280vh;
+  margin-bottom: var(--section);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.cadre {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.remplir {
+  position: absolute;
+  inset: 0;
+}
+
+.remplir img {
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* Dégradé sombre en bas à gauche, pour lire le texte clair sur la photo */
+.degrade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(40, 28, 26, 0.72) 0%, rgba(40, 28, 26, 0.35) 32%, rgba(40, 28, 26, 0) 58%);
+}
+
+/* « Le » à gauche de la vignette, « studio » à droite, en brun sur blanc */
+.mots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 20% 1fr;
+  align-items: center;
+  font-size: clamp(64px, 11vw, 168px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--texte);
+  pointer-events: none;
+}
+
+.motG {
+  grid-column: 1;
+  justify-self: end;
+  padding-right: 0.18em;
+}
+
+.motD {
+  grid-column: 3;
+  justify-self: start;
+  padding-left: 0.12em;
+}
+
+.texte {
+  position: absolute;
+  left: var(--g);
+  bottom: 56px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 520px;
+  color: var(--texte-inverse);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.titre {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 760px) {
+  .section {
+    height: 240vh;
+  }
+  .mots {
+    grid-template-columns: 1fr 20% 1fr;
+    font-size: 15vw;
+  }
+  .texte {
+    right: var(--g);
+    bottom: 32px;
+    font-size: 16px;
+  }
+}

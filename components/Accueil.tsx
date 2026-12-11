@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,8 +37,13 @@ const PRESSE = [
 
 
 
+type Props = {
+  /** Proto (/proto/accueil) : remplace la section « Le studio ». Vide = la vraie home. */
+  studio?: ReactNode;
+};
+
 /** Contenu de la home. */
-export default function Accueil() {
+export default function Accueil({ studio }: Props = {}) {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
   preload("/images/tabouret.webp", { as: "image", fetchPriority: "high" });
   const projets = getProjets().slice(0, 3);
@@ -107,25 +113,27 @@ export default function Accueil() {
         <ServicesBordeaux services={servicesAccueil()} />
 
         {/* Le studio */}
+        {studio ?? (
         <section className={styles.studio} aria-labelledby="titre-studio">
-          <SectionHead id="titre-studio" title="Le studio">
-            <p>
-              Cindy, fondatrice de Studio Lixivel : architecte d’intérieur passionnée, créatrice de contenus déco et animée
-              par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre.
-            </p>
-            <Link href="/le-studio" className="link" style={{ color: "var(--texte)" }}>
-              Découvrir le studio
-            </Link>
-          </SectionHead>
-          <StudioZoom legende="Cindy, fondatrice">
-            <Image
-              src="/images/cindy-portrait-beige.webp"
-              alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
-              fill
-              sizes="100vw"
-            />
-          </StudioZoom>
-        </section>
+            <SectionHead id="titre-studio" title="Le studio">
+              <p>
+                Cindy, fondatrice de Studio Lixivel : architecte d’intérieur passionnée, créatrice de contenus déco et animée
+                par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre.
+              </p>
+              <Link href="/le-studio" className="link" style={{ color: "var(--texte)" }}>
+                Découvrir le studio
+              </Link>
+            </SectionHead>
+            <StudioZoom legende="Cindy, fondatrice">
+              <Image
+                src="/images/cindy-portrait-beige.webp"
+                alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
+                fill
+                sizes="100vw"
+              />
+            </StudioZoom>
+          </section>
+        )}
 
         {/* Processus */}
         <section className={styles.processus} aria-labelledby="titre-processus">
