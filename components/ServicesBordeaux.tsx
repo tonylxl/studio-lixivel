@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import type { ServiceAccueil } from "@/data/servicesAccueil";
-import Picto from "./Picto";
 import styles from "./ZoomsAccueil.module.css";
 
 /**
@@ -58,7 +57,6 @@ export default function ServicesBordeaux({ services }: { services: ServiceAccuei
       <div className={styles.sombreHaut}>
         <h2 id="titre-services" className={`t-carte ${styles.sombreLabel}`}>
           Services
-          <Picto forme="lampe" taille={22} rotation={-6} className={styles.sombrePicto} />
         </h2>
         <p className={styles.sombreIntro}>
           Des prestations d’architecture intérieure modulables, de la conception à l’accompagnement des travaux, avec

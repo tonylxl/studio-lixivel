@@ -3,7 +3,6 @@ import { Fragment } from "react";
 import { NAV, SITE } from "@/lib/site";
 import { getVilles } from "@/lib/content";
 import FooterCercle from "./FooterCercle";
-import Picto from "./Picto";
 import styles from "./Footer.module.css";
 
 /**
@@ -26,10 +25,7 @@ export default function Footer({ band = true, source = "footer" }: Props) {
 
       <div className={styles.infosBloc}>
         <div className={styles.haut}>
-          <p className={styles.marque}>
-            Studio Lixivel
-            <Picto forme="tabouret" taille="0.9em" rotation={8} className={styles.marquePicto} />
-          </p>
+          <p className={styles.marque}>Studio Lixivel</p>
 
           {/* Infos : trois groupes de liens, tous à la même taille, sans titres */}
           <div className={styles.infos}>

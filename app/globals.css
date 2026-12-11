@@ -517,13 +517,6 @@ a:focus-visible > .trait {
   padding: var(--sh-top) var(--g) 60px;
 }
 
-/* Petite illustration au trait après le titre (accueil, 11 déc. 2026) */
-.section-head__picto {
-  margin-left: 0.3em;
-  vertical-align: -0.08em;
-  color: var(--texte-accent);
-}
-
 .section-head--plain {
   border-top: 0;
 }

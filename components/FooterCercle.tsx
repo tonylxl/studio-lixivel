@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useTransform } from "motion/react";
 import { rdvHref } from "@/lib/site";
 import { useProgres } from "@/lib/useProgres";
-import Picto from "./Picto";
 import TexteRoule from "./TexteRoule";
 import styles from "./Footer.module.css";
 
@@ -31,7 +30,6 @@ export default function FooterCercle({ source }: { source: string }) {
         </motion.p>
         <motion.div className={styles.disque} style={{ clipPath: clip }}>
           <motion.section className={styles.disqueTexte} style={{ scale, opacity: opacite }} aria-labelledby="rdv-titre">
-            <Picto forme="tabouret" taille={56} rotation={8} className={styles.disquePicto} />
             <h2 id="rdv-titre" className={styles.disqueTitre}>
               <span className="sr-only">Un projet en tête ? </span>
               Prenons

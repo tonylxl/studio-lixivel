@@ -45,11 +45,6 @@
   text-align: center;
 }
 
-.disquePicto {
-  color: var(--texte-accent);
-  margin-bottom: 8px;
-}
-
 .disqueTitre {
   font-weight: 400;
   font-size: clamp(64px, 10vw, 168px);
@@ -85,10 +80,6 @@
   font-size: clamp(30px, 2.8vw, 40px);
   line-height: 1;
   letter-spacing: -0.02em;
-}
-
-.marquePicto {
-  color: var(--texte-accent);
 }
 
 /* Infos : trois groupes côte à côte, une seule taille de texte */
