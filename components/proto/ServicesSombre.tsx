@@ -27,9 +27,21 @@ const TONS = [
   { id: "nuit", nom: "Noir (avant)", fond: "#2a2424", clair: true },
 ] as const;
 
+/** Variantes du descriptif déplié (test). */
+const DETAILS = [
+  { id: "a", nom: "A · Actuel" },
+  { id: "b", nom: "B · Épuré" },
+  { id: "c", nom: "C · Prix sur la ligne" },
+  { id: "d", nom: "D · Minimal" },
+] as const;
+
+/** Première phrase du résumé (variantes épurées). */
+const premierePhrase = (t: string) => t.split(/(?<=[.!?])\s+/)[0];
+
 export default function ServicesSombre({ services }: { services: ServiceAccueil[] }) {
   const section = useRef<HTMLElement>(null);
   const [ton, setTon] = useState<(typeof TONS)[number]>(TONS[0]);
+  const [detail, setDetail] = useState<(typeof DETAILS)[number]["id"]>("b");
   const lignes = useRef<(HTMLLIElement | null)[]>([]);
   const [actif, setActif] = useState(0);
   const survol = useRef(false);
@@ -62,6 +74,7 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
       className={styles.sombre}
       style={{ clipPath: reduce ? undefined : clipPath, "--fond": ton.fond } as unknown as React.CSSProperties}
       data-clair={ton.clair || undefined}
+      data-detail={detail}
       aria-labelledby="titre-services"
       data-sans-reveal
     >
@@ -114,6 +127,10 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
                   <span className={`t-petit ${styles.sombreNum}`}>{s.numero}</span>
                   <span className="t-section">{s.titre}</span>
                 </span>
+                <span className={styles.prixLigne}>
+                  {s.prefixe && <span className={styles.prixLignePrefixe}>{s.prefixe} </span>}
+                  {s.prix}
+                </span>
                 <span className={styles.sombrePlus} aria-hidden>
                   →
                 </span>
@@ -124,7 +141,12 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
                     <div className={styles.sombreDetailMedia} style={{ aspectRatio: s.ratio }} data-plan={s.plan || undefined}>
                       <Image src={s.image} alt="" fill sizes="(max-width: 760px) 90vw, 1px" />
                     </div>
-                    <p className="t-serre">{s.resume}</p>
+                    <p className={`t-serre ${styles.resumeLong}`}>{s.resume}</p>
+                    <p className={`t-serre ${styles.resumeCourt}`}>{premierePhrase(s.resume)}</p>
+                    <p className={styles.metaLigne}>
+                      {[s.prefixe ? `${s.prefixe} ${s.prix}` : s.prix, s.modalite].filter(Boolean).join(" · ")}
+                    </p>
+                    <p className={styles.modaliteSeule}>{s.modalite}</p>
                     <p className={styles.sombrePrix}>
                       {s.prefixe && <span className="t-petit">{s.prefixe} </span>}
                       <span className={styles.sombrePrixMontant}>{s.prix}</span>
@@ -158,6 +180,12 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
         >
           <span className={styles.tonPastille} style={{ background: t.fond }} />
           {t.nom}
+        </button>
+      ))}
+      <span className="t-petit">Descriptif</span>
+      {DETAILS.map((d) => (
+        <button key={d.id} type="button" className={styles.ton} aria-pressed={detail === d.id} onClick={() => setDetail(d.id)}>
+          {d.nom}
         </button>
       ))}
     </div>

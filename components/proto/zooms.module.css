@@ -460,3 +460,112 @@
     flex: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Variantes du descriptif déplié (data-detail sur la section)
+   --------------------------------------------------------------------------- */
+.prixLigne,
+.resumeCourt,
+.metaLigne,
+.modaliteSeule {
+  display: none;
+}
+
+.sombre[data-detail="a"] .resumeLong {
+  display: block;
+}
+
+/* B, C, D : liste plus large pour que les titres tiennent sur une ligne, texte aligné sous le titre */
+.sombre:not([data-detail="a"]) .sombreCorps,
+.sombre:not([data-detail="a"]) .sombreBas {
+  grid-template-columns: 40% minmax(0, 1fr);
+}
+
+.sombre:not([data-detail="a"]) .resumeLong,
+.sombre:not([data-detail="a"]) .sombrePrix {
+  display: none;
+}
+
+.sombre:not([data-detail="a"]) .sombreDetailIn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 0 26px 38px;
+}
+
+.metaLigne,
+.modaliteSeule {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--texte-doux);
+}
+
+/* B · Épuré : une phrase + petite ligne tarif · modalité */
+.sombre[data-detail="b"] .resumeCourt,
+.sombre[data-detail="b"] .metaLigne {
+  display: block;
+}
+
+.sombre[data-detail="b"] .metaLigne {
+  font-weight: 500;
+  color: var(--encre);
+}
+
+/* C · Prix sur la ligne du titre, une phrase + modalité dessous */
+.sombre[data-detail="c"] .prixLigne {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.prixLignePrefixe {
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.sombre[data-detail="c"] .resumeCourt,
+.sombre[data-detail="c"] .modaliteSeule {
+  display: block;
+}
+
+/* D · Minimal : seulement la ligne tarif · modalité */
+.sombre[data-detail="d"] .metaLigne {
+  display: block;
+  font-weight: 500;
+  color: var(--encre);
+}
+
+.sombre:not([data-detail="a"]) .resumeCourt {
+  max-width: 520px;
+  color: var(--texte-doux);
+}
+
+@media (max-width: 900px) {
+  .sombre:not([data-detail="a"]) .sombreCorps,
+  .sombre:not([data-detail="a"]) .sombreBas {
+    grid-template-columns: 1fr;
+  }
+  .sombre:not([data-detail="a"]) .sombreDetailIn {
+    padding-left: 0;
+  }
+  .sombre:not([data-detail="a"]) .sombreDetailMedia {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .sombre[data-detail="c"] .prixLigne {
+    display: none;
+  }
+  .sombre[data-detail="c"] .metaLigne {
+    display: block;
+  }
+  .sombre[data-detail="c"] .modaliteSeule {
+    display: none;
+  }
+}
