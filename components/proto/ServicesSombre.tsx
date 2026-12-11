@@ -13,35 +13,14 @@ import styles from "./zooms.module.css";
  * - Grande phrase d'intro, puis la liste des formules en grand : la formule active est claire, les autres estompées.
  * - La formule active suit le défilement (ligne au milieu de l'écran) et le survol ; elle déplie son résumé et son tarif.
  * - À gauche, une petite photo collante change avec un zoom (1,2 → 1) et un volet qui monte.
+ * Choix de Tony (11 déc. 2026) : fond bordeaux, texte clair ; descriptif « C » (tarif sur la ligne du titre,
+ * première phrase du résumé et modalité dépliées) ; pas de compteur sous la photo.
  */
-/** Fonds à tester (palette du site) ; `clair` = texte clair sur fond foncé. */
-const TONS = [
-  { id: "ardoise", nom: "Ardoise", fond: "#4f6c78", clair: true },
-  { id: "sauge", nom: "Sauge", fond: "#bcd4b4", clair: false },
-  { id: "lin", nom: "Lin", fond: "#e0d9d2", clair: false },
-  { id: "rose", nom: "Rose", fond: "#f7dddf", clair: false },
-  { id: "moutarde", nom: "Moutarde", fond: "#fcc976", clair: false },
-  { id: "doux", nom: "Crème", fond: "#f6f2ef", clair: false },
-  { id: "bordeaux", nom: "Bordeaux", fond: "#8c373c", clair: true },
-  { id: "sombre", nom: "Brun", fond: "#494141", clair: true },
-  { id: "nuit", nom: "Noir (avant)", fond: "#2a2424", clair: true },
-] as const;
-
-/** Variantes du descriptif déplié (test). */
-const DETAILS = [
-  { id: "a", nom: "A · Actuel" },
-  { id: "b", nom: "B · Épuré" },
-  { id: "c", nom: "C · Prix sur la ligne" },
-  { id: "d", nom: "D · Minimal" },
-] as const;
-
 /** Première phrase du résumé (variantes épurées). */
 const premierePhrase = (t: string) => t.split(/(?<=[.!?])\s+/)[0];
 
 export default function ServicesSombre({ services }: { services: ServiceAccueil[] }) {
   const section = useRef<HTMLElement>(null);
-  const [ton, setTon] = useState<(typeof TONS)[number]>(TONS[0]);
-  const [detail, setDetail] = useState<(typeof DETAILS)[number]["id"]>("b");
   const lignes = useRef<(HTMLLIElement | null)[]>([]);
   const [actif, setActif] = useState(0);
   const survol = useRef(false);
@@ -68,13 +47,12 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
   }, []);
 
   return (
-    <>
     <motion.section
       ref={section}
       className={styles.sombre}
-      style={{ clipPath: reduce ? undefined : clipPath, "--fond": ton.fond } as unknown as React.CSSProperties}
-      data-clair={ton.clair || undefined}
-      data-detail={detail}
+      style={{ clipPath: reduce ? undefined : clipPath }}
+      data-clair
+      data-cta-clair
       aria-labelledby="titre-services"
       data-sans-reveal
     >
@@ -97,9 +75,6 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
               </div>
             ))}
           </div>
-          <span className={`t-petit ${styles.sombreCompteur}`}>
-            {services[actif]?.numero} — {String(services.length).padStart(2, "0")}
-          </span>
         </div>
 
         <ol
@@ -141,17 +116,11 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
                     <div className={styles.sombreDetailMedia} style={{ aspectRatio: s.ratio }} data-plan={s.plan || undefined}>
                       <Image src={s.image} alt="" fill sizes="(max-width: 760px) 90vw, 1px" />
                     </div>
-                    <p className={`t-serre ${styles.resumeLong}`}>{s.resume}</p>
                     <p className={`t-serre ${styles.resumeCourt}`}>{premierePhrase(s.resume)}</p>
                     <p className={styles.metaLigne}>
                       {[s.prefixe ? `${s.prefixe} ${s.prix}` : s.prix, s.modalite].filter(Boolean).join(" · ")}
                     </p>
                     <p className={styles.modaliteSeule}>{s.modalite}</p>
-                    <p className={styles.sombrePrix}>
-                      {s.prefixe && <span className="t-petit">{s.prefixe} </span>}
-                      <span className={styles.sombrePrixMontant}>{s.prix}</span>
-                      <span className={`t-petit ${styles.sombreModalite}`}>{s.modalite}</span>
-                    </p>
                   </div>
                 </div>
               </div>
@@ -166,29 +135,5 @@ export default function ServicesSombre({ services }: { services: ServiceAccueil[
         </Link>
       </div>
     </motion.section>
-      {/* Panneau de test (proto seulement) : couleur de fond de la section */}
-    <div className={styles.tons} role="group" aria-label="Fond de la section Services">
-      <span className="t-petit">Fond Services</span>
-      {TONS.map((t) => (
-        <button
-          key={t.id}
-          type="button"
-          className={styles.ton}
-          aria-pressed={ton.id === t.id}
-          onClick={() => setTon(t)}
-          title={t.nom}
-        >
-          <span className={styles.tonPastille} style={{ background: t.fond }} />
-          {t.nom}
-        </button>
-      ))}
-      <span className="t-petit">Descriptif</span>
-      {DETAILS.map((d) => (
-        <button key={d.id} type="button" className={styles.ton} aria-pressed={detail === d.id} onClick={() => setDetail(d.id)}>
-          {d.nom}
-        </button>
-      ))}
-    </div>
-    </>
   );
 }

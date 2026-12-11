@@ -15,11 +15,21 @@
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), background-color 0.25s var(--ease);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .cta:hover {
   background: #6f2a2f;
+}
+
+/* Sur une section bordeaux : bouton rose */
+.cta[data-clair] {
+  background: var(--fond-rose);
+  color: var(--texte);
+}
+
+.cta[data-clair]:hover {
+  background: #fff;
 }
 
 .cta[data-hidden] {
