@@ -121,7 +121,6 @@
 
 .studioImgs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
 }
 
 .studioImgs figure {
@@ -143,10 +142,6 @@
 
 .studioImg img {
   object-fit: cover;
-}
-
-.studioText {
-  padding-top: 48px;
 }
 
 /* Processus */
@@ -259,16 +254,6 @@
   .instaList li {
     flex: 0 0 260px;
     scroll-snap-align: start;
-  }
-}
-
-@media (max-width: 760px) {
-  .studioImgs {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .studioText {
-    padding-top: 40px;
   }
 }
 

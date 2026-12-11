@@ -133,8 +133,13 @@ export default function Accueil() {
         {/* Le studio */}
         <section className={styles.studio} aria-labelledby="titre-studio">
           <SectionHead id="titre-studio" title="Le studio">
-            Cindy, fondatrice de Studio Lixivel : architecte d’intérieur passionnée, créatrice de contenus déco et animée
-            par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre.
+            <p>
+              Cindy, fondatrice de Studio Lixivel : architecte d’intérieur passionnée, créatrice de contenus déco et animée
+              par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre.
+            </p>
+            <Link href="/le-studio" className="link" style={{ color: "var(--texte)" }}>
+              Découvrir le studio
+            </Link>
           </SectionHead>
           <div className={styles.studioImgs}>
             <figure>
@@ -143,35 +148,11 @@ export default function Accueil() {
                   src="/images/cindy-portrait-beige.webp"
                   alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
                   fill
-                  sizes="(max-width: 760px) 250vw, 95vw"
+                  sizes="(max-width: 760px) 180vw, 100vw"
                 />
               </ScrollZoom>
               <figcaption className="t-carte">Cindy, fondatrice</figcaption>
             </figure>
-            <figure>
-              <ScrollZoom className={styles.studioImg}>
-                <Image
-                  src="/images/salon-cheminee-arche.webp"
-                  alt="Visuel 3D d’un salon conçu par le studio : cheminée sous une arche, niches éclairées et canapé arrondi en bouclette"
-                  fill
-                  sizes="(max-width: 760px) 250vw, 95vw"
-                />
-              </ScrollZoom>
-              <figcaption className="t-carte">Plans &amp; visuels 3D</figcaption>
-            </figure>
-          </div>
-          <div className={`split wrap ${styles.studioText}`}>
-            <span />
-            <div className="col-2 stack" style={{ gap: 24, alignItems: "flex-start" }}>
-              <p className="t-serre c-2">
-                Sur Instagram et TikTok, Cindy partage son expertise en architecture intérieure, ses conseils, ses inspirations
-                et les coulisses de ses projets, tout en dévoilant avec naturel son quotidien de maman et de cheffe
-                d’entreprise. Un univers à la fois professionnel, spontané et proche de sa communauté.
-              </p>
-              <Link href="/le-studio" className="link">
-                Découvrir le studio
-              </Link>
-            </div>
           </div>
         </section>
 
