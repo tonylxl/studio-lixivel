@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
@@ -75,29 +75,5 @@ function CarteZoom({ p, i, derniere }: { p: ProjetZoom; i: number; derniere: boo
       {/* La dernière carte garde une pause vide (hauteur 0) : la cible du défilement doit exister */}
       <div ref={pause} className={derniere ? undefined : styles.projetPause} aria-hidden />
     </>
-  );
-}
-
-/**
- * Proto · Portrait du studio qui s'ouvre : il part en vignette au centre (cadre étroit, arrondi)
- * et s'élargit jusqu'à la pleine largeur pendant que la photo dézoome (1,15 → 1).
- */
-export function StudioZoom({ children, legende }: { children: ReactNode; legende: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const cote = useTransform(scrollYProgress, [0, 1], [30, 0]);
-  const rond = useTransform(scrollYProgress, [0, 1], [40, 0]);
-  const clipPath = useTransform([cote, rond], ([c, r]: number[]) => `inset(0% ${c}% 0% ${c}% round ${r}px)`);
-  const zoom = useTransform(scrollYProgress, [0, 1], [1.15, 1]);
-  return (
-    <figure className={styles.studio}>
-      <motion.div ref={ref} className={styles.studioCadre} style={{ clipPath: reduce ? undefined : clipPath }}>
-        <motion.div className={styles.studioImg} style={{ scale: reduce ? 1 : zoom }}>
-          {children}
-        </motion.div>
-      </motion.div>
-      <figcaption className="t-carte">{legende}</figcaption>
-    </figure>
   );
 }

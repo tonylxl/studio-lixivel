@@ -1,0 +1,132 @@
+/* Accueil · Le studio : portrait qui grandit jusqu'au plein écran, texte blanc posé sur la photo (sans voile) */
+.section {
+  height: 280vh;
+  margin-bottom: var(--section);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.cadre {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.remplir {
+  position: absolute;
+  inset: 0;
+}
+
+.remplir img {
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* « Le » à gauche de la vignette, « studio » à droite, en brun sur blanc */
+.mots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 20% 1fr;
+  align-items: center;
+  font-size: clamp(64px, 11vw, 168px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--texte);
+  pointer-events: none;
+}
+
+.motG {
+  grid-column: 1;
+  justify-self: end;
+  padding-right: 0.18em;
+}
+
+.motD {
+  grid-column: 3;
+  justify-self: start;
+  padding-left: 0.12em;
+}
+
+/* Texte blanc sur la photo : présentation en haut à gauche, légende et lien en bas à gauche */
+.texte {
+  position: absolute;
+  inset: calc(var(--header-h) + 24px) var(--g) 56px;
+  z-index: 2;
+  color: #fff;
+  text-shadow: 0 1px 18px rgba(40, 24, 20, 0.22);
+}
+
+.titre {
+  position: absolute;
+  left: 0;
+  top: 18%;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.para {
+  position: absolute;
+  left: 0;
+  top: calc(18% + 32px);
+  width: 380px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.pied {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  font-size: 15px;
+}
+
+.legende {
+  opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+  .section {
+    height: 240vh;
+  }
+  .mots {
+    font-size: 15vw;
+  }
+  /* Téléphone : tout le texte en bas, en une colonne */
+  .texte {
+    inset: auto var(--g) 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .titre,
+  .para,
+  .pied {
+    position: static;
+    width: auto;
+  }
+  .titre {
+    font-size: 16px;
+  }
+  .para {
+    font-size: 18px;
+  }
+  .pied {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

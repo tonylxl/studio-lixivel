@@ -8,7 +8,7 @@ import TexteRoule from "@/components/TexteRoule";
 import { rdvHref } from "@/lib/site";
 import type { DonneesProto } from "./donnees";
 import { STUDIO } from "./textes";
-import { useProgres } from "./progres";
+import { useProgres } from "@/lib/useProgres";
 import s from "./v2.module.css";
 
 /**

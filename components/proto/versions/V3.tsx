@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import type { DonneesProto } from "./donnees";
 import { INTRO } from "./textes";
-import { useProgres } from "./progres";
+import { useProgres } from "@/lib/useProgres";
 import s from "./v3.module.css";
 
 /**

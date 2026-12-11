@@ -324,40 +324,7 @@
   height: 70svh;
 }
 
-/* ---------------------------------------------------------------------------
-   Le studio : portrait qui s'ouvre
-   --------------------------------------------------------------------------- */
-.studio {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.studio figcaption {
-  padding-left: var(--g);
-}
-
-.studioCadre {
-  position: relative;
-  height: min(760px, 85svh);
-  overflow: hidden;
-  background: var(--fond-lin);
-  will-change: clip-path;
-}
-
-.studioImg {
-  position: absolute;
-  inset: 0;
-}
-
-.studioImg img {
-  object-fit: cover;
-}
-
 @media (max-width: 760px) {
-  .studioCadre {
-    height: 560px;
-  }
   .projetTexte {
     padding: 24px var(--g);
   }

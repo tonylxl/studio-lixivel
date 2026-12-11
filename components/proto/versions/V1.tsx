@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useTransform } from "motion/react";
 import ServicesSombre from "@/components/ServicesBordeaux";
 import type { DonneesProto } from "./donnees";
 import { INTRO, PRESSE, STUDIO } from "./textes";
-import { useProgres } from "./progres";
+import { useProgres } from "@/lib/useProgres";
 import s from "./v1.module.css";
 
 /**
