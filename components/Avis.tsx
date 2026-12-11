@@ -78,22 +78,6 @@ export default function Avis({ items }: { items: AvisItem[] }) {
         </div>
       </div>
 
-      <ul className={styles.list}>
-        {items.map((it, n) => (
-          <li key={it.nom}>
-            <button
-              type="button"
-              className={styles.client}
-              aria-current={n === i || undefined}
-              onClick={() => setI(n)}
-            >
-              {n === i && <motion.span layoutId="avis-barre" className={styles.bar} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} />}
-              <span className="t-carte">{it.nom}</span>
-              <span className="t-serre c-2">{it.projet}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

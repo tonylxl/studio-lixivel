@@ -154,9 +154,9 @@
   padding-bottom: 160px;
 }
 
-/* Avis */
+/* Avis : beige plus clair que le lin (demande de Tony, 11 déc. 2026) */
 .avis {
-  background: var(--fond-lin);
+  background: #ede7e1;
 }
 
 /* Questions fréquentes */

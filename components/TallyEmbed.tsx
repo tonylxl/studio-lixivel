@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./TallyEmbed.module.css";
 
@@ -24,12 +24,41 @@ const DEMO_CHOIX = [
  */
 export default function TallyEmbed() {
   const [query, setQuery] = useState("");
+  // L’iframe n’apparaît qu’une fois la page prête : l’écoute des messages de Tally (hauteur) est alors en place.
+  const [pret, setPret] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
 
   const router = useRouter();
+  const iframe = useRef<HTMLIFrameElement>(null);
+
+  // Hauteur du questionnaire : Tally envoie la hauteur de chaque page, l’iframe prend toute cette hauteur
+  // pour qu’on fasse défiler la page du site (et pas un petit cadre dans le cadre). On ne compte pas
+  // sur le script de Tally pour ça : sans lui, les questions du bas restaient cachées dans l’iframe.
+  // Au changement de page du questionnaire, on remonte en haut du formulaire s’il est sorti de l’écran.
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== "https://tally.so" || !iframe.current) return;
+      let msg: { event?: string; payload?: { height?: number } };
+      try {
+        msg = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      if (msg?.event === "Tally.FormResized" && typeof msg.payload?.height === "number") {
+        iframe.current.style.height = `${Math.ceil(msg.payload.height)}px`;
+      } else if (msg?.event === "Tally.FormPageView") {
+        const haut = iframe.current.getBoundingClientRect().top;
+        const enTete = (document.querySelector("header") as HTMLElement | null)?.offsetHeight ?? 0;
+        if (haut < enTete) window.scrollTo({ top: window.scrollY + haut - enTete - 24 });
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   useEffect(() => {
     setQuery(window.location.search.replace(/^\?/, ""));
+    setPret(true);
   }, []);
 
   useEffect(() => {
@@ -91,8 +120,9 @@ export default function TallyEmbed() {
 
   return (
     <div className={styles.wrap}>
-      {(
+      {pret && (
         <iframe
+          ref={iframe}
           data-tally-src={`https://tally.so/embed/${FORM_ID}?${params.toString()}`}
           src={`https://tally.so/embed/${FORM_ID}?${params.toString()}`}
           loading="lazy"

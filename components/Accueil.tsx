@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,8 +37,7 @@ const PRESSE = [
 
 
 /** Contenu de la home. */
-/** Contenu de l’accueil. `avantApres` remplace la section Avant / après (tests du proto /proto/accueil). */
-export default function Accueil({ avantApres }: { avantApres?: ReactNode } = {}) {
+export default function Accueil() {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
   preload("/images/tabouret.webp", { as: "image", fetchPriority: "high" });
   const projets = getProjets().slice(0, 3);
@@ -187,14 +186,10 @@ export default function Accueil({ avantApres }: { avantApres?: ReactNode } = {})
 
         {/* Avis */}
         <section className={styles.avis} aria-labelledby="titre-avis">
-          {avantApres ?? (
-            <>
-              <SectionHead id="titre-avis" title="Avant / après" plain>
-                Ce qu’ils en disent, et ce que ça donne. Faites glisser pour comparer.
-              </SectionHead>
-              <Avis items={AVIS} />
-            </>
-          )}
+          <SectionHead id="titre-avis" title="Avant / après" plain>
+            Ce qu’ils en disent, et ce que ça donne. Faites glisser pour comparer.
+          </SectionHead>
+          <Avis items={AVIS} />
         </section>
 
         {/* Questions fréquentes */}

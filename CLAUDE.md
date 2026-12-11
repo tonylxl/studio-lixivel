@@ -93,7 +93,8 @@ Les numéros renvoient à la liste d’idées triée par Tony. Un lot = vérific
 - **Page Services (11 déc. 2026)** : contenu dans `components/PageServices.tsx`, `nouveautes()` dans `lib/formules.ts`. Tony garde les onglets actuels (protos épuré, liste, cartes testés puis supprimés) ; descriptions des formules raccourcies dans `formules.json` (2 à 3 phrases max).
 - **Portrait de Cindy (Le studio)** : les blocs photo n’ont plus de hauteur fixe, chaque photo porte son `aspectRatio` (`ratio()`, `lib/galerie.ts`) ; `SettleCard` accepte une prop `style`.
 - **Liens qui menaient à une page « .txt » (11 déc. 2026)** : bug de Next.js en export statique (si le chargement d’une page échoue pendant un clic, coupure réseau ou nouvelle version en ligne, il repart vers `/page.txt`). Corrigé par `scripts/corrige-next.mjs` (lancé en `prebuild`, vide le cache webpack quand il modifie Next) ; à revérifier après une mise à jour de Next.
-- **Section Avant / après de l’accueil (11 déc. 2026, en test)** : `Accueil` accepte une prop `avantApres` qui remplace la section ; variantes `/proto/accueil/actuel|grand|duo|grille` (`components/proto/`, noindex, `/proto` exclu dans `robots.ts`). Une fois le choix fait : l’appliquer, supprimer `app/proto`, `components/proto`, la prop et l’exclusion `/proto`.
+- **Section Avant / après de l’accueil (11 déc. 2026)** : Tony garde la version actuelle (protos grand / côte à côte / grille testés puis supprimés), sans la liste des prénoms en bas ; fond beige clair #ede7e1 (plus clair que le lin).
+- **Questionnaire Tally (page Contact)** : `TallyEmbed` règle lui-même la hauteur de l’iframe avec les messages de Tally (`Tally.FormResized`) pour qu’on fasse défiler la page et non un cadre dans le cadre, et remonte en haut du formulaire au changement de page (`Tally.FormPageView`) ; l’iframe n’est affichée qu’une fois l’écoute en place.
 - **Lot 5 · Mesure** : statistiques (31, proposé en plus) puis tableau de bord (32).
 
 ## Projet lié
