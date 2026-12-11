@@ -44,7 +44,7 @@
 
 .heroLead {
   max-width: 520px;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 24px;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -147,7 +147,7 @@
 
 .chiffreLabel {
   max-width: 200px;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 24px;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -172,7 +172,7 @@
 }
 
 .valeur {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 64px;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -198,14 +198,14 @@
 }
 
 .presseNom {
-  font-weight: 600;
+  font-weight: 400;
   font-size: 24px;
   letter-spacing: -0.01em;
 }
 
 .arrow {
   justify-self: end;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 24px;
   color: var(--bordure-legere);
   transition: color 0.25s var(--ease);

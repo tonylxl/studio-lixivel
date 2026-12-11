@@ -29,7 +29,7 @@
   object-position: 50% 25%;
 }
 
-/* « Le » à gauche de la vignette, « studio » à droite, en brun sur blanc */
+/* « Cindy » à gauche de la vignette, « Lixivel » à droite, en brun sur blanc */
 .mots {
   position: absolute;
   inset: 0;
@@ -37,9 +37,9 @@
   grid-template-columns: 1fr 20% 1fr;
   align-items: center;
   font-size: clamp(64px, 11vw, 168px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
   color: var(--texte);
   pointer-events: none;
 }
@@ -47,7 +47,7 @@
 .motG {
   grid-column: 1;
   justify-self: end;
-  padding-right: 0.18em;
+  padding-right: 0.14em;
 }
 
 .motD {
@@ -70,7 +70,7 @@
   left: 0;
   top: 18%;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 400;
   opacity: 0.85;
 }
 
@@ -80,7 +80,7 @@
   top: calc(18% + 32px);
   width: 380px;
   font-size: 21px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.06;
   letter-spacing: -0.02em;
 }
@@ -104,7 +104,7 @@
     height: 240vh;
   }
   .mots {
-    font-size: 15vw;
+    font-size: 11vw;
   }
   /* Téléphone : tout le texte en bas, en une colonne */
   .texte {

@@ -215,10 +215,18 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 
 /* --------------------------------------------------------------------------
    Typographie
+   Une seule graisse, regular (400), pour tous les titres et textes (demande de Tony du 11 déc. 2026,
+   plus de finesse). Exceptions : les titres des projets de l'accueil (.projetTitre, ZoomsAccueil) et
+   le gras dans le texte (strong), en 500. Polices chargées : 400 et 500 seulement.
    -------------------------------------------------------------------------- */
 
-.t-hero {
+strong,
+b {
   font-weight: 500;
+}
+
+.t-hero {
+  font-weight: 400;
   font-size: clamp(40px, 4.45vw, 64px);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -226,7 +234,7 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 }
 
 .t-xxl {
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(110px, 11.7vw, 168px);
   line-height: 0.88;
   letter-spacing: -0.05em;
@@ -240,7 +248,7 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 }
 
 .t-section {
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(30px, 2.8vw, 40px);
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -275,14 +283,14 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 }
 
 .t-accordeon {
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(20px, 1.67vw, 24px);
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
 .t-carte {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 18px;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -313,7 +321,7 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 }
 
 .t-surtitre {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 13px;
   line-height: 1;
   letter-spacing: 0;
@@ -321,7 +329,7 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 }
 
 .t-label {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -356,7 +364,7 @@ html[data-toned="false"] .pill--inverse:not(.is-active) {
 }
 
 .link {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .link:hover,
@@ -386,7 +394,7 @@ a:focus-visible > .trait {
   border-radius: var(--r-s);
   background: var(--fond-accent);
   color: var(--texte-inverse);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -509,6 +517,13 @@ a:focus-visible > .trait {
   padding: var(--sh-top) var(--g) 60px;
 }
 
+/* Petite illustration au trait après le titre (accueil, 11 déc. 2026) */
+.section-head__picto {
+  margin-left: 0.3em;
+  vertical-align: -0.08em;
+  color: var(--texte-accent);
+}
+
 .section-head--plain {
   border-top: 0;
 }
@@ -590,7 +605,7 @@ a:focus-visible > .trait {
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--bordure);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -629,7 +644,7 @@ a:focus-visible > .trait {
   padding: 6px 10px;
   border-radius: 999px;
   background: var(--fond-page);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -652,7 +667,7 @@ a:focus-visible > .trait {
 .plus-list li::before {
   content: "+";
   color: var(--texte-accent);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Tableau d'infos (lignes à filets) */

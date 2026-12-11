@@ -32,7 +32,7 @@
 }
 
 .meta dd {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Projets */
@@ -96,7 +96,7 @@
 .prose :global(h2),
 .prose :global(h3) {
   margin-top: 16px;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 22px;
   line-height: 1.2;
   color: var(--texte);

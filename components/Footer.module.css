@@ -1,37 +1,94 @@
-/* Pied de page « Géant + traînée » sur fond rose (labo /proto/footer) */
+/* Pied de page « Cercle » sur fond rose (labo /proto/footer) */
 
 .footer {
   position: relative;
-  overflow: hidden;
-  padding: var(--section) var(--g) 24px;
-  background: var(--fond-rose);
   color: var(--texte);
-  --ton: #e7bfc2; /* objets semés, ton sur ton */
 }
 
-.nowrap {
-  white-space: nowrap;
+/* ---------- Cercle : appel au rendez-vous ---------- */
+
+.scene {
+  height: 220svh;
 }
 
-/* Haut : appel au rendez-vous à gauche, infos à droite (à partir de --col, comme les en-têtes de section) */
-.haut,
-.bas,
-.nom {
-  position: relative;
-  z-index: 1;
+.colle {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fond-page);
 }
 
+.avant {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--g);
+  text-align: center;
+}
+
+.disque {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--g);
+  background: var(--fond-rose);
+}
+
+.disqueTexte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.disquePicto {
+  color: var(--texte-accent);
+  margin-bottom: 8px;
+}
+
+.disqueTitre {
+  font-weight: 400;
+  font-size: clamp(64px, 10vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
+}
+
+/* ---------- Infos, sur le même rose ---------- */
+
+.infosBloc {
+  padding: 80px var(--g) 32px;
+  background: var(--fond-rose);
+}
+
+/* Sans cercle (band={false}) : la marge habituelle d'une section en haut */
+.footer > .infosBloc:first-child {
+  padding-top: var(--section);
+}
+
+/* Haut : nom du studio à gauche, infos à droite (à partir de --col, comme les en-têtes de section) */
 .haut {
   display: grid;
   grid-template-columns: var(--col) 1fr;
   gap: 40px 24px;
 }
 
-.rdv {
+.marque {
+  align-self: start;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
+  align-items: center;
+  gap: 0.3em;
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.marquePicto {
+  color: var(--texte-accent);
 }
 
 /* Infos : trois groupes côte à côte, une seule taille de texte */
@@ -41,7 +98,7 @@
   grid-template-columns: repeat(3, minmax(0, auto));
   justify-content: space-between;
   gap: 32px 40px;
-  padding-top: 10px;
+  padding-top: 6px;
 }
 
 .liste {
@@ -90,85 +147,6 @@
   white-space: nowrap;
 }
 
-/* Nom géant sur toute la largeur, tabouret entre les deux mots */
-.nom {
-  margin-top: 24px;
-}
-
-.nomLigne {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 500;
-  font-size: 14.6vw;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  user-select: none;
-}
-
-.nomLigne > span:not(.tabouret) {
-  padding-bottom: 0.06em;
-}
-
-.tabouret {
-  flex: 0 0 auto;
-  width: 0.8em;
-  height: 0.8em;
-  background: currentColor;
-  transform: rotate(8deg);
-  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
-  mask: url("/images/tabouret.webp") center / contain no-repeat;
-}
-
-/* Traînée : objets ton sur ton semés par la souris, derrière le texte */
-.semis {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.seme {
-  position: absolute;
-  width: var(--taille, 160px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: var(--ton);
-  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
-  mask: url("/images/tabouret.webp") center / contain no-repeat;
-  animation: semer 1.6s var(--ease) forwards;
-}
-
-.seme[data-forme="fauteuil"] {
-  -webkit-mask-image: url("/images/fauteuil.webp");
-  mask-image: url("/images/fauteuil.webp");
-}
-
-.seme[data-forme="lampe"] {
-  -webkit-mask-image: url("/images/lampe.webp");
-  mask-image: url("/images/lampe.webp");
-}
-
-@keyframes semer {
-  0% {
-    transform: scale(0.2) rotate(calc(var(--rot) - 40deg));
-    opacity: 0;
-  }
-  18% {
-    transform: scale(1.05) rotate(var(--rot));
-    opacity: 1;
-  }
-  65% {
-    transform: scale(1) rotate(var(--rot));
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.85) rotate(calc(var(--rot) + 12deg)) translateY(30px);
-    opacity: 0;
-  }
-}
-
 @media (max-width: 1024px) {
   .haut {
     grid-template-columns: minmax(0, 1fr);
@@ -180,6 +158,12 @@
 }
 
 @media (max-width: 640px) {
+  .scene {
+    height: 180svh;
+  }
+  .infosBloc {
+    padding-top: 56px;
+  }
   .infos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -60,7 +60,7 @@
   translate: -50% -50%;
   white-space: nowrap;
   font-size: clamp(32px, 4.45vw, 64px);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.04em;
   animation: nom 1.3s var(--ease) 0.5s both;
 }

@@ -5,15 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import type { ServiceAccueil } from "@/data/servicesAccueil";
+import Picto from "./Picto";
 import styles from "./ZoomsAccueil.module.css";
 
 /**
- * Services de l’accueil, sur fond bordeaux (inspiré de la section « Expertise » de pda.archi, demande de Tony du 11 déc. 2026).
+ * Services de l’accueil, sur fond lin (beige foncé, à la place du bordeaux depuis le 11 déc. 2026 ; inspiré de la section « Expertise » de pda.archi, demande de Tony du 11 déc. 2026).
  * - Le fond sombre s'ouvre en cercle depuis le centre quand la section arrive (transition depuis le blanc).
  * - Grande phrase d'intro, puis la liste des formules en grand : la formule active est claire, les autres estompées.
  * - La formule active suit le défilement (ligne au milieu de l'écran) et le survol ; elle déplie son résumé et son tarif.
  * - À gauche, une petite photo collante change avec un zoom (1,2 → 1) et un volet qui monte.
- * Choix de Tony (11 déc. 2026) : fond bordeaux, texte clair ; descriptif « C » (tarif sur la ligne du titre,
+ * Choix de Tony (11 déc. 2026) : fond lin, texte brun ; descriptif « C » (tarif sur la ligne du titre,
  * première phrase du résumé et modalité dépliées) ; pas de compteur sous la photo.
  */
 /** Première phrase du résumé (variantes épurées). */
@@ -51,14 +52,13 @@ export default function ServicesBordeaux({ services }: { services: ServiceAccuei
       ref={section}
       className={styles.sombre}
       style={{ clipPath: reduce ? undefined : clipPath }}
-      data-clair
-      data-cta-clair
       aria-labelledby="titre-services"
       data-sans-reveal
     >
       <div className={styles.sombreHaut}>
         <h2 id="titre-services" className={`t-carte ${styles.sombreLabel}`}>
           Services
+          <Picto forme="lampe" taille={22} rotation={-6} className={styles.sombrePicto} />
         </h2>
         <p className={styles.sombreIntro}>
           Des prestations d’architecture intérieure modulables, de la conception à l’accompagnement des travaux, avec

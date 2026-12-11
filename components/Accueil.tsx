@@ -89,7 +89,7 @@ export default function Accueil({ loader = true }: { loader?: boolean } = {}) {
 
         {/* Projets */}
         <section aria-labelledby="titre-projets">
-          <SectionHead id="titre-projets" title="Projets sélectionnés">
+          <SectionHead id="titre-projets" title="Projets sélectionnés" picto="fauteuil">
             <Link href="/projets" className="link" style={{ color: "var(--texte)" }}>
               Voir tous les projets
             </Link>
@@ -112,7 +112,7 @@ export default function Accueil({ loader = true }: { loader?: boolean } = {}) {
 
         {/* Processus */}
         <section className={styles.processus} aria-labelledby="titre-processus">
-          <SectionHead id="titre-processus" title="Processus">
+          <SectionHead id="titre-processus" title="Processus" picto="tabouret">
             Quatre étapes, du questionnaire à la remise des clés. Nous vous répondons sous 48 h, et vous savez toujours
             où en est votre projet.
           </SectionHead>
@@ -127,7 +127,7 @@ export default function Accueil({ loader = true }: { loader?: boolean } = {}) {
 
         {/* Questions fréquentes */}
         <section className={styles.faq} aria-labelledby="titre-faq">
-          <SectionHead id="titre-faq" title="Questions fréquentes">
+          <SectionHead id="titre-faq" title="Questions fréquentes" picto="lampe">
             <p>Tarifs, projets à distance, premier contact : l’essentiel avant de vous lancer.</p>
             <Link href="/faq" className="link" style={{ color: "var(--texte)" }}>
               Voir toute la FAQ

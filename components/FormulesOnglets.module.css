@@ -55,7 +55,7 @@
 
 .ongletNom {
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .ongletTarif {
@@ -124,7 +124,7 @@
 
 .inclusTitre {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Nom de la formule précédente : ouvre son onglet */
@@ -160,7 +160,7 @@
 .meta dd {
   margin: 4px 0 0;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Le tarif ne se coupe jamais (« À partir de 55 €/m² ») */

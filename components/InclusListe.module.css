@@ -35,7 +35,7 @@ button.ligne:focus-visible,
   flex: none;
   width: 0.7em;
   color: var(--texte-accent);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .detail {

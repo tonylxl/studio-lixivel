@@ -1,116 +1,112 @@
 .hero {
   position: relative;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   height: min(900px, 100svh);
   min-height: 600px;
+  padding: calc(var(--header-h) + 8px) var(--g) 0;
   background: var(--fond-page);
+  overflow: hidden;
 }
 
-.inner {
+/* Titre à gauche, lieu calé à droite sur la dernière ligne du titre */
+.haut {
   position: relative;
   z-index: 2;
-  padding: calc(var(--header-h) + 8px) var(--g) 0;
-  pointer-events: none;
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px;
 }
 
 .titre {
+  grid-column: 1 / -1;
+  grid-row: 1;
   /* Largeur du titre, pas du conteneur : la gouttière de la grille reste à sa valeur sur grand écran */
   max-width: 900px;
-  animation: titre-entree 1s var(--ease) both;
+  animation: entree 1s var(--ease) both;
 }
 
-@keyframes titre-entree {
+.lieu {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+  padding-bottom: 0.5em;
+  animation: entree 1s var(--ease) 0.2s both;
+}
+
+@keyframes entree {
   from {
     opacity: 0;
     transform: translateY(24px);
   }
 }
 
-/* ---------- Arches ---------- */
+/* ---------- Blocs ---------- */
 
-.arches {
-  position: absolute;
-  z-index: 1;
-  left: var(--g);
-  right: var(--g);
-  bottom: 0;
-  height: 62%;
+.rangee {
+  flex: 1 1 auto;
   display: flex;
-  gap: 16px;
   align-items: flex-end;
+  gap: 16px;
+  margin-top: 48px;
+  min-height: 0;
 }
 
-.arche {
+.espace,
+.bloc {
+  flex-basis: 0;
+  min-width: 0;
+  transition:
+    flex-grow 1.2s var(--ease),
+    height 1.2s var(--ease);
+}
+
+.bloc {
   position: relative;
-  flex: 1 1 0;
   overflow: hidden;
-  border-radius: 999px 999px 0 0;
-  cursor: pointer;
-  transition: flex-grow 0.8s var(--ease), height 0.8s var(--ease), background-color 0.8s var(--ease);
-  animation: arche-monte 1.1s var(--ease) both;
-  animation-delay: calc(0.15s + var(--n) * 0.1s);
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  animation: monte 1.1s var(--ease) both;
+  animation-delay: calc(0.15s + var(--n) * 0.08s);
 }
 
-.arche:nth-child(1) {
-  height: 82%;
-}
-
-.arche:nth-child(2) {
-  height: 100%;
-}
-
-.arche:nth-child(3) {
-  height: 70%;
-}
-
-@media (hover: hover) {
-  .arches:hover .arche {
-    flex-grow: 0.75;
-  }
-
-  .arches .arche:hover {
-    flex-grow: 1.8;
-    height: 100%;
-  }
-
-  .arche:hover .objet {
-    transform: rotate(-4deg) scale(1.1) translateY(-6%);
-  }
-}
-
-/* Pendant le loader de l'accueil (LoaderAccueil), les arches attendent pour monter à sa sortie */
-:global(html[data-loader-pause]) .arche {
+/* Pendant le loader de l'accueil (LoaderAccueil), les blocs attendent pour monter à sa sortie */
+:global(html[data-loader-pause]) .bloc {
   animation-play-state: paused;
 }
 
-@keyframes arche-monte {
+@keyframes monte {
   from {
-    transform: translateY(100%);
+    transform: translateY(105%);
   }
 }
 
-/* Objet au trait, ton sur ton (silhouette en masque CSS) */
+/* Petite illustration ton sur ton, en haut à gauche du bloc */
 .objet {
   position: absolute;
-  left: 50%;
-  bottom: 8%;
-  width: min(84%, 340px);
-  aspect-ratio: 1;
-  translate: -50% 0;
-  transform: rotate(8deg);
-  transition: transform 0.8s var(--ease), background-color 0.8s var(--ease);
-  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
-  mask: url("/images/tabouret.webp") center / contain no-repeat;
+  top: 20px;
+  left: 20px;
+  width: 64px !important;
+  height: 64px !important;
+  transition: rotate 0.6s var(--ease), scale 0.6s var(--ease);
 }
 
-.objet[data-forme="fauteuil"] {
-  -webkit-mask-image: url("/images/fauteuil.webp");
-  mask-image: url("/images/fauteuil.webp");
+@media (hover: hover) {
+  .bloc:hover .objet {
+    rotate: 0deg !important;
+    scale: 1.15;
+  }
 }
 
-.objet[data-forme="lampe"] {
-  -webkit-mask-image: url("/images/lampe.webp");
-  mask-image: url("/images/lampe.webp");
+.chiffre {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
 }
 
 @media (max-width: 1024px) {
@@ -124,15 +120,49 @@
     height: min(680px, 100svh);
     min-height: 560px;
   }
-  .arches {
-    height: 52%;
+  .haut {
+    grid-template-columns: 1fr;
+  }
+  .lieu {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+    padding-bottom: 0;
+  }
+  .rangee {
     gap: 8px;
+    margin-top: 32px;
+  }
+  .bloc {
+    border-radius: var(--r-s) var(--r-s) 0 0;
+  }
+  .objet {
+    top: 10px;
+    left: 10px;
+    width: 28px !important;
+    height: 28px !important;
+  }
+  /* Le bloc « +300 » garde la place de son chiffre */
+  .bloc:last-child {
+    min-width: 64px;
+  }
+  .chiffre {
+    top: 10px;
+    left: 10px;
+  }
+  .chiffre :global(.t-section) {
+    font-size: 20px;
+  }
+  .chiffre :global(.t-petit) {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .titre,
-  .arche {
+  .lieu,
+  .bloc {
     animation: none;
   }
 }

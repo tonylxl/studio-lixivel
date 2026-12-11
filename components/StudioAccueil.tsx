@@ -9,7 +9,8 @@ import styles from "./StudioAccueil.module.css";
 
 /**
  * Section « Le studio » de l'accueil (choix de Tony du 11 déc. 2026, d'après la version Éditorial et la page Studio de pda.archi).
- * Le portrait de Cindy part en vignette (cadrée sur le visage) et grandit jusqu'au plein écran. « Le » et « studio »,
+ * Le portrait de Cindy part en vignette (cadrée sur le visage) et grandit jusqu'au plein écran. « Cindy » et « Lixivel »
+ * (deux mots de longueur proche, pour l'équilibre ; « Le » / « studio » était bancal, retour de Tony du 11 déc. 2026),
  * en brun sur blanc de chaque côté de la vignette, sont poussés vers les bords par la photo (jamais posés dessus).
  * Une fois la photo ouverte, le texte apparaît en blanc directement sur la photo, sans voile : « Le studio » et la
  * présentation en haut à gauche, la légende et le lien en bas à gauche.
@@ -52,10 +53,10 @@ export default function StudioAccueil() {
         </motion.div>
         <div className={styles.mots} style={{ translate: `0 ${HAUTEUR - 50}%` }} aria-hidden>
           <motion.span className={styles.motG} style={{ x: xG }}>
-            Le
+            Cindy
           </motion.span>
           <motion.span className={styles.motD} style={{ x: xD }}>
-            studio
+            Lixivel
           </motion.span>
         </div>
         <motion.div className={styles.texte} style={{ opacity: texteOp, y: texteY }}>
