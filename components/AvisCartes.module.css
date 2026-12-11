@@ -1,0 +1,93 @@
+/* Accueil · Avis en cartes de couleur qui défilent */
+.zone {
+  padding-bottom: var(--section);
+}
+
+.tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--g) 48px;
+}
+
+.tete h2 {
+  max-width: 900px;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.defile {
+  overflow: hidden;
+}
+
+.defile ul {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: defile 50s linear infinite;
+}
+
+.defile:hover ul {
+  animation-play-state: paused;
+}
+
+@keyframes defile {
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+.defile li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  width: 460px;
+  min-height: 380px;
+  padding: 48px 44px 44px;
+  border-radius: var(--r-xl);
+}
+
+.texte {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.nom {
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .defile {
+    overflow-x: auto;
+  }
+  .defile ul {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .tete {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 32px;
+  }
+  .defile li {
+    width: 300px;
+    min-height: 320px;
+    padding: 32px 28px 28px;
+  }
+  .texte {
+    font-size: 22px;
+  }
+}

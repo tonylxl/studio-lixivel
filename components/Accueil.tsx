@@ -12,7 +12,7 @@ import ServicesBordeaux from "@/components/ServicesBordeaux";
 import { ProjetsZoom } from "@/components/ZoomsAccueil";
 import StudioAccueil from "@/components/StudioAccueil";
 import { servicesAccueil } from "@/data/servicesAccueil";
-import Avis from "@/components/Avis";
+import AvisCartes from "@/components/AvisCartes";
 import Accordion from "@/components/Accordion";
 import { FAQ_ACCUEIL } from "@/data/faq";
 import { AVIS } from "@/data/avis";
@@ -108,9 +108,6 @@ export default function Accueil() {
         {/* Services */}
         <ServicesBordeaux services={servicesAccueil()} />
 
-        {/* Le studio */}
-        <StudioAccueil />
-
         {/* Processus */}
         <section className={styles.processus} aria-labelledby="titre-processus">
           <SectionHead id="titre-processus" title="Processus">
@@ -120,13 +117,11 @@ export default function Accueil() {
           <ProcessCards />
         </section>
 
+        {/* Le studio */}
+        <StudioAccueil />
+
         {/* Avis */}
-        <section className={styles.avis} aria-labelledby="titre-avis">
-          <SectionHead id="titre-avis" title="Avant / après" plain>
-            Ce qu’ils en disent, et ce que ça donne. Faites glisser pour comparer.
-          </SectionHead>
-          <Avis items={AVIS} />
-        </section>
+        <AvisCartes items={AVIS} source="avis-accueil" />
 
         {/* Questions fréquentes */}
         <section className={styles.faq} aria-labelledby="titre-faq">

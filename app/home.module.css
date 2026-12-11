@@ -146,20 +146,15 @@
 }
 
 /* Processus */
+/* après la section Services (fond bordeaux) : marge haute d’une section colorée */
 .processus {
-  padding-bottom: var(--section);
-}
-
-/* Avis : beige plus clair que le lin (demande de Tony, 11 déc. 2026) */
-.avis {
-  background: #ede7e1;
-  /* fond coloré : même marge en haut (titre) et en bas */
   padding-top: calc(var(--section) - var(--sh-top));
+  padding-bottom: var(--section);
 }
 
 /* Questions fréquentes */
 .faq {
-  padding-block: var(--section);
+  padding-bottom: var(--section);
 }
 
 /* Instagram */
