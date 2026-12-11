@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import Opening from "@/components/Opening";
 import Footer from "@/components/Footer";
@@ -13,8 +12,8 @@ import { rdvHref } from "@/lib/site";
 import { JsonLd, faqJsonLd, servicesJsonLd } from "@/lib/seo";
 import styles from "@/app/services/services.module.css";
 
-/** Contenu de la page Services. `formules` remplace la section des formules (tests du proto /proto/services). */
-export default function PageServices({ formules }: { formules?: ReactNode }) {
+/** Contenu de la page Services. */
+export default function PageServices() {
   return (
     <>
       <Opening
@@ -40,11 +39,9 @@ export default function PageServices({ formules }: { formules?: ReactNode }) {
 
       <main id="contenu">
         <section className={styles.formules} aria-label="Nos formules">
-          {formules ?? (
-            <div className="wrap">
-              <FormulesOnglets formules={FORMULES} />
-            </div>
-          )}
+          <div className="wrap">
+            <FormulesOnglets formules={FORMULES} />
+          </div>
         </section>
 
         {/* Comparatif */}
