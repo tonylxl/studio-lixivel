@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,8 +36,15 @@ const PRESSE = [
 ];
 
 
+type Props = {
+  /** Protos : remplacent un bloc de la home (page /proto/accueil). Vides = la vraie home. */
+  projetsListe?: ReactNode;
+  services?: ReactNode;
+  studioPortrait?: ReactNode;
+};
+
 /** Contenu de la home. */
-export default function Accueil() {
+export default function Accueil({ projetsListe, services, studioPortrait }: Props = {}) {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
   preload("/images/tabouret.webp", { as: "image", fetchPriority: "high" });
   const projets = getProjets().slice(0, 3);
@@ -90,6 +97,7 @@ export default function Accueil() {
               Voir tous les projets
             </Link>
           </SectionHead>
+          {projetsListe ?? (
           <div className={styles.projets}>
             {projets.map((p, i) => (
               <Fragment key={p.slug}>
@@ -125,10 +133,11 @@ export default function Accueil() {
               </Fragment>
             ))}
           </div>
+          )}
         </section>
 
         {/* Services */}
-        <ServicesAccueil />
+        {services ?? <ServicesAccueil />}
 
         {/* Le studio */}
         <section className={styles.studio} aria-labelledby="titre-studio">
@@ -141,6 +150,7 @@ export default function Accueil() {
               Découvrir le studio
             </Link>
           </SectionHead>
+          {studioPortrait ?? (
           <div className={styles.studioImgs}>
             <figure>
               <ScrollZoom className={styles.studioImg}>
@@ -154,6 +164,7 @@ export default function Accueil() {
               <figcaption className="t-carte">Cindy, fondatrice</figcaption>
             </figure>
           </div>
+          )}
         </section>
 
         {/* Processus */}

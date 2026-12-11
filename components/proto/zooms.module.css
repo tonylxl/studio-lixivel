@@ -1,0 +1,382 @@
+/* Protos zooms + Services sur fond sombre (page /proto/accueil) */
+
+/* ---------------------------------------------------------------------------
+   Services sur fond sombre
+   --------------------------------------------------------------------------- */
+.sombre {
+  --nuit: #2a2424; /* brun presque noir, plus profond que --fond-sombre (#494141) */
+  --clair: var(--texte-inverse);
+  --estompe: rgba(255, 229, 227, 0.22);
+  position: relative;
+  padding: 140px var(--g) 120px;
+  background: var(--nuit);
+  color: var(--clair);
+  will-change: clip-path;
+}
+
+.sombreHaut {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  margin-bottom: 120px;
+}
+
+.sombreLabel {
+  opacity: 0.6;
+  font-weight: 500;
+}
+
+/* Grande phrase, retrait de première ligne comme pda */
+.sombreIntro {
+  grid-column: 1 / -1;
+  max-width: 1180px;
+  margin-top: 24px;
+  font-size: clamp(30px, 3.35vw, 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-indent: 12%;
+}
+
+.sombreCorps {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: start;
+}
+
+.sombreVisuel {
+  position: sticky;
+  top: calc(50svh - 190px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(300px, 70%);
+}
+
+.sombreCadre {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-m);
+  background: #3a3333;
+}
+
+/* Changement de photo : volet qui monte + zoom 1,2 → 1 */
+.sombreImg {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.2);
+  transition: clip-path 0.9s var(--ease), transform 1.2s var(--ease);
+}
+
+.sombreImg[data-actif] {
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+.sombreImg img {
+  object-fit: cover;
+}
+
+.sombreImg[data-plan] {
+  background: var(--fond-doux);
+}
+
+.sombreImg[data-plan] img {
+  object-fit: contain;
+  padding: 16px;
+}
+
+.sombreCompteur {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.sombreListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Filets seulement entre deux lignes */
+.sombreLigne + .sombreLigne {
+  border-top: 1px solid rgba(255, 229, 227, 0.14);
+}
+
+.sombreLien {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  color: var(--estompe);
+  transition: color 0.5s var(--ease);
+}
+
+.sombreLigne[data-actif] .sombreLien {
+  color: var(--clair);
+}
+
+.sombreTitre {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.sombreNum {
+  min-width: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sombrePlus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--clair);
+  color: var(--nuit);
+  font-size: 18px;
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+
+.sombreLigne[data-actif] .sombrePlus {
+  opacity: 1;
+  transform: none;
+}
+
+/* Détail qui se déplie (astuce grid 0fr → 1fr) */
+.sombreDetail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s var(--ease);
+}
+
+.sombreDetail > div {
+  overflow: hidden;
+}
+
+.sombreLigne[data-actif] .sombreDetail {
+  grid-template-rows: 1fr;
+}
+
+.sombreDetailIn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 40px;
+  align-items: end;
+  padding: 0 0 28px 38px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
+}
+
+.sombreLigne[data-actif] .sombreDetailIn {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+.sombreDetailIn > p:first-of-type {
+  max-width: 420px;
+  color: rgba(255, 229, 227, 0.75);
+}
+
+.sombreDetailMedia {
+  display: none;
+}
+
+.sombrePrix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sombrePrixMontant {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sombreModalite {
+  opacity: 0.6;
+}
+
+.sombreBas {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  margin-top: 56px;
+}
+
+.sombreTout {
+  grid-column: 2;
+  justify-self: start;
+  font-weight: 500;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 100% 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease);
+}
+
+.sombreTout:hover {
+  background-position: 0 100%;
+  background-size: 0 1px;
+}
+
+@media (max-width: 900px) {
+  .sombre {
+    padding: 96px var(--g) 80px;
+  }
+  .sombreHaut {
+    margin-bottom: 64px;
+  }
+  .sombreCorps,
+  .sombreBas {
+    grid-template-columns: 1fr;
+  }
+  .sombreVisuel {
+    display: none;
+  }
+  .sombreTout {
+    grid-column: 1;
+  }
+  .sombreDetailIn {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+  .sombreDetailMedia {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-m);
+  }
+  .sombreDetailMedia img {
+    object-fit: cover;
+  }
+  .sombrePrix {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Projets : entrée cadrée → plein écran, recul de la précédente
+   --------------------------------------------------------------------------- */
+.projets {
+  position: relative;
+}
+
+.projet {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--texte-inverse);
+  will-change: clip-path;
+}
+
+.projetScene {
+  position: absolute;
+  inset: 0;
+  background: var(--fond-sombre);
+  transform-origin: 50% 40%;
+}
+
+.projetFond {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.projetFond img {
+  object-fit: cover;
+}
+
+.projetVoile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 8, 8, 0.3) 0%, rgba(20, 8, 8, 0) 50%, rgba(20, 8, 8, 0.55) 100%);
+}
+
+.projetNuit {
+  position: absolute;
+  inset: 0;
+  background: #140808;
+}
+
+.projetTexte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px var(--g);
+}
+
+.projetTexte h3 {
+  margin: 0;
+}
+
+.projetTop {
+  display: flex;
+  justify-content: space-between;
+}
+
+.projetLien {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.projetPause {
+  height: 70svh;
+}
+
+/* ---------------------------------------------------------------------------
+   Le studio : portrait qui s'ouvre
+   --------------------------------------------------------------------------- */
+.studio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.studio figcaption {
+  padding-left: var(--g);
+}
+
+.studioCadre {
+  position: relative;
+  height: min(760px, 85svh);
+  overflow: hidden;
+  background: var(--fond-lin);
+  will-change: clip-path;
+}
+
+.studioImg {
+  position: absolute;
+  inset: 0;
+}
+
+.studioImg img {
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .studioCadre {
+    height: 560px;
+  }
+  .projetTexte {
+    padding: 24px var(--g);
+  }
+}
