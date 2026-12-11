@@ -3,6 +3,7 @@ titre: Narcisse coiffure
 sousTitre: salon de coiffure
 ville: Lyon
 annee: 2026
+couleur: lin
 ordre: 4
 cover: /images/image-03-12-2026-a-12-55.jpg
 coverAlt: >-

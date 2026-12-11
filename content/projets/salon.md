@@ -2,6 +2,7 @@
 titre: "Salle, Salon "
 ville: Paris
 annee: 2026
+couleur: ardoise
 cover: /images/jdkjjk.png
 coverAlt: >-
   Un salon chic et contemporain aux accents rétro, où les boiseries sombres, les
