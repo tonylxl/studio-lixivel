@@ -25,14 +25,21 @@ type Props = {
   cadrage?: string;
   /** Décalage de la photo dans la vignette au départ (ex. « -10vw » si la personne n'est pas au centre), ramené à 0 en plein écran. */
   decalage?: string;
+  /** Hauteur (en % de l'écran) du centre de la vignette de départ : plus petit = vignette plus haute, sur le visage. */
+  hauteur?: number;
 };
 
-export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50% 25%", decalage = "0vw" }: Props) {
+export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50% 25%", decalage = "0vw", hauteur = 50 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const p = useProgres(ref, ["start start", "end end"]);
   const t = useTransform(p, [0, 0.7], [0, 1]);
   // Vignette : 20 % de large × 40 % de haut au départ, plein écran à l'arrivée.
-  const clipPath = useTransform(t, (v) => `inset(${(1 - v) * 30}% ${(1 - v) * 40}% ${(1 - v) * 30}% ${(1 - v) * 40}% round ${(1 - v) * 24}px)`);
+  const haut = hauteur - 20;
+  const bas = 100 - hauteur - 20;
+  const clipPath = useTransform(
+    t,
+    (v) => `inset(${(1 - v) * haut}% ${(1 - v) * 40}% ${(1 - v) * bas}% ${(1 - v) * 40}% round ${(1 - v) * 24}px)`,
+  );
   const scale = useTransform(t, [0, 1], [1.4, 1]);
   // Sur téléphone (photo recadrée en hauteur), le cadrage suffit : pas de décalage.
   const [depart, setDepart] = useState(decalage);
@@ -51,12 +58,12 @@ export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50
     <section ref={ref} className={styles.section} aria-labelledby="titre-studio" data-sans-reveal>
       <div className={styles.sticky}>
         <motion.div className={styles.cadre} style={{ clipPath }}>
-          <motion.div className={styles.remplir} style={{ scale, x }}>
+          <motion.div className={styles.remplir} style={{ scale, x, transformOrigin: `50% ${hauteur}%` }}>
             <Image src={src} alt={alt} fill sizes="100vw" quality={90} style={{ objectPosition: cadrage }} />
           </motion.div>
           <motion.div className={styles.degrade} style={{ opacity: degrade }} aria-hidden />
         </motion.div>
-        <div className={styles.mots} aria-hidden>
+        <div className={styles.mots} style={{ translate: `0 ${hauteur - 50}%` }} aria-hidden>
           <motion.span className={styles.motG} style={{ x: xG }}>
             Le
           </motion.span>

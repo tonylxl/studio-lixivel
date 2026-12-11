@@ -13,10 +13,10 @@ export default function ProtoAccueil() {
     <Accueil
       studio={
         <StudioEdito
-          src="/images/portrait.jpg"
-          alt="Portrait de Cindy dans son bureau"
-          cadrage="58% 40%"
-          decalage="-10vw"
+          src="/images/cindy-portrait-beige.webp"
+          alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
+          cadrage="50% 25%"
+          hauteur={36}
           phrase="Des intérieurs élégants, chaleureux et accessibles au plus grand nombre."
           signature="Cindy Lixivel, architecte d’intérieur et fondatrice du studio"
         />
