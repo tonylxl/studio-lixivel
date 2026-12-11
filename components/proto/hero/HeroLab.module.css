@@ -1,0 +1,592 @@
+/* Proto : labo du hero (hors menu, noindex) */
+
+.page[data-sombre] {
+  --texte-hero: var(--texte-inverse);
+}
+
+.page[data-sombre] :global(header:not([data-scrolled])) {
+  color: var(--texte-inverse);
+}
+
+.page[data-sombre] :global(header:not([data-scrolled]) .btn) {
+  background: var(--fond-rose);
+  color: var(--texte);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: min(900px, 100svh);
+  min-height: 600px;
+  background: var(--hero-fond);
+  color: var(--texte-hero, var(--texte));
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--header-h) + 8px) var(--g) 0;
+  pointer-events: none;
+}
+
+.titre {
+  max-width: 900px;
+  animation: entree 1s var(--ease) both;
+}
+
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- Objet ---------- */
+
+.objet {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--encre);
+  -webkit-mask: var(--img) center / contain no-repeat;
+  mask: var(--img) center / contain no-repeat;
+  transition: background-color 0.6s var(--ease);
+}
+
+.objet--original {
+  background: var(--img) center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.fondu {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s var(--ease), background-color 0.6s var(--ease);
+}
+
+.objet[data-forme="fauteuil"].fondu {
+  inset: 4% 12%;
+  width: auto;
+}
+
+/* ---------- 1. Géant ---------- */
+
+.geant {
+  position: absolute;
+  z-index: 1;
+  left: 22.3%;
+  top: 190px;
+  width: min(718px, 50vw);
+  aspect-ratio: 1;
+}
+
+.hero[data-incline] .geant,
+.hero[data-incline] .trace {
+  rotate: 8deg;
+}
+
+/* ---------- 2. Tracé ---------- */
+
+.trace {
+  position: absolute;
+  z-index: 1;
+  right: 8%;
+  bottom: 6%;
+  width: min(620px, 46vw);
+  aspect-ratio: 1;
+}
+
+.traceObjet {
+  position: absolute;
+  inset: 0;
+  animation: trace var(--duree) linear both;
+}
+
+@keyframes trace {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+  }
+  85% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+/* ---------- 3. Trio ---------- */
+
+.trio {
+  position: absolute;
+  z-index: 1;
+  left: var(--g);
+  right: var(--g);
+  bottom: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  align-items: end;
+}
+
+.trioCase {
+  width: 78%;
+  margin: 0 auto;
+  animation: monte 1s var(--ease) both, flotte 5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--n) * 0.12s), calc(var(--n) * -1.7s);
+}
+
+.hero[data-incline] .trioCase {
+  rotate: calc((var(--n) - 1) * 7deg);
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+}
+
+@keyframes flotte {
+  to {
+    translate: 0 -18px;
+  }
+}
+
+/* ---------- 4. Arches ---------- */
+
+.arches {
+  position: absolute;
+  z-index: 1;
+  left: var(--g);
+  right: var(--g);
+  bottom: 0;
+  height: 62%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+
+.arche {
+  position: relative;
+  height: calc(100% - var(--n) * 12%);
+  border-radius: 999px 999px 0 0;
+  transition: background-color 0.8s var(--ease);
+  animation: arche 1.1s var(--ease) both;
+  animation-delay: calc(var(--n) * 0.1s);
+}
+
+.arche:nth-child(2) {
+  height: 100%;
+}
+
+.arche:nth-child(1) {
+  height: 82%;
+}
+
+.arche:nth-child(3) {
+  height: 70%;
+}
+
+.arche {
+  overflow: hidden;
+}
+
+.archeObjet {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 10%;
+  width: auto;
+}
+
+.hero[data-incline] .archeObjet {
+  rotate: 6deg;
+}
+
+@keyframes arche {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- 5. Écran partagé ---------- */
+
+.split {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--header-h) + 8px);
+  right: var(--g);
+  bottom: 40px;
+  width: 46%;
+  border-radius: var(--r-xl);
+  transition: background-color 0.6s var(--ease);
+  animation: split 1s var(--ease) both;
+}
+
+.split .objet {
+  inset: 14%;
+  width: auto;
+  aspect-ratio: auto;
+}
+
+.split .objet[data-forme="fauteuil"] {
+  inset: 18% 22%;
+}
+
+.hero[data-incline] .split .objet {
+  rotate: 8deg;
+}
+
+@keyframes split {
+  from {
+    clip-path: inset(50% 0 50% 0 round var(--r-xl));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--r-xl));
+  }
+}
+
+.hero[data-mise="split"] .titre {
+  max-width: 48%;
+}
+
+/* ---------- 6. Dans le titre ---------- */
+
+.hero[data-mise="texte"] .inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.titreGrand {
+  max-width: 1200px;
+  font-size: clamp(48px, 7.2vw, 120px);
+  line-height: 1.02;
+}
+
+.pastille {
+  position: relative;
+  display: inline-block;
+  vertical-align: -0.08em;
+  width: 1.9em;
+  height: 0.86em;
+  border-radius: 999px;
+  overflow: hidden;
+  transition: background-color 0.6s var(--ease);
+}
+
+.pastille .objet {
+  inset: 6% 18%;
+  width: auto;
+  aspect-ratio: auto;
+}
+
+.hero[data-incline] .pastille .objet {
+  rotate: 8deg;
+}
+
+/* ---------- 7. Parallaxe ---------- */
+
+.parallaxe {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paraObjet {
+  position: absolute;
+  width: auto;
+  translate: calc(var(--mx) * var(--p) * -50px) calc(var(--my) * var(--p) * -40px);
+  rotate: calc(var(--rot) + var(--mx) * var(--p) * 4deg);
+  transition: translate 0.9s var(--ease), rotate 0.9s var(--ease), background-color 0.6s var(--ease);
+  animation: apparait 1s var(--ease) both;
+  animation-delay: calc(var(--n) * 0.08s);
+}
+
+@keyframes apparait {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@media (hover: none) {
+  .paraObjet {
+    animation: apparait 1s var(--ease) both, derive 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes derive {
+  to {
+    transform: translate(calc(var(--p) * 20px), calc(var(--p) * -24px));
+  }
+}
+
+/* ---------- 8. Tampons ---------- */
+
+.tampons {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  touch-action: pan-y;
+}
+
+.astuce {
+  position: absolute;
+  right: var(--g);
+  bottom: 40px;
+  font-size: 14px;
+  opacity: 0.7;
+  animation: clignote 2s ease-in-out infinite alternate;
+}
+
+@keyframes clignote {
+  to {
+    opacity: 0.3;
+  }
+}
+
+.tampon {
+  position: absolute;
+  width: 200px;
+  aspect-ratio: 1;
+  margin: -100px 0 0 -100px;
+  border-radius: 999px;
+  padding: 26px;
+  rotate: var(--rot);
+  pointer-events: none;
+  animation: tampon 1.4s var(--ease) both;
+}
+
+@keyframes tampon {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+  15% {
+    scale: 1;
+    opacity: 1;
+  }
+  70% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 0.85;
+    opacity: 0;
+  }
+}
+
+/* ---------- Suite ---------- */
+
+.suite {
+  height: 70vh;
+  padding: 80px var(--g);
+}
+
+/* ---------- Panneau de réglages ---------- */
+
+.panneau {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: 16px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100svh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-radius: var(--r-m);
+  box-shadow: 0 12px 40px rgba(73, 65, 65, 0.18);
+  color: var(--texte);
+  font-size: 12px;
+}
+
+.panneau:not([data-ouvert]) {
+  width: auto;
+}
+
+.panneauBtn {
+  padding: 12px 18px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panneauCorps {
+  overflow-y: auto;
+  padding: 0 18px 18px;
+  overscroll-behavior: contain;
+}
+
+.groupe + .groupe {
+  margin-top: 12px;
+}
+
+.groupeTitre {
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-2);
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.choixBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure-legere);
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.choixBtn:hover {
+  background: var(--fond-survol);
+}
+
+.choixBtn[data-actif] {
+  background: var(--fond-sombre);
+  border-color: var(--fond-sombre);
+  color: #fff;
+}
+
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.pastilleBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+
+.pastilleBtn:hover {
+  transform: scale(1.12);
+}
+
+.pastilleBtn[data-actif] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--fond-sombre);
+}
+
+.nuancier {
+  display: inline-flex;
+}
+
+.nuancier i {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.nuancier i + i {
+  margin-left: -4px;
+}
+
+.info {
+  margin-top: 6px;
+  color: var(--texte-2);
+  line-height: 1.4;
+}
+
+.reinit {
+  margin-top: 16px;
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--texte-2);
+}
+
+/* ---------- Tablette / téléphone ---------- */
+
+@media (max-width: 1024px) {
+  .geant {
+    width: 560px;
+    left: 50%;
+    translate: -45% 0;
+    top: auto;
+    bottom: 60px;
+  }
+  .split {
+    top: auto;
+    left: var(--g);
+    width: auto;
+    height: 52%;
+  }
+  .hero[data-mise="split"] .titre {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    height: min(680px, 100svh);
+    min-height: 560px;
+  }
+  .geant {
+    width: 300px;
+    bottom: 96px;
+    translate: -50% 0;
+  }
+  .trace {
+    width: 72vw;
+  }
+  .trio {
+    gap: 8px;
+  }
+  .arches {
+    height: 46%;
+    gap: 8px;
+  }
+  .paraObjet {
+    scale: 0.5;
+  }
+  .tampon {
+    width: 130px;
+    margin: -65px 0 0 -65px;
+    padding: 16px;
+  }
+  .panneau {
+    max-height: 50svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titre,
+  .trioCase,
+  .arche,
+  .split,
+  .paraObjet,
+  .traceObjet {
+    animation: none;
+  }
+}
