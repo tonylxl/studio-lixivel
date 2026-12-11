@@ -1,0 +1,171 @@
+/* ───────── Section avant / après ───────── */
+.section {
+  padding-bottom: 160px;
+}
+
+.grand {
+  aspect-ratio: 16 / 8;
+}
+
+.legende {
+  margin-top: 32px;
+  align-items: start;
+}
+
+.qui {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fleches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.fleches button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
+  font-size: 18px;
+  transition: background-color 0.25s var(--ease);
+}
+
+.fleches button:hover {
+  background: var(--fond-page);
+}
+
+.citation {
+  font-size: 22px;
+  line-height: 1.4;
+  animation: fondu 0.4s var(--ease);
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  animation: fondu 0.4s var(--ease);
+}
+
+.duoPhoto {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+}
+
+.duoPhoto img {
+  object-fit: cover;
+}
+
+.duoPhoto figcaption {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 16px;
+}
+
+.grilleSlider {
+  aspect-ratio: 3 / 2;
+}
+
+.grilleNom {
+  margin: 20px 0 6px;
+}
+
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───────── Panneau de choix des variantes ───────── */
+.panneau {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  padding: 12px 14px 14px;
+  border-radius: var(--r-m);
+  background: rgba(73, 65, 65, 0.94);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.panneauTitre {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.panneauOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.panneauOptions a {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+}
+
+.panneauOptions a[aria-current] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--fond-sombre);
+}
+
+/* ───────── Téléphone ───────── */
+@media (max-width: 760px) {
+  .section {
+    padding-bottom: 100px;
+  }
+  .grand {
+    aspect-ratio: 4 / 5;
+  }
+  .duo {
+    gap: 8px;
+  }
+  .duoPhoto {
+    aspect-ratio: 3 / 4;
+  }
+  .duoPhoto {
+    border-radius: var(--r-m);
+  }
+  .duoPhoto figcaption {
+    top: 12px;
+    left: 12px;
+  }
+  .grille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .citation {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citation,
+  .duo {
+    animation: none;
+  }
+}
