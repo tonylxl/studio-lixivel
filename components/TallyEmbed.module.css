@@ -3,6 +3,67 @@
   min-height: 560px;
 }
 
+.suiteZone {
+  position: sticky;
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 0;
+}
+
+.suite {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 999px;
+  background: var(--fond-sombre);
+  color: #fff;
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(73, 65, 65, 0.25);
+  transform: translateY(calc(-100% + 12px));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.suite[data-visible] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-100%);
+}
+
+.suiteFleche {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  animation: suite-rebond 1.6s var(--ease) infinite;
+}
+
+@keyframes suite-rebond {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suiteFleche {
+    animation: none;
+  }
+}
+
 .iframe {
   border: 0;
   width: 100%;

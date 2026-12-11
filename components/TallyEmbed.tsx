@@ -26,6 +26,8 @@ export default function TallyEmbed() {
   const [query, setQuery] = useState("");
   // L’iframe n’apparaît qu’une fois la page prête : l’écoute des messages de Tally (hauteur) est alors en place.
   const [pret, setPret] = useState(false);
+  // Repère « faites défiler » : visible tant que le bas du questionnaire (et son bouton Suivant) est sous l’écran.
+  const [suite, setSuite] = useState(false);
   const [choice, setChoice] = useState<number | null>(null);
 
   const router = useRouter();
@@ -79,6 +81,26 @@ export default function TallyEmbed() {
     return () => window.removeEventListener("message", onMessage);
   }, [router]);
 
+  useEffect(() => {
+    if (!pret) return;
+    const maj = () => {
+      const el = iframe.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      setSuite(r.top < innerHeight - 160 && r.bottom > innerHeight + 40);
+    };
+    maj();
+    addEventListener("scroll", maj, { passive: true });
+    addEventListener("resize", maj);
+    const ro = new ResizeObserver(maj);
+    if (iframe.current) ro.observe(iframe.current);
+    return () => {
+      removeEventListener("scroll", maj);
+      removeEventListener("resize", maj);
+      ro.disconnect();
+    };
+  }, [pret]);
+
   if (!FORM_ID) {
     return (
       <div className={styles.mock}>
@@ -131,6 +153,23 @@ export default function TallyEmbed() {
           title="Questionnaire Studio Lixivel"
           className={styles.iframe}
         />
+      )}
+      {pret && (
+        <div className={styles.suiteZone} data-sans-reveal>
+          <button
+            type="button"
+            className={styles.suite}
+            data-visible={suite || undefined}
+            tabIndex={suite ? 0 : -1}
+            aria-hidden={!suite}
+            onClick={() => window.scrollBy({ top: innerHeight * 0.6, behavior: "smooth" })}
+          >
+            <span className={styles.suiteFleche} aria-hidden>
+              ↓
+            </span>
+            Faites défiler pour voir la suite
+          </button>
+        </div>
       )}
       <Script
         src="https://tally.so/widgets/embed.js"
