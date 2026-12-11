@@ -1,4 +1,3 @@
-import { Fragment, type ReactNode } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,17 +7,17 @@ import HeroHome from "@/components/HeroHome";
 import FloatingCta from "@/components/FloatingCta";
 import SectionHead from "@/components/SectionHead";
 import ScrollFadeText from "@/components/ScrollFadeText";
-import MaskReveal from "@/components/MaskReveal";
-import ScrollZoom from "@/components/ScrollZoom";
 import ProcessCards from "@/components/ProcessCards";
-import ServicesAccueil from "@/components/ServicesAccueil";
+import ServicesBordeaux from "@/components/ServicesBordeaux";
+import { ProjetsZoom, StudioZoom } from "@/components/ZoomsAccueil";
+import { servicesAccueil } from "@/data/servicesAccueil";
 import Avis from "@/components/Avis";
 import Accordion from "@/components/Accordion";
 import { FAQ_ACCUEIL } from "@/data/faq";
 import { AVIS } from "@/data/avis";
 import { JsonLd, faqJsonLd } from "@/lib/seo";
 import { getProjets } from "@/lib/content";
-import { QUALITE_PHOTO, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { INSTAGRAM } from "@/data/instagram";
 import styles from "@/app/home.module.css";
 
@@ -36,15 +35,9 @@ const PRESSE = [
 ];
 
 
-type Props = {
-  /** Protos : remplacent un bloc de la home (page /proto/accueil). Vides = la vraie home. */
-  projetsListe?: ReactNode;
-  services?: ReactNode;
-  studioPortrait?: ReactNode;
-};
 
 /** Contenu de la home. */
-export default function Accueil({ projetsListe, services, studioPortrait }: Props = {}) {
+export default function Accueil() {
   // Le tabouret du hero est un masque CSS : on le précharge pour qu’il ne soit pas découvert tard (LCP).
   preload("/images/tabouret.webp", { as: "image", fetchPriority: "high" });
   const projets = getProjets().slice(0, 3);
@@ -97,47 +90,21 @@ export default function Accueil({ projetsListe, services, studioPortrait }: Prop
               Voir tous les projets
             </Link>
           </SectionHead>
-          {projetsListe ?? (
-          <div className={styles.projets}>
-            {projets.map((p, i) => (
-              <Fragment key={p.slug}>
-              <Link
-                href={`/projets/${p.slug}`}
-                className={styles.projet}
-                style={{ zIndex: i + 1 }}
-              >
-                <span className={styles.projetFond}>
-                  <Image
-                    src={p.cover}
-                    alt={p.coverAlt}
-                    fill
-                    sizes="100vw"
-                    className={styles.projetImg}
-                    quality={QUALITE_PHOTO}
-                    priority={i === 0}
-                  />
-                </span>
-                <div className={styles.projetVoile} aria-hidden />
-                <div className={styles.projetTop}>
-                  <span className="t-carte">{p.ville}</span>
-                  <span className="t-carte">{p.annee}</span>
-                </div>
-                <MaskReveal
-                  as="h3"
-                  className={`t-hero ${styles.projetTitre}`}
-                  lines={[p.titre, <span key="s" style={{ opacity: 0.55 }}>{p.sousTitre}</span>]}
-                />
-              </Link>
-              {/* Pause : la photo reste en place le temps de lire le titre, avant que la suivante glisse dessus */}
-              {i < projets.length - 1 && <div className={styles.projetPause} aria-hidden />}
-              </Fragment>
-            ))}
-          </div>
-          )}
+          <ProjetsZoom
+            projets={projets.map(({ slug, titre, sousTitre, ville, annee, cover, coverAlt }) => ({
+              slug,
+              titre,
+              sousTitre,
+              ville,
+              annee,
+              cover,
+              coverAlt,
+            }))}
+          />
         </section>
 
         {/* Services */}
-        {services ?? <ServicesAccueil />}
+        <ServicesBordeaux services={servicesAccueil()} />
 
         {/* Le studio */}
         <section className={styles.studio} aria-labelledby="titre-studio">
@@ -150,21 +117,14 @@ export default function Accueil({ projetsListe, services, studioPortrait }: Prop
               Découvrir le studio
             </Link>
           </SectionHead>
-          {studioPortrait ?? (
-          <div className={styles.studioImgs}>
-            <figure>
-              <ScrollZoom className={styles.studioImg}>
-                <Image
-                  src="/images/cindy-portrait-beige.webp"
-                  alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
-                  fill
-                  sizes="(max-width: 760px) 180vw, 100vw"
-                />
-              </ScrollZoom>
-              <figcaption className="t-carte">Cindy, fondatrice</figcaption>
-            </figure>
-          </div>
-          )}
+          <StudioZoom legende="Cindy, fondatrice">
+            <Image
+              src="/images/cindy-portrait-beige.webp"
+              alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
+              fill
+              sizes="100vw"
+            />
+          </StudioZoom>
         </section>
 
         {/* Processus */}

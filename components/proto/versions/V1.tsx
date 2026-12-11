@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useTransform } from "motion/react";
-import ServicesSombre from "@/components/proto/ServicesSombre";
+import ServicesSombre from "@/components/ServicesBordeaux";
 import type { DonneesProto } from "./donnees";
 import { INTRO, PRESSE, STUDIO } from "./textes";
 import { useProgres } from "./progres";

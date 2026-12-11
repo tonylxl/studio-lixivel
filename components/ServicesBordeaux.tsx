@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import type { ServiceAccueil } from "@/data/servicesAccueil";
-import styles from "./zooms.module.css";
+import styles from "./ZoomsAccueil.module.css";
 
 /**
- * Proto · Services sur fond sombre (inspiré de la section « Expertise » de pda.archi, demande de Tony du 11 déc. 2026).
+ * Services de l’accueil, sur fond bordeaux (inspiré de la section « Expertise » de pda.archi, demande de Tony du 11 déc. 2026).
  * - Le fond sombre s'ouvre en cercle depuis le centre quand la section arrive (transition depuis le blanc).
  * - Grande phrase d'intro, puis la liste des formules en grand : la formule active est claire, les autres estompées.
  * - La formule active suit le défilement (ligne au milieu de l'écran) et le survol ; elle déplie son résumé et son tarif.
@@ -19,7 +19,7 @@ import styles from "./zooms.module.css";
 /** Première phrase du résumé (variantes épurées). */
 const premierePhrase = (t: string) => t.split(/(?<=[.!?])\s+/)[0];
 
-export default function ServicesSombre({ services }: { services: ServiceAccueil[] }) {
+export default function ServicesBordeaux({ services }: { services: ServiceAccueil[] }) {
   const section = useRef<HTMLElement>(null);
   const lignes = useRef<(HTMLLIElement | null)[]>([]);
   const [actif, setActif] = useState(0);

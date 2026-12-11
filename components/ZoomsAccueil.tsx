@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import MaskReveal from "@/components/MaskReveal";
-import styles from "./zooms.module.css";
+import styles from "./ZoomsAccueil.module.css";
 
 type ProjetZoom = {
   slug: string;
