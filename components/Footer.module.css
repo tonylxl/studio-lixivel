@@ -9,7 +9,7 @@
 /* Bandeau rendez-vous */
 .band {
   background: var(--fond-rose);
-  padding: 40px var(--g) 160px;
+  padding: var(--section) var(--g);
 }
 
 .bandText {
@@ -130,9 +130,6 @@
 }
 
 @media (max-width: 640px) {
-  .band {
-    padding: 64px var(--g) 96px;
-  }
   .infos {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;

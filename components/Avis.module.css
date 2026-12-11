@@ -1,5 +1,5 @@
 .root {
-  padding: 0 var(--g) 160px;
+  padding: 0 var(--g) var(--section);
 }
 
 .main {
@@ -66,16 +66,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
-  .root {
-    padding-bottom: 120px;
-  }
 }
 
 @media (max-width: 640px) {
   .sliderWrap {
     aspect-ratio: 4 / 5;
-  }
-  .root {
-    padding-bottom: 80px;
   }
 }

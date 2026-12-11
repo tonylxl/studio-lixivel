@@ -48,17 +48,26 @@
 
   /* Fond de page animé (ouverture colorée → blanc) */
   --page-tone: var(--fond-page);
+
+  /* Espacement vertical entre sections (une seule règle, 11 déc. 2026) :
+     blanc entre deux sections = --section ; section colorée = --section en haut et en bas.
+     --sh-top = marge haute d’un en-tête de section (SectionHead), à déduire dans une section colorée. */
+  --section: 160px;
+  --sh-top: 40px;
 }
 
 @media (max-width: 1024px) {
   :root {
     --g-base: 24px;
+    --section: 120px;
   }
 }
 
 @media (max-width: 640px) {
   :root {
     --g-base: 20px;
+    --section: 80px;
+    --sh-top: 32px;
     --r-xl: 40px;
     --r-l: 32px;
     --header-h: 64px;
@@ -497,7 +506,7 @@ a:focus-visible > .trait {
 }
 
 .section-head {
-  padding: 40px var(--g) 60px;
+  padding: var(--sh-top) var(--g) 60px;
 }
 
 .section-head--plain {
@@ -545,7 +554,7 @@ a:focus-visible > .trait {
     padding-block: 64px;
   }
   .section-head {
-    padding: 32px var(--g) 40px;
+    padding-bottom: 40px;
   }
 }
 

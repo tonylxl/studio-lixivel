@@ -11,7 +11,7 @@
   --texte-doux: rgba(73, 65, 65, 0.8);
   --cadre: rgba(73, 65, 65, 0.08);
   position: relative;
-  padding: 140px var(--g) 120px;
+  padding: var(--section) var(--g);
   background: var(--fond, #4f6c78);
   color: var(--encre);
   transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
@@ -246,9 +246,6 @@
 }
 
 @media (max-width: 900px) {
-  .sombre {
-    padding: 96px var(--g) 80px;
-  }
   .sombreHaut {
     margin-bottom: 64px;
   }

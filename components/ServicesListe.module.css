@@ -1,6 +1,8 @@
 .section {
+  --ligne-y: 40px;
   position: relative;
-  padding-block: 160px;
+  /* la dernière ligne a déjà sa marge basse : on la déduit pour garder le même blanc qu’ailleurs */
+  padding-block: var(--section) calc(var(--section) - var(--ligne-y));
 }
 
 .numero {
@@ -62,7 +64,7 @@
   display: grid;
   grid-template-columns: var(--col) minmax(0, 1fr) auto;
   align-items: start;
-  padding: 40px 0;
+  padding: var(--ligne-y) 0;
 }
 
 .ligne > * {
@@ -155,9 +157,6 @@
 
 /* ───────── Tablette ───────── */
 @media (max-width: 1024px) {
-  .section {
-    padding-block: 120px;
-  }
   /* Même grille que .split sur tablette (globals.css) */
   .ligne {
     grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
@@ -180,7 +179,7 @@
 /* ───────── Téléphone ───────── */
 @media (max-width: 760px) {
   .section {
-    padding-block: 80px;
+    --ligne-y: 28px;
   }
   .vignette {
     display: none;
@@ -188,7 +187,6 @@
   .ligne {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    padding: 28px 0;
   }
   .ligne::before {
     display: none;
