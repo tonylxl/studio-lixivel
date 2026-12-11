@@ -4,14 +4,26 @@
    Services sur fond sombre
    --------------------------------------------------------------------------- */
 .sombre {
-  --nuit: #2a2424; /* brun presque noir, plus profond que --fond-sombre (#494141) */
-  --clair: var(--texte-inverse);
-  --estompe: rgba(255, 229, 227, 0.22);
+  /* Fond choisi dans le panneau de test (--fond) ; texte brun par défaut, clair sur fond foncé */
+  --encre: var(--texte);
+  --estompe: rgba(73, 65, 65, 0.32);
+  --filet: rgba(73, 65, 65, 0.16);
+  --texte-doux: rgba(73, 65, 65, 0.8);
+  --cadre: rgba(73, 65, 65, 0.08);
   position: relative;
   padding: 140px var(--g) 120px;
-  background: var(--nuit);
-  color: var(--clair);
+  background: var(--fond, #4f6c78);
+  color: var(--encre);
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
   will-change: clip-path;
+}
+
+.sombre[data-clair] {
+  --encre: var(--texte-inverse);
+  --estompe: rgba(255, 229, 227, 0.3);
+  --filet: rgba(255, 229, 227, 0.18);
+  --texte-doux: rgba(255, 229, 227, 0.8);
+  --cadre: rgba(255, 229, 227, 0.1);
 }
 
 .sombreHaut {
@@ -45,19 +57,20 @@
 
 .sombreVisuel {
   position: sticky;
-  top: calc(50svh - 190px);
+  top: calc(50svh - 160px);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  width: min(300px, 70%);
+  width: min(480px, 82%);
 }
 
 .sombreCadre {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--r-m);
-  background: #3a3333;
+  background: var(--cadre);
+  transition: aspect-ratio 0.6s var(--ease);
 }
 
 /* Changement de photo : volet qui monte + zoom 1,2 → 1 */
@@ -101,7 +114,7 @@
 
 /* Filets seulement entre deux lignes */
 .sombreLigne + .sombreLigne {
-  border-top: 1px solid rgba(255, 229, 227, 0.14);
+  border-top: 1px solid var(--filet);
 }
 
 .sombreLien {
@@ -115,7 +128,7 @@
 }
 
 .sombreLigne[data-actif] .sombreLien {
-  color: var(--clair);
+  color: var(--encre);
 }
 
 .sombreTitre {
@@ -137,8 +150,8 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: var(--clair);
-  color: var(--nuit);
+  background: var(--encre);
+  color: var(--fond, #4f6c78);
   font-size: 18px;
   opacity: 0;
   transform: scale(0.4) rotate(-45deg);
@@ -184,7 +197,7 @@
 
 .sombreDetailIn > p:first-of-type {
   max-width: 420px;
-  color: rgba(255, 229, 227, 0.75);
+  color: var(--texte-doux);
 }
 
 .sombreDetailMedia {
@@ -256,12 +269,18 @@
   .sombreDetailMedia {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: var(--r-m);
   }
   .sombreDetailMedia img {
     object-fit: cover;
+  }
+  .sombreDetailMedia[data-plan] {
+    background: var(--fond-doux);
+  }
+  .sombreDetailMedia[data-plan] img {
+    object-fit: contain;
+    padding: 12px;
   }
   .sombrePrix {
     align-items: flex-start;
@@ -378,5 +397,69 @@
   }
   .projetTexte {
     padding: 24px var(--g);
+  }
+}
+
+/* Panneau de test des fonds (proto) */
+.tons {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border-radius: var(--r-s);
+  background: #fff;
+  color: var(--texte);
+  box-shadow: 0 6px 24px rgba(20, 8, 8, 0.18);
+}
+
+.tons > span {
+  width: 100%;
+  font-weight: 500;
+}
+
+.ton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--bordure-legere);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ton[aria-pressed="true"] {
+  border-color: var(--texte);
+  background: var(--fond-survol);
+}
+
+.tonPastille {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 760px) {
+  .tons {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: none;
+    padding: 8px;
+  }
+  .tons > span {
+    display: none;
+  }
+  .ton {
+    flex: none;
   }
 }
