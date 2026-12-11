@@ -21,6 +21,8 @@ const VARIANTES = [
   { id: "c", nom: "C · Coin droit" },
   { id: "d", nom: "D · Centré" },
   { id: "e", nom: "E · « Cindy » en grand" },
+  { id: "f", nom: "F · pda : texte réparti" },
+  { id: "g", nom: "G · pda : paragraphe en haut" },
 ] as const;
 type Variante = (typeof VARIANTES)[number]["id"];
 

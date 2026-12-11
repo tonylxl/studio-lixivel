@@ -32,9 +32,10 @@
 .degrade {
   position: absolute;
   inset: 0;
+  /* Voile léger (allégé à la demande de Tony) : juste assez pour lire le blanc en bas */
   background:
-    linear-gradient(to top, rgba(36, 26, 24, 0.7) 0%, rgba(36, 26, 24, 0.3) 40%, rgba(36, 26, 24, 0) 70%),
-    rgba(36, 26, 24, 0.22);
+    linear-gradient(to top, rgba(36, 26, 24, 0.42) 0%, rgba(36, 26, 24, 0.14) 32%, rgba(36, 26, 24, 0) 55%),
+    rgba(36, 26, 24, 0.08);
 }
 
 /* « Le » à gauche de la vignette, « studio » à droite, en brun sur blanc */
@@ -75,6 +76,7 @@
   grid-template-columns: calc(var(--col) - var(--g)) minmax(0, 1fr);
   align-items: end;
   color: #fff;
+  text-shadow: 0 1px 18px rgba(40, 24, 20, 0.22);
 }
 
 .titre {
@@ -205,7 +207,7 @@
 }
 
 .section[data-v="d"] .degrade {
-  background: rgba(36, 26, 24, 0.42);
+  background: rgba(36, 26, 24, 0.28);
 }
 
 /* E · « Cindy » en très grand à gauche, « Le studio » + texte à droite */
@@ -236,15 +238,89 @@
   grid-column: 2;
 }
 
+/* F · pda : petit libellé à gauche à mi-hauteur, paragraphe à droite, légende en grand en bas */
+.section[data-v="f"] .texte,
+.section[data-v="g"] .texte {
+  top: calc(var(--header-h) + 24px);
+  display: block;
+}
+
+.section[data-v="f"] .texte > *,
+.section[data-v="g"] .texte > * {
+  position: absolute;
+}
+
+.section[data-v="f"] .titre {
+  left: 0;
+  top: 40%;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.section[data-v="f"] .para {
+  left: 64%;
+  right: 0;
+  top: 46%;
+  max-width: 470px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.section[data-v="f"] .pied {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  align-items: flex-end;
+  padding-right: 230px;
+}
+
+.section[data-v="f"] .legende {
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  opacity: 1;
+}
+
+.section[data-v="f"] .pied a {
+  margin-left: auto;
+}
+
+/* G · pda : un seul paragraphe en haut à gauche, légende et lien en bas */
+.section[data-v="g"] .titre {
+  left: 0;
+  top: 18%;
+  font-size: 15px;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+.section[data-v="g"] .para {
+  left: 0;
+  top: calc(18% + 32px);
+  width: 380px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.section[data-v="g"] .pied {
+  left: 0;
+  bottom: 0;
+}
+
 /* Panneau de test (proto) */
 .tests {
   position: fixed;
-  left: 16px;
-  top: calc(var(--header-h) + 16px);
+  left: 50%;
+  top: calc(var(--header-h) + 8px);
+  translate: -50% 0;
   z-index: 60;
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   gap: 4px;
   padding: 10px;
   border-radius: var(--r-s);
@@ -254,8 +330,13 @@
   font-size: 13px;
 }
 
+.tests button {
+  white-space: nowrap;
+}
+
 .tests span {
-  padding: 2px 6px 4px;
+  white-space: nowrap;
+  padding: 2px 6px;
   font-weight: 500;
 }
 
@@ -298,6 +379,24 @@
     grid-column: 1;
     grid-row: auto;
   }
+  .section[data-v="f"] .texte,
+  .section[data-v="g"] .texte {
+    top: auto;
+    display: grid;
+  }
+  .section[data-v="f"] .texte > *,
+  .section[data-v="g"] .texte > * {
+    position: static;
+    width: auto;
+    max-width: none;
+  }
+  .section[data-v="f"] .titre,
+  .section[data-v="g"] .titre {
+    font-size: 16px;
+  }
+  .section[data-v="f"] .legende {
+    font-size: 28px;
+  }
   .section[data-v="a"] .titre,
   .section[data-v="d"] .titre {
     font-size: 64px;
@@ -322,6 +421,7 @@
   .tests {
     left: 8px;
     right: 8px;
+    translate: none;
     top: auto;
     bottom: 8px;
     flex-direction: row;
