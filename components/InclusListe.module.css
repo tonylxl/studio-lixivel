@@ -58,3 +58,7 @@ button.ligne:focus-visible,
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+.liste > li:last-child {
+  border-bottom: 0;
+}

@@ -61,10 +61,9 @@
 
 .liste {
   list-style: none;
-  border-bottom: 1px solid var(--bordure);
 }
 
-.liste > li {
+.liste > li + li {
   border-top: 1px solid var(--bordure);
 }
 
@@ -223,8 +222,12 @@
 
 .ecranListe {
   list-style: none;
-  border-bottom: 1px solid var(--bordure);
   margin-right: 40px;
+}
+
+.ecranListe > li:first-child .ecranItem {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .ecranItem {

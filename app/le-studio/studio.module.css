@@ -65,7 +65,6 @@
   grid-template-columns: var(--col) minmax(0, 1fr);
   column-gap: 40px;
   align-items: start;
-  border-top: 1px solid var(--bordure-legere);
   padding: 31px 0 60px;
 }
 
@@ -186,10 +185,6 @@
 /* Presse */
 .presse li + li .presseRow {
   border-top: 1px solid var(--bordure-legere);
-}
-
-.presse li:last-child .presseRow {
-  border-bottom: 1px solid var(--bordure-legere);
 }
 
 .presseRow {

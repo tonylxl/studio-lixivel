@@ -47,3 +47,7 @@
     display: none;
   }
 }
+
+li:first-child > .ligne {
+  border-top: 0;
+}

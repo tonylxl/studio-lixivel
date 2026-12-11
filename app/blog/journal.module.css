@@ -7,7 +7,6 @@
 }
 
 .tous {
-  border-top: 1px solid var(--bordure-legere);
   scroll-margin-top: var(--header-h);
 }
 

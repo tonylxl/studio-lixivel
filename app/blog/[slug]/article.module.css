@@ -380,3 +380,9 @@
     display: block;
   }
 }
+
+/* Pas de filet sous la dernière ligne d'un tableau */
+.prose :global(tbody tr:last-child th),
+.prose :global(tbody tr:last-child td) {
+  border-bottom: 0;
+}

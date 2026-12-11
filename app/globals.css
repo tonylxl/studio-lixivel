@@ -463,7 +463,6 @@ a:focus-visible > .trait {
 }
 
 .section-head {
-  border-top: 1px solid var(--bordure-legere);
   padding: 40px var(--g) 60px;
 }
 
@@ -603,6 +602,10 @@ a:focus-visible > .trait {
   border-bottom: 1px solid var(--bordure-legere);
 }
 
+.plus-list li:last-child {
+  border-bottom: 0;
+}
+
 .plus-list li::before {
   content: "+";
   color: var(--texte-accent);
@@ -620,6 +623,10 @@ a:focus-visible > .trait {
   gap: 16px;
   padding: 10px 0;
   border-bottom: 1px solid var(--bordure-legere);
+}
+
+.info-rows > div:last-child {
+  border-bottom: 0;
 }
 
 .info-rows dt {

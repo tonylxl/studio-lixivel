@@ -143,8 +143,8 @@
 }
 
 /* Hub : une ligne par ville */
-.lignes {
-  border-bottom: 1px solid var(--bordure-legere);
+.lignes > li:first-child .ligne {
+  border-top: 0;
 }
 
 .ligne {

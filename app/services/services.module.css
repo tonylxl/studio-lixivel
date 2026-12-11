@@ -151,3 +151,10 @@
     padding-bottom: 80px;
   }
 }
+
+/* Pas de filet sous la dernière ligne du comparatif */
+.table tbody tr:last-child th,
+.table tbody tr:last-child td,
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
