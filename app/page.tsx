@@ -19,6 +19,7 @@ import { FAQ_ACCUEIL } from "@/data/faq";
 import { AVIS } from "@/data/avis";
 import { JsonLd, faqJsonLd } from "@/lib/seo";
 import { getProjets } from "@/lib/content";
+import { ratio } from "@/lib/galerie";
 import { QUALITE_PHOTO, SITE } from "@/lib/site";
 import { INSTAGRAM } from "@/data/instagram";
 import styles from "./home.module.css";
@@ -141,12 +142,13 @@ export default function Home() {
                     className={`media ${styles.serviceMedia}`}
                     data-illu={f.illustration || undefined}
                     data-plan={f.slug === "conseils" || undefined}
+                    style={f.illustration || f.slug === "conseils" ? undefined : { aspectRatio: ratio(f.image) }}
                   >
-                    {/* Photos en paysage recadrées dans une carte haute : il faut une image plus large que la carte. */}
+                    {/* Photos affichées dans leur format, sans recadrage ; plan 2D en entier dans un cadre 16:9. */}
                     {f.illustration ? (
                       <Image src={f.image} alt={f.imageAlt} width={200} height={250} className={styles.serviceIllu} />
                     ) : (
-                      <Image src={f.image} alt={f.imageAlt} fill sizes="(max-width: 640px) 170vw, (max-width: 1024px) 90vw, 45vw" />
+                      <Image src={f.image} alt={f.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                     )}
                   </div>
                   <p className="t-surtitre c-accent">

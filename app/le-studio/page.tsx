@@ -8,6 +8,7 @@ import MaskReveal from "@/components/MaskReveal";
 import SettleCard from "@/components/SettleCard";
 import CountUp from "@/components/CountUp";
 import { SITE } from "@/lib/site";
+import { ratio } from "@/lib/galerie";
 import { PRESSE } from "@/data/presse";
 import { CHIFFRES } from "@/data/chiffres";
 import styles from "./studio.module.css";
@@ -141,7 +142,7 @@ export default function StudioPage() {
               </div>
             </div>
             <div className={styles.photos}>
-              <div className={`media ${styles.photo}`}>
+              <div className={`media ${styles.photo}`} style={{ aspectRatio: ratio("/images/approche-chambre.webp") }}>
                 <Image
                   src="/images/approche-chambre.webp"
                   alt="Chambre aux murs chocolat, tête de lit en velours et tableau aux deux chapeaux"
@@ -149,7 +150,7 @@ export default function StudioPage() {
                   sizes="(max-width: 760px) 100vw, 40vw"
                 />
               </div>
-              <div className={`media ${styles.photo}`}>
+              <div className={`media ${styles.photo}`} style={{ aspectRatio: ratio("/images/approche-salon.webp") }}>
                 <Image
                   src="/images/approche-salon.webp"
                   alt="Salon au canapé bouclette ouvert par une arche rose sur la salle à manger"

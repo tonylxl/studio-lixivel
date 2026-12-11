@@ -79,7 +79,8 @@ function tourneeJpeg(buf: Buffer): boolean {
   return false;
 }
 
-function ratio(src: string): number {
+/** Rapport largeur / hauteur d'une image de public/ (16:9 si le fichier n'est pas lisible). */
+export function ratio(src: string): number {
   if (!src.startsWith("/")) return RATIO_DEFAUT;
   try {
     const chemin = path.join(process.cwd(), "public", decodeURI(src));

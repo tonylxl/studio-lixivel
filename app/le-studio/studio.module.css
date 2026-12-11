@@ -114,8 +114,13 @@
   padding-top: 56px;
 }
 
+.photos {
+  align-items: start;
+}
+
+/* Hauteur donnée par le format de la photo (aspect-ratio en ligne) : aucun recadrage. */
 .photo {
-  height: 620px;
+  width: 100%;
 }
 
 .photo:last-child {
@@ -326,9 +331,6 @@
   .chiffre {
     height: 300px;
   }
-  .photo {
-    height: 480px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -347,9 +349,6 @@
   }
   .valeur {
     font-size: 40px;
-  }
-  .photo {
-    height: 440px;
   }
   .chiffres {
     grid-template-columns: minmax(0, 1fr);

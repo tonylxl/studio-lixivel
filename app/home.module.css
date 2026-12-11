@@ -126,17 +126,33 @@
   padding: 0 var(--g);
 }
 
-.serviceLink {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
+.servicesGrid {
+  align-items: start;
 }
 
+/* Sous-grille : les textes des 4 cartes restent alignés même si les photos n'ont pas tout à fait le même format. */
+.service {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.serviceLink {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  justify-items: start;
+  row-gap: 16px;
+}
+
+/* Hauteur donnée par le format de la photo (aspect-ratio en ligne) : aucun recadrage. */
 .serviceMedia {
+  align-self: end;
   width: 100%;
-  height: 360px;
+  aspect-ratio: 16 / 9;
   margin-bottom: 8px;
+  border-radius: var(--r-m); /* cartes de 180 à 200 px de haut */
 }
 
 .serviceMedia img {
@@ -367,9 +383,6 @@
   }
   .servicesGrid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .serviceMedia {
-    height: 280px;
   }
   .studio,
   .processus,
