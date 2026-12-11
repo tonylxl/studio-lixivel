@@ -451,7 +451,13 @@ function Defilant({ villes }: { villes: Ville[] }) {
         ref={bande}
         href={rdvHref("footer")}
         className={styles.defBande}
-        onMouseEnter={() => setSurvol(true)}
+        onMouseEnter={(e) => {
+          // La pastille apparaît directement sous la souris (sinon elle part du coin du bandeau).
+          const r = bande.current!.getBoundingClientRect();
+          px.jump(e.clientX - r.left);
+          py.jump(e.clientY - r.top);
+          setSurvol(true);
+        }}
         onMouseLeave={() => setSurvol(false)}
         onMouseMove={(e) => {
           const r = bande.current!.getBoundingClientRect();
