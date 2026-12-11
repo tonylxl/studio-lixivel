@@ -97,6 +97,6 @@ Les numéros renvoient à la liste d’idées triée par Tony. Un lot = vérific
 ## Mode de travail
 
 - Tony est sur Mac, édite avec Cursor, et lance Claude Code en local dans le dossier du projet. Donner les commandes pour macOS uniquement.
-- `npm run dev` tourne pendant qu’on travaille : vérifier dans le navigateur, puis commit + `git push origin main` seulement quand Tony valide.
+- `npm run dev` tourne pendant qu’on travaille : vérifier dans le navigateur, puis commit + `git push origin main` **directement, sans demander** (consigne de Tony du 11 déc. 2026).
 - Skills du projet (`.claude/skills/`) : `/nouvelle-ville`, `/article-seo`, `/audit-seo`, `/textes-alt` (décrit les images de contenu sans texte alternatif).
 - Article depuis un réel Instagram : `/article-reel <lien>` (script `scripts/reel.sh`, outils Homebrew `yt-dlp`, `ffmpeg`, `whisper-cpp`, modèle `~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin`).
