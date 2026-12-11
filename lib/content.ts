@@ -154,8 +154,30 @@ export function getProjets(): Projet[] {
       shopping: data.shopping ?? [],
       avis: data.avis,
     }))
-    .sort((a, b) => a.ordre - b.ordre);
+    .sort((a, b) => a.ordre - b.ordre)
+    .reduce<Projet[]>((acc, p, i, liste) => {
+      // Garde-fou : deux projets qui se suivent n'ont jamais la même couleur.
+      // Si la couleur choisie dans Pages CMS est celle du projet d'avant, on prend
+      // la suivante dans le cycle, différente aussi de celle du projet d'après.
+      const avant = acc[i - 1]?.couleur;
+      const apres = liste[i + 1]?.couleur;
+      if (p.couleur === avant) {
+        const depart = CYCLE_PROJETS.indexOf(p.couleur);
+        for (let k = 1; k <= CYCLE_PROJETS.length; k++) {
+          const c = CYCLE_PROJETS[(depart + k + CYCLE_PROJETS.length) % CYCLE_PROJETS.length];
+          if (c !== avant && c !== apres) {
+            p = { ...p, couleur: c };
+            break;
+          }
+        }
+      }
+      acc.push(p);
+      return acc;
+    }, []);
 }
+
+/** Couleurs de rechange pour les projets (sans « doux », trop proche du blanc). */
+const CYCLE_PROJETS: Tone[] = ["rose", "sauge", "moutarde", "lin", "ardoise"];
 
 export function getProjet(slug: string) {
   return getProjets().find((p) => p.slug === slug);
