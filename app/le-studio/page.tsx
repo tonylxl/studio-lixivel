@@ -184,6 +184,7 @@ export default function StudioPage() {
                 rotate={-4}
                 y={0}
                 className={`media ${styles.photo}`}
+                style={{ aspectRatio: ratio("/images/portrait.jpg") }}
               >
                 <Image
                   src="/images/portrait.jpg"

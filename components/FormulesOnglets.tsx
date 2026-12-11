@@ -6,25 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import type { Formule } from "@/data/services";
 import { rdvHref } from "@/lib/site";
 import InclusListe from "./InclusListe";
+import { nouveautes } from "@/lib/formules";
 import styles from "./FormulesOnglets.module.css";
 
 /** Formule ouverte par défaut (la plus demandée), sauf si l'adresse en désigne une (#conseils…). */
 const PAR_DEFAUT = "decoration";
-
-const normaliser = (t: string) => t.trim().toLowerCase().replace(/’/g, "'");
-
-/**
- * Pour chaque formule, les lignes de « Ce qui est inclus » (Pages CMS) absentes des formules précédentes :
- * on affiche « Tout ce qui est inclus dans Conseils, plus : » au lieu de répéter toute la liste.
- */
-function nouveautes(formules: Formule[]) {
-  const vus = new Set<string>();
-  return formules.map((f) => {
-    const nouveaux = f.inclus.filter((x) => !vus.has(normaliser(x.texte)));
-    f.inclus.forEach((x) => vus.add(normaliser(x.texte)));
-    return nouveaux;
-  });
-}
 
 /**
  * Les 4 formules de la page Services : onglets (nom + tarif) en haut, détail de la formule choisie dessous.
