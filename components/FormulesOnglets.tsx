@@ -64,7 +64,7 @@ export default function FormulesOnglets({ formules }: { formules: Formule[] }) {
   };
 
   return (
-    <div ref={bloc} className={styles.root}>
+    <div data-sans-reveal ref={bloc} className={styles.root}>
       <div className={styles.barre} role="tablist" aria-label="Formules">
         {formules.map((f, i) => (
           <button

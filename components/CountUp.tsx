@@ -21,7 +21,7 @@ export default function CountUp({ value, className }: { value: string; className
   }, [inView, reduce, value]);
 
   return (
-    <span ref={ref} className={className}>
+    <span data-sans-reveal ref={ref} className={className}>
       {m ? (
         <>
           {/* La vraie valeur, pour les lecteurs d'écran, Google et les IA (l'animation part de 0). */}

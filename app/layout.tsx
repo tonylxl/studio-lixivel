@@ -3,6 +3,7 @@ import { Schibsted_Grotesk } from "next/font/google";
 import { INDEXABLE, SITE } from "@/lib/site";
 import { getVilles } from "@/lib/content";
 import { JsonLd, orgJsonLd } from "@/lib/seo";
+import Animations from "@/components/Animations";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         {children}
+        <Animations />
         <JsonLd data={orgJsonLd(getVilles().map((v) => v.nom))} />
       </body>
     </html>

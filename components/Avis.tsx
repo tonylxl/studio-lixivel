@@ -22,7 +22,7 @@ export default function Avis({ items }: { items: AvisItem[] }) {
   const go = (d: number) => setI((n) => (n + d + items.length) % items.length);
 
   return (
-    <div className={styles.root}>
+    <div data-sans-reveal className={styles.root}>
       <div className={styles.main}>
         <div className={styles.sliderWrap}>
           <AnimatePresence initial={false}>

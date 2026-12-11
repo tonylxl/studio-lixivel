@@ -52,7 +52,7 @@ export default function JournalList({ articles }: { articles: ArticleCardData[] 
   return (
     <>
       {cat && (
-        <p className={`t-petit ${styles.current}`}>
+        <p data-sans-reveal className={`t-petit ${styles.current}`}>
           Catégorie : <strong>{cat}</strong> ·{" "}
           <button type="button" className="link" onClick={() => setCat(null)}>
             Tout afficher
@@ -60,7 +60,7 @@ export default function JournalList({ articles }: { articles: ArticleCardData[] 
         </p>
       )}
       {list.length === 0 ? (
-        <p className={`t-intro c-2 ${styles.empty}`}>Pas encore d’article dans cette catégorie. Ça arrive bientôt.</p>
+        <p data-sans-reveal className={`t-intro c-2 ${styles.empty}`}>Pas encore d’article dans cette catégorie. Ça arrive bientôt.</p>
       ) : (
         <motion.ul className={styles.grid} layout>
           <AnimatePresence mode="popLayout">

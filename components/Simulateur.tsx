@@ -128,7 +128,7 @@ export default function Simulateur() {
   });
 
   return (
-    <div className={styles.root}>
+    <div data-sans-reveal className={styles.root}>
       <div className={styles.reglages}>
         <Choix
           legend={<Etape n={1}>Choisissez une formule</Etape>}

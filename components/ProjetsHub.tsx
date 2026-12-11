@@ -45,7 +45,7 @@ export default function ProjetsHub({ projets }: { projets: ProjetCard[] }) {
   const total = String(projets.length).padStart(2, "0");
 
   return (
-    <div className={styles.root} data-vue={vue}>
+    <div data-sans-reveal className={styles.root} data-vue={vue}>
       <div
         className={styles.left}
         style={{ backgroundColor: vue === "galerie" ? TONES[p.couleur] : TONES.rose }}

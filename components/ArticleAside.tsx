@@ -46,7 +46,7 @@ export default function ArticleAside({ toc, titre, reel }: Props) {
   const enc = encodeURIComponent;
 
   return (
-    <aside className={styles.aside}>
+    <aside data-sans-reveal className={styles.aside}>
       {reel?.url && (
         <a href={reel.url} target="_blank" rel="noopener noreferrer" className={styles.reel}>
           <span className="t-surtitre">Le réel</span>

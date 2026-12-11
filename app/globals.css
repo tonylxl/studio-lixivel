@@ -650,3 +650,22 @@ a:focus-visible > .trait {
     scroll-behavior: auto !important;
   }
 }
+
+/* Lignes en masque (components/Animations.tsx) : chaque mot monte dans sa découpe, ligne par ligne. */
+.pa-l {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.pa-li {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease) var(--d, 0s);
+}
+
+.pa-vu .pa-li {
+  transform: none;
+}
