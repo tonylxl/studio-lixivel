@@ -1,0 +1,400 @@
+/* Proto micro-interactions : page /proto/micro */
+
+.page {
+  padding: calc(var(--header-h) + 80px) var(--g) 160px;
+}
+
+.intro {
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.groupe {
+  margin-top: 120px;
+}
+
+.groupeTitre {
+  margin-bottom: 40px;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.grille--large {
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+}
+
+.cas {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-m);
+  background: var(--fond-doux);
+  overflow: hidden;
+}
+
+.casScene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-height: 240px;
+  padding: 40px 24px;
+}
+
+.casScene--photo {
+  padding: 24px;
+}
+
+.casTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 24px 24px;
+}
+
+.casNum {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.5;
+  margin-right: 8px;
+}
+
+.casTactile {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* 1. Lettres qui roulent ------------------------------------------------ */
+.rouleMasque {
+  display: inline-flex;
+  overflow: hidden;
+  /* marge pour les jambages (p, g) sans agrandir le bouton */
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
+.rouleLettre {
+  display: inline-block;
+  text-shadow: 0 1.3em currentColor;
+  transition: transform 0.55s var(--ease);
+  transition-delay: calc(var(--i) * 14ms);
+}
+
+.roule:hover .rouleLettre,
+.roule:focus-visible .rouleLettre {
+  transform: translateY(-1.3em);
+}
+
+/* 2. Magnétique --------------------------------------------------------- */
+.aimantZone {
+  display: inline-flex;
+  padding: 48px 64px;
+  margin: -48px -64px;
+}
+
+.aimant {
+  transition: transform 0.7s var(--ease), background-color 0.25s var(--ease);
+}
+
+.aimant[data-actif] {
+  transition: transform 0.18s ease-out, background-color 0.25s var(--ease);
+}
+
+.aimantTexte {
+  transition: transform 0.7s var(--ease);
+}
+
+.aimant[data-actif] .aimantTexte {
+  transition: transform 0.18s ease-out;
+}
+
+/* 3. Remplissage depuis le curseur ------------------------------------- */
+.remplir {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: var(--texte);
+}
+
+.remplir:hover {
+  background: transparent;
+}
+
+.remplirTache {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: var(--fond-sombre);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.remplir[data-dedans] .remplirTache {
+  transform: scale(30);
+}
+
+.remplirTexte {
+  transition: color 0.3s var(--ease);
+}
+
+.remplir[data-dedans] .remplirTexte {
+  color: var(--texte-inverse);
+}
+
+/* 4. Flèche qui file ----------------------------------------------------- */
+.flecheBoite {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.flecheA,
+.flecheB {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: transform 0.5s var(--ease);
+}
+
+.flecheB {
+  transform: translateX(-120%);
+}
+
+.fleche:hover .flecheA,
+.fleche:focus-visible .flecheA {
+  transform: translateX(120%);
+}
+
+.fleche:hover .flecheB,
+.fleche:focus-visible .flecheB {
+  transform: translateX(0);
+  transition-delay: 0.08s;
+}
+
+/* 5. Pastille qui s'étend ---------------------------------------------- */
+.pastille {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 14px 20px 14px 18px;
+  border: 1px solid var(--texte);
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pastilleRond {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--fond-accent);
+  transition: transform 0.6s var(--ease);
+  z-index: -1;
+}
+
+.pastilleTexte {
+  padding-left: 18px;
+  transition: color 0.35s var(--ease), transform 0.6s var(--ease);
+}
+
+.pastilleFleche {
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: width 0.6s var(--ease), opacity 0.3s var(--ease), transform 0.6s var(--ease);
+  color: var(--texte-inverse);
+}
+
+.pastille:hover .pastilleRond,
+.pastille:focus-visible .pastilleRond {
+  transform: scale(60);
+}
+
+.pastille:hover .pastilleTexte,
+.pastille:focus-visible .pastilleTexte {
+  color: var(--texte-inverse);
+  transform: translateX(-14px);
+}
+
+.pastille:hover .pastilleFleche,
+.pastille:focus-visible .pastilleFleche {
+  width: 16px;
+  opacity: 1;
+  transform: none;
+}
+
+/* 6. Soulignement qui traverse ---------------------------------------- */
+.traverse {
+  font-weight: 500;
+  font-size: 20px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  padding-bottom: 3px;
+  transition: background-size 0.5s var(--ease);
+}
+
+.traverse:hover,
+.traverse:focus-visible {
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+
+.lienActuel {
+  font-size: 20px;
+}
+
+/* 7. Carte inclinée ------------------------------------------------------ */
+.carteScene {
+  width: 100%;
+  perspective: 1000px;
+}
+
+.carte {
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease);
+  will-change: transform;
+}
+
+.carte[data-actif] {
+  transition: transform 0.15s ease-out;
+}
+
+.cartePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  background: var(--fond-lin);
+}
+
+.cartePhoto img {
+  object-fit: cover;
+}
+
+.carteReflet {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.35), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  mix-blend-mode: soft-light;
+}
+
+.carte[data-actif] .carteReflet {
+  opacity: 1;
+}
+
+.carteLegende {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+}
+
+/* 8. Lampe torche -------------------------------------------------------- */
+.torche {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  cursor: none;
+  touch-action: pan-y;
+}
+
+.torche img {
+  object-fit: cover;
+}
+
+.torcheCouleur {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0px at var(--x) var(--y));
+  transition: clip-path 0.45s var(--ease);
+}
+
+.torche[data-actif] .torcheCouleur {
+  clip-path: circle(140px at var(--x) var(--y));
+  transition: clip-path 0.25s ease-out;
+}
+
+/* 9. Onde au clic --------------------------------------------------------- */
+.onde {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.2s var(--ease), background-color 0.25s var(--ease);
+}
+
+.onde:active {
+  transform: scale(0.96);
+}
+
+.ondeRond {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: rgba(255, 229, 227, 0.45);
+  animation: onde 0.7s var(--ease) forwards;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes onde {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(26);
+    opacity: 0;
+  }
+}
+
+/* Mouvement réduit : pas d'attraction, pas d'inclinaison, transitions courtes */
+@media (prefers-reduced-motion: reduce) {
+  .aimant,
+  .aimantTexte,
+  .carte {
+    transform: none !important;
+  }
+  .rouleLettre {
+    transition-duration: 0.01s;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: calc(var(--header-h) + 48px);
+  }
+  .groupe {
+    margin-top: 80px;
+  }
+  .grille,
+  .grille--large {
+    grid-template-columns: 1fr;
+  }
+}
