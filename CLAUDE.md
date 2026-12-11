@@ -110,5 +110,6 @@ Les numéros renvoient à la liste d’idées triée par Tony. Un lot = vérific
 
 - Tony est sur Mac, édite avec Cursor, et lance Claude Code en local dans le dossier du projet. Donner les commandes pour macOS uniquement.
 - `npm run dev` tourne pendant qu’on travaille : vérifier dans le navigateur, puis commit + `git push origin main` **directement, sans demander** (consigne de Tony du 11 déc. 2026).
+- **Piège Vercel (11 déc. 2026)** : si la branche de travail et `main` reçoivent le même commit presque en même temps, Vercel peut ne créer que l’aperçu de branche et sauter la mise en production (vu sur `8be3a13`). Pousser `main` **avant** la branche, puis vérifier sur GitHub que le commit a un déploiement « Production – studio-lixivel » (`gh api repos/tonylxl/studio-lixivel/deployments`).
 - Skills du projet (`.claude/skills/`) : `/nouvelle-ville`, `/article-seo`, `/audit-seo`, `/textes-alt` (décrit les images de contenu sans texte alternatif).
 - Article depuis un réel Instagram : `/article-reel <lien>` (script `scripts/reel.sh`, outils Homebrew `yt-dlp`, `ffmpeg`, `whisper-cpp`, modèle `~/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin`).
