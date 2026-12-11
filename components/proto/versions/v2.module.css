@@ -1,0 +1,466 @@
+/* Version 2 · Couleurs (the1.amsterdam) — ordinateur uniquement pour le moment */
+.page {
+  background: #fff;
+  color: var(--texte);
+}
+
+.remplir {
+  position: absolute;
+  inset: 0;
+}
+
+.remplir img {
+  object-fit: cover;
+}
+
+@keyframes monte {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Ouverture */
+.ouverture {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: calc(var(--header-h) + 24px) var(--g) 48px;
+  overflow: hidden;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carte {
+  opacity: 0;
+  animation: carte 1.1s var(--ease) forwards;
+}
+
+@keyframes carte {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.carteBloc {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+/* Photo posée dans le bloc de couleur, décalée en bas à droite (the1) */
+.cartePhoto {
+  position: absolute;
+  left: 14%;
+  top: 10%;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  transition: left 0.8s var(--ease), top 0.8s var(--ease);
+}
+
+.cartePhoto img {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.carte:hover .cartePhoto {
+  left: 24%;
+  top: 22%;
+}
+
+.carte:hover .cartePhoto img {
+  transform: scale(1.08);
+}
+
+.carteNom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.carteNom i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.carteLieu {
+  display: block;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.titre {
+  font-size: clamp(64px, 8.4vw, 128px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.ligne {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.ligne > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: monte 1.2s var(--ease) forwards;
+}
+
+/* ---------------------------------------------------- Phrase qui se colore */
+.phraseZone {
+  padding: 200px var(--g) 240px;
+}
+
+.phrase {
+  max-width: 1300px;
+  margin-left: auto;
+  font-size: clamp(56px, 6.2vw, 96px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-align: right;
+}
+
+/* -------------------------------------------------------------- Panneaux */
+.panneaux {
+  height: 520vh;
+}
+
+.panneauxSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.question {
+  position: absolute;
+  left: var(--g);
+  top: 38vh;
+  font-size: clamp(40px, 3.6vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.panneau {
+  position: absolute;
+  inset: 0;
+  padding: 0 var(--g);
+  color: var(--texte);
+  will-change: transform;
+}
+
+.panneau[data-fonce] {
+  color: var(--texte-inverse);
+}
+
+.panneauNum {
+  position: absolute;
+  left: calc(var(--g) * 0.4);
+  bottom: -0.04em;
+  font-size: 84vh;
+  font-weight: 500;
+  line-height: 0.74;
+  letter-spacing: -0.08em;
+}
+
+.panneauTexte {
+  position: absolute;
+  right: calc(var(--g) + 80px);
+  top: 46%;
+  width: 300px;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+}
+
+.panneauTexte h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.panneauTexte p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- Bandeau */
+.bandeau {
+  height: 320vh;
+}
+
+.bandeauSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bandeauPhoto {
+  position: absolute;
+  top: 34vh;
+  width: 18vw;
+  height: 32vh;
+  overflow: hidden;
+}
+
+.bandeauPhoto img {
+  object-fit: cover;
+}
+
+.bandeauCentre {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.bandeauCentre img {
+  object-position: 50% 25%;
+}
+
+.bandeauTexte {
+  position: absolute;
+  left: var(--g);
+  bottom: 48px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 440px;
+  padding: 28px;
+  background: #fff;
+}
+
+.bandeauTexte h2 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bandeauTexte p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- Colonnes */
+.colonnesZone {
+  padding: 160px var(--g);
+}
+
+.colonnesTete {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.colonnesTete h2 {
+  font-size: clamp(64px, 8.4vw, 128px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.colonnesTete p {
+  max-width: 330px;
+}
+
+.colonnes {
+  display: flex;
+  gap: 0;
+  height: 78vh;
+  min-height: 620px;
+}
+
+.colonne {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  transition: flex-grow 0.9s var(--ease);
+}
+
+.colonne[data-actif] {
+  flex-grow: 4.2;
+}
+
+.colonneNum {
+  position: absolute;
+  left: 20px;
+  top: 8px;
+  font-size: 160px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.colonneTitreVertical {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.4s;
+}
+
+.colonne[data-actif] .colonneTitreVertical {
+  opacity: 0;
+}
+
+.colonneContenu {
+  position: absolute;
+  left: 32%;
+  right: 32px;
+  top: 32px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 420px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.4s, transform 0.8s var(--ease);
+  pointer-events: none;
+}
+
+.colonne[data-actif] .colonneContenu {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+.colonnePhoto {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.colonnePhoto img {
+  object-fit: cover;
+}
+
+.colonnePhoto[data-plan] {
+  background: #fff;
+}
+
+.colonnePhoto[data-plan] img {
+  object-fit: contain;
+  padding: 16px;
+}
+
+.colonneTitre {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.colonneResume {
+  max-width: 460px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.colonnePrix {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.colonnePrix small {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ Avis */
+.defileZone {
+  padding: 0 0 160px;
+}
+
+.defileTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 var(--g) 48px;
+}
+
+.defileTete h2 {
+  max-width: 900px;
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.defile {
+  overflow: hidden;
+}
+
+.defile ul {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: defile 50s linear infinite;
+}
+
+.defile:hover ul {
+  animation-play-state: paused;
+}
+
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.defile li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 460px;
+  height: 380px;
+  padding: 32px;
+}
+
+.defileTexte {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.defileNom {
+  font-size: 14px;
+}

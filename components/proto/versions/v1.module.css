@@ -1,0 +1,415 @@
+/* Version 1 · Éditorial (pda.archi) — ordinateur uniquement pour le moment */
+.page {
+  background: var(--fond-doux);
+  color: var(--texte);
+}
+
+.remplir {
+  position: absolute;
+  inset: 0;
+}
+
+.remplir img {
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------- Ouverture */
+.ouverture {
+  padding: calc(var(--header-h) + 120px) var(--g) 64px;
+}
+
+.phrase {
+  max-width: 1360px;
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.vignette {
+  position: relative;
+  float: left;
+  width: 1.95em;
+  height: 0.86em;
+  margin: 0.08em 0.22em 0 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--fond-lin);
+}
+
+.vignette img {
+  object-fit: cover;
+  transition: opacity 0.6s var(--ease);
+}
+
+.ligneMasque {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.ligneMasque > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: monte 1.1s var(--ease) forwards;
+}
+
+@keyframes monte {
+  to {
+    transform: none;
+  }
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 25% 26.1% minmax(0, 1fr);
+  margin-top: 120px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.metaTexte {
+  max-width: 420px;
+  font-size: 14px;
+  color: var(--texte-2);
+}
+
+/* -------------------------------------------------- Photo qui se resserre */
+.resserre {
+  height: 240vh;
+}
+
+.resserreSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.resserreCadre {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.resserreMot {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  translate: 0 -50%;
+  font-size: clamp(60px, 6.4vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: var(--texte);
+}
+
+.motG {
+  right: 54%;
+}
+
+.motD {
+  left: 54%;
+}
+
+/* ------------------------------------------------------------------- Presse */
+.presse {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 120px var(--g) 40px;
+  font-size: 14px;
+}
+
+.presse ul {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.logo {
+  display: block;
+  height: calc(150px / sqrt(var(--ratio) * 30));
+  aspect-ratio: var(--ratio);
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  opacity: 0.6;
+  transition: opacity 0.4s var(--ease);
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+/* -------------------------------------------------------------------- Projets */
+.projets {
+  padding: 120px var(--g) 160px;
+}
+
+.projetsTete {
+  display: grid;
+  grid-template-columns: var(--col) auto 1fr;
+  align-items: baseline;
+  margin-bottom: 40px;
+}
+
+.projetsTitre {
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.compteur {
+  font-size: 14px;
+}
+
+.projetsTout {
+  justify-self: end;
+}
+
+.projet {
+  position: relative;
+  display: block;
+  height: 92vh;
+  min-height: 680px;
+}
+
+.projetGrande,
+.projetPetite {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--r-m);
+}
+
+.projetGrande {
+  top: 6%;
+  aspect-ratio: 4 / 5;
+  max-height: 86%;
+  will-change: clip-path, transform;
+}
+
+.projet:nth-of-type(2n) .projetGrande {
+  aspect-ratio: 5 / 4;
+  top: 14%;
+}
+
+.projetPetite {
+  top: 60%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-s);
+}
+
+.zoomSurvol {
+  transition: transform 1.2s var(--ease);
+}
+
+.projet:hover .zoomSurvol {
+  transform: scale(1.06);
+}
+
+/* Ligne de métadonnées, filet qui traverse au milieu (pda) */
+.projetLigne {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 40px);
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 48px 24% 1fr auto;
+  align-items: baseline;
+  gap: 24px;
+  padding-bottom: 12px;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.projetLigne::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.25;
+  transform-origin: left;
+  transform: scaleX(0.35);
+  transition: transform 1s var(--ease), opacity 0.6s;
+}
+
+.projet:hover .projetLigne::after {
+  transform: none;
+  opacity: 0.6;
+}
+
+.projetLieu {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.projetNum {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.projetNom {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.projetType {
+  grid-column: 2;
+  grid-row: 2;
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------- Portrait */
+.portrait {
+  height: 280vh;
+  background: var(--fond-doux);
+}
+
+.portraitSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.portraitCadre {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.portraitCadre img {
+  object-position: 50% 25%;
+}
+
+.portraitNom {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25em;
+  font-size: clamp(90px, 11vw, 168px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  color: var(--texte);
+  pointer-events: none;
+}
+
+.portraitNom span {
+  display: inline-block;
+}
+
+.portraitTexte {
+  position: absolute;
+  left: var(--col);
+  right: var(--g);
+  bottom: 56px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 460px;
+  padding: 24px;
+  border-radius: var(--r-m);
+  background: var(--fond-doux);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------- Avis */
+.avis {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  min-height: 90vh;
+  padding: 160px var(--g);
+  background: var(--fond-doux);
+}
+
+.avisGauche {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.avisLabel {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.avisPhoto {
+  position: relative;
+  width: 300px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-m);
+}
+
+.avisDroite {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.avisNav {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+}
+
+.avisCompteur {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.avisNav button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.avisNav button:hover {
+  opacity: 1;
+}
+
+.citation p {
+  font-size: clamp(30px, 2.9vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-indent: 2em;
+}
+
+.citation footer {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+.citation footer span {
+  opacity: 0.65;
+}

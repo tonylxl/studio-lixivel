@@ -1,0 +1,445 @@
+/* Version 3 · Plein écran — ordinateur uniquement pour le moment */
+.page {
+  background: #fff;
+  color: var(--texte);
+}
+
+.remplir {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------- Plongée */
+.plongee {
+  height: 300vh;
+}
+
+.plongeeSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* 5 × 3 cases de 19,2vw × 30vh : la case centrale × 5,2 ≈ plein écran */
+.mosaique {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(5, 19.2vw);
+  grid-template-rows: repeat(3, 19.2vh);
+  gap: 1vw;
+  translate: -50% -50%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.case {
+  position: relative;
+  overflow: hidden;
+}
+
+.case img {
+  object-fit: cover;
+}
+
+.plongeeTitre {
+  position: absolute;
+  left: var(--g);
+  right: var(--g);
+  bottom: 40px;
+  z-index: 2;
+  font-size: clamp(56px, 6.6vw, 104px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.plongeeLegende {
+  position: absolute;
+  left: var(--col);
+  bottom: 48px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 420px;
+  padding: 28px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ------------------------------------------------------------- Horizontal */
+.horizontalSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+}
+
+.horizontalTete {
+  display: grid;
+  grid-template-columns: var(--col) auto 1fr;
+  align-items: baseline;
+  padding: 0 var(--g);
+}
+
+.horizontalTete h2 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.horizontalCompteur {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.horizontalTete a {
+  justify-self: end;
+}
+
+.piste {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding: 0 var(--g);
+  will-change: transform;
+}
+
+.carteH {
+  display: flex;
+  height: 62vh;
+  overflow: hidden;
+  border-radius: var(--r-m);
+}
+
+.carteHPhoto {
+  position: relative;
+  width: 34vw;
+  overflow: hidden;
+}
+
+.carteH[data-large] .carteHPhoto {
+  width: 46vw;
+}
+
+.carteHImg {
+  position: absolute;
+  inset: 0 -14%;
+}
+
+.carteHImg img {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.carteH:hover .carteHImg img {
+  transform: scale(1.05);
+}
+
+.carteHInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 260px;
+  padding: 28px;
+  font-size: 14px;
+}
+
+.carteHInfo[data-fonce] {
+  color: var(--texte-inverse);
+}
+
+.carteHNum {
+  font-size: 96px;
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  margin-bottom: auto;
+}
+
+.carteHTitre {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.carteHLieu {
+  opacity: 0.7;
+}
+
+.barre {
+  margin: 0 var(--g);
+  height: 1px;
+  background: var(--bordure-legere);
+}
+
+.barre span {
+  display: block;
+  height: 100%;
+  background: var(--texte);
+  transform-origin: left;
+}
+
+/* --------------------------------------------------------- Écran partagé */
+.partage {
+  display: grid;
+  grid-template-columns: 50% 50%;
+}
+
+.partageGauche {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: background-color 0.8s var(--ease);
+}
+
+.partagePhoto {
+  position: absolute;
+  width: 64%;
+  overflow: hidden;
+  border-radius: var(--r-m);
+  clip-path: inset(100% 0 0 0 round 24px);
+  transform: scale(1.15);
+  transition: clip-path 1s var(--ease), transform 1.3s var(--ease);
+}
+
+.partagePhoto[data-actif] {
+  z-index: 1;
+  clip-path: inset(0 0 0 0 round 24px);
+  transform: none;
+}
+
+.partagePhoto img {
+  object-fit: cover;
+}
+
+.partagePhoto[data-plan] {
+  background: #fff;
+}
+
+.partagePhoto[data-plan] img {
+  object-fit: contain;
+  padding: 16px;
+}
+
+.partageNumGeant {
+  position: absolute;
+  left: 24px;
+  bottom: -0.12em;
+  font-size: 46vh;
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  opacity: 0.9;
+}
+
+.partageDroite {
+  padding: 0 var(--g) 0 80px;
+}
+
+.partageTitre {
+  padding-top: 120px;
+  font-size: clamp(64px, 8vw, 120px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.partageBloc {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 90vh;
+  opacity: 0.25;
+  transition: opacity 0.6s var(--ease);
+}
+
+.partageBloc[data-actif] {
+  opacity: 1;
+}
+
+.partageNum {
+  font-size: 14px;
+}
+
+.partageBloc h3 {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.partageBloc p {
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.partagePrix {
+  margin-top: 12px;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.partagePrix small {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.partageModalite {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* ----------------------------------------------------------------- Cercle */
+.cercle {
+  height: 340vh;
+}
+
+.cercleSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.cercleFond {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 64px;
+  padding: 0 var(--g);
+  background: var(--fond-accent);
+  color: var(--texte-inverse);
+  will-change: clip-path;
+}
+
+.cercleTitre {
+  max-width: 1100px;
+  font-size: clamp(44px, 4.6vw, 72px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  transform-origin: left center;
+}
+
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.etape {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+  padding: 24px;
+  border-radius: var(--r-m);
+  color: var(--texte);
+}
+
+.etape[data-fonce] {
+  color: var(--texte-inverse);
+}
+
+.etapeNum {
+  font-size: 120px;
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  margin-bottom: auto;
+}
+
+.etape h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.etape p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* ------------------------------------------------------------------- Pile */
+.pile {
+  padding: 160px var(--g) 160px;
+}
+
+.pileTitre {
+  font-size: clamp(64px, 8vw, 120px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.pileCase {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.pileCarte {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  height: 68vh;
+  overflow: hidden;
+  border-radius: var(--r-l);
+  transform-origin: 50% 0;
+}
+
+.pilePhoto {
+  position: relative;
+}
+
+.pilePhoto img {
+  object-fit: cover;
+}
+
+.pileTexte {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+}
+
+.pileTexte p {
+  font-size: clamp(30px, 2.9vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.pileTexte span {
+  font-size: 14px;
+}
+
+.pileVoile {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
