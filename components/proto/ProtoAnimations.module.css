@@ -1,0 +1,111 @@
+.racine {
+  display: contents;
+}
+
+/* Fondu flou : chaque bloc de texte */
+.racine[data-texte="fondu"] :global(.pa-bloc) {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition:
+    opacity 1s var(--ease) var(--d, 0s),
+    transform 1.2s var(--ease) var(--d, 0s),
+    filter 1s var(--ease) var(--d, 0s);
+}
+
+.racine[data-texte="fondu"] :global(.pa-bloc.pa-vu) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Mot à mot */
+.racine[data-texte="mots"] :global(.pa-mot) {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(4px);
+  transition:
+    opacity 0.8s var(--ease) var(--d, 0s),
+    transform 0.9s var(--ease) var(--d, 0s),
+    filter 0.8s var(--ease) var(--d, 0s);
+}
+
+.racine[data-texte="mots"] :global(.pa-vu .pa-mot) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Lignes en masque */
+.racine[data-texte="lignes"] :global(.pa-l) {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.racine[data-texte="lignes"] :global(.pa-li) {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease) var(--d, 0s);
+}
+
+.racine[data-texte="lignes"] :global(.pa-vu .pa-li) {
+  transform: none;
+}
+
+/* Panneau de réglages */
+.panneau {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  width: 290px;
+  padding: 14px 16px 16px;
+  border-radius: var(--r-m);
+  background: rgba(73, 65, 65, 0.94);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.panneau[data-replie] {
+  width: auto;
+  padding-bottom: 14px;
+}
+
+.titre {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.groupe {
+  margin: 14px 0 6px;
+  opacity: 0.7;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.options button {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  color: inherit;
+}
+
+.options button[aria-pressed="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--fond-sombre);
+}
