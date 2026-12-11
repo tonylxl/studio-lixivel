@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import AvantApres from "./AvantApres";
 import { rdvHref } from "@/lib/site";
 import styles from "./Avis.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 export type AvisItem = {
   nom: string;
@@ -72,7 +73,7 @@ export default function Avis({ items }: { items: AvisItem[] }) {
               <p className="t-serre c-2">{a.contexte}</p>
             </div>
             <Link href={rdvHref("avis")} className="btn">
-              Prendre rendez-vous
+              <TexteRoule>Prendre rendez-vous</TexteRoule>
             </Link>
           </div>
         </div>

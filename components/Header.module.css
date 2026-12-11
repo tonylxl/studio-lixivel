@@ -73,7 +73,7 @@
   font-weight: 500;
   font-size: 18px;
   letter-spacing: -0.01em;
-  transition: background-color 0.25s var(--ease);
+  transition: background-color 0.25s var(--ease), color 0.35s var(--ease);
 }
 
 /* Sur une couleur d'ouverture lin, la pastille lin deviendrait invisible : elle passe en blanc */
@@ -92,10 +92,38 @@
 }
 
 .dot {
+  position: relative;
+  z-index: -1;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--texte);
+  transition: transform 0.6s var(--ease);
+}
+
+/* Pastille qui s'étend (proto n° 5, choisi par Tony le 11 déc. 2026) :
+   au survol, le point grossit jusqu'à remplir le bouton et le texte passe en clair. */
+.menuBtn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (hover: hover) {
+  .menuBtn:hover .dot,
+  .menuBtn:focus-visible .dot {
+    transform: scale(20);
+  }
+  .menuBtn:has(.dot):hover,
+  .menuBtn:has(.dot):focus-visible {
+    color: var(--texte-inverse);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition-duration: 0.2s;
+  }
 }
 
 .cross {

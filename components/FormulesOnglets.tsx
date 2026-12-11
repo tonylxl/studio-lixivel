@@ -8,6 +8,7 @@ import { rdvHref } from "@/lib/site";
 import InclusListe from "./InclusListe";
 import { nouveautes } from "@/lib/formules";
 import styles from "./FormulesOnglets.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 /** Formule ouverte par défaut (la plus demandée), sauf si l'adresse en désigne une (#conseils…). */
 const PAR_DEFAUT = "decoration";
@@ -134,7 +135,7 @@ export default function FormulesOnglets({ formules }: { formules: Formule[] }) {
               href={rdvHref(`services-${f.slug}`, { formule: f.slug })}
               className="btn"
             >
-              Prendre rendez-vous
+              <TexteRoule>Prendre rendez-vous</TexteRoule>
             </Link>
           </div>
         </div>

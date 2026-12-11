@@ -393,6 +393,40 @@ a:focus-visible > .trait {
   transform: scale(0.98);
 }
 
+/* Lettres qui roulent (TexteRoule) : chaque lettre monte, sa copie (text-shadow) arrive par-dessous */
+.roule {
+  display: inline-flex;
+  overflow: hidden;
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
+.roule-l {
+  display: inline-block;
+  text-shadow: 0 1.3em currentColor;
+  transition: transform 0.55s var(--ease);
+  transition-delay: calc(var(--i) * 14ms);
+}
+
+.btn:hover .roule-l,
+.btn:focus-visible .roule-l,
+[data-roule]:hover .roule-l,
+[data-roule]:focus-visible .roule-l {
+  transform: translateY(-1.3em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roule-l {
+    transition: none;
+  }
+  .btn:hover .roule-l,
+  .btn:focus-visible .roule-l,
+  [data-roule]:hover .roule-l,
+  [data-roule]:focus-visible .roule-l {
+    transform: none;
+  }
+}
+
 .btn--rose {
   background: var(--fond-rose);
   color: var(--texte);

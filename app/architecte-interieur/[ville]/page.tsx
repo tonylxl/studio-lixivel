@@ -12,6 +12,7 @@ import { getProjets, getVille, getVilles, renderMarkdown } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { descriptionSeo, QUALITE_PHOTO, rdvHref, titreSeo } from "@/lib/site";
 import styles from "../villes.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 type Params = { ville: string };
 
@@ -62,7 +63,7 @@ export default async function VillePage({ params }: { params: Promise<Params> })
       >
         <p className="c-2">{v.intro}</p>
         <Link href={rdvHref(source, { ville: v.nom })} className="btn">
-          Prendre rendez-vous
+          <TexteRoule>Prendre rendez-vous</TexteRoule>
         </Link>
       </Opening>
 

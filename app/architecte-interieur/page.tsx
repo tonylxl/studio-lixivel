@@ -10,6 +10,7 @@ import { getVilles } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { rdvHref } from "@/lib/site";
 import styles from "./villes.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 export const metadata: Metadata = {
   title: "Architecte d’intérieur partout en France",
@@ -40,7 +41,7 @@ export default function ZonesPage() {
           décoration, sur place quand il y a des travaux.
         </p>
         <Link href={rdvHref("zones")} className="btn">
-          Prendre rendez-vous
+          <TexteRoule>Prendre rendez-vous</TexteRoule>
         </Link>
       </Opening>
 

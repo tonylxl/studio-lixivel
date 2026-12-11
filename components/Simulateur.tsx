@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FORMULES, TYPES_BIEN } from "@/data/services";
 import { rdvHref } from "@/lib/site";
 import styles from "./Simulateur.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 /** Bornes du curseur de surface (m²). Studio : de 10 à 40 m², sans « et + ». */
 const BORNES = { min: 40, max: 200, plus: true };
@@ -202,7 +203,7 @@ export default function Simulateur() {
         </div>
 
         <Link href={lien} className={`btn btn--lg ${styles.cta}`}>
-          Prendre rendez-vous
+          <TexteRoule>Prendre rendez-vous</TexteRoule>
         </Link>
 
         <div className={styles.detail}>

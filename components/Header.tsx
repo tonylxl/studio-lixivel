@@ -6,6 +6,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { NAV, SITE, rdvHref } from "@/lib/site";
 import styles from "./Header.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 type Props = {
   /**
@@ -75,8 +76,8 @@ export default function Header({ variant = "light", source = "header" }: Props) 
         </Link>
         <div className={styles.actions}>
           <Link href={rdvHref(source)} className={`btn ${styles.cta}`}>
-            <span className={styles.ctaLong}>Prendre rendez-vous</span>
-            <span className={styles.ctaShort}>Rendez-vous</span>
+            <span className={styles.ctaLong}><TexteRoule>Prendre rendez-vous</TexteRoule></span>
+            <span className={styles.ctaShort}><TexteRoule>Rendez-vous</TexteRoule></span>
           </Link>
           <button
             type="button"
@@ -167,7 +168,7 @@ export default function Header({ variant = "light", source = "header" }: Props) 
                   TikTok
                 </a>
                 <Link href={rdvHref("menu")} className="btn">
-                  Prendre rendez-vous
+                  <TexteRoule>Prendre rendez-vous</TexteRoule>
                 </Link>
               </div>
             </div>

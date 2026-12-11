@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { rdvHref } from "@/lib/site";
 import styles from "./FloatingCta.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 /**
  * CTA flottant « Prendre rendez-vous » : fixe en bas à droite, posé sur le hero
@@ -21,8 +22,8 @@ export default function FloatingCta({ source = "cta-flottant" }: { source?: stri
   }, []);
 
   return (
-    <Link href={rdvHref(source)} className={styles.cta} data-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}>
-      Prendre rendez-vous
+    <Link href={rdvHref(source)} className={styles.cta} data-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined} data-roule>
+      <TexteRoule>Prendre rendez-vous</TexteRoule>
     </Link>
   );
 }

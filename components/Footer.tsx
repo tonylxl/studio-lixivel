@@ -5,6 +5,7 @@ import { getVilles } from "@/lib/content";
 import MaskReveal from "./MaskReveal";
 import FooterStool from "./FooterStool";
 import styles from "./Footer.module.css";
+import TexteRoule from "@/components/TexteRoule";
 
 type Props = {
   /** Affiche le bandeau rose « Un projet en tête ? » au-dessus du footer. */
@@ -38,7 +39,7 @@ export default function Footer({
             <div className={`col-2 ${styles.bandText}`}>
               <p className="t-serre">{bandText}</p>
               <Link href={rdvHref(source)} className="btn">
-                Prendre rendez-vous
+                <TexteRoule>Prendre rendez-vous</TexteRoule>
               </Link>
             </div>
           </div>
