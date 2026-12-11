@@ -46,7 +46,7 @@ export default function Footer({
 
   return (
     <FooterInteractif nom={nom}>
-      <div className={styles.haut} data-band={band ? "" : undefined}>
+      <div className={styles.haut}>
         {band && (
           <section className={styles.rdv} aria-labelledby="rdv-titre">
             <MaskReveal as="h2" id="rdv-titre" className="t-hero" lines={bandTitle} />
@@ -57,10 +57,10 @@ export default function Footer({
           </section>
         )}
 
+        {/* Infos : trois groupes de liens, tous à la même taille, sans titres */}
         <div className={styles.infos}>
-          <nav aria-label="Navigation du pied de page" className={`${styles.col} ${styles.colNav}`}>
-            <p className={styles.colTitre}>Le site</p>
-            <ul className={styles.nav}>
+          <nav aria-label="Navigation du pied de page">
+            <ul className={styles.liste}>
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={styles.lien}>
@@ -70,67 +70,56 @@ export default function Footer({
               ))}
             </ul>
           </nav>
-          <div className={styles.col}>
-            <p className={styles.colTitre}>Le studio</p>
-            <address className={styles.liste}>
-              <span>{SITE.ville}</span>
-              <span>{SITE.zone}</span>
-              <a href={`mailto:${SITE.email}`} className={styles.lien}>
-                {SITE.email}
-              </a>
-            </address>
-          </div>
-          <div className={styles.col}>
-            <p className={styles.colTitre}>Suivre</p>
-            <ul className={styles.liste}>
-              <li>
-                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={styles.lien}>
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer" className={styles.lien}>
-                  TikTok
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className={styles.col}>
-            <p className={styles.colTitre}>Infos</p>
-            <ul className={styles.liste}>
-              <li>
-                <Link href="/architecte-interieur" className={styles.lien}>
-                  Zones d’intervention
-                </Link>
-              </li>
-              <li>
-                <Link href="/mentions-legales" className={styles.lien}>
-                  Mentions légales
-                </Link>
-              </li>
-              <li>
-                <Link href="/cgv" className={styles.lien}>
-                  CGV
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className={styles.bas}>
-            {/* Maillage vers les pages villes, sur toutes les pages du site */}
-            <nav aria-label="Architecte d’intérieur par ville" className={styles.villes}>
-              <span>Architecte d’intérieur à</span>{" "}
-              {villes.map((v, i) => (
-                <Fragment key={v.slug}>
-                  {i > 0 && ", "}
-                  <Link href={`/architecte-interieur/${v.slug}`} className={styles.lien}>
-                    {v.nom}
-                  </Link>
-                </Fragment>
-              ))}
-            </nav>
-            <p className={styles.copy}>© Studio Lixivel {new Date().getFullYear()}</p>
-          </div>
+          <address className={`${styles.liste} ${styles.contact}`}>
+            <a href={`mailto:${SITE.email}`} className={styles.lien}>
+              {SITE.email}
+            </a>
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={styles.lien}>
+              Instagram
+            </a>
+            <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer" className={styles.lien}>
+              TikTok
+            </a>
+            <span className={styles.discret}>
+              {SITE.ville}
+              <br />
+              {SITE.zone}
+            </span>
+          </address>
+          <ul className={styles.liste}>
+            <li>
+              <Link href="/architecte-interieur" className={styles.lien}>
+                Zones d’intervention
+              </Link>
+            </li>
+            <li>
+              <Link href="/mentions-legales" className={styles.lien}>
+                Mentions légales
+              </Link>
+            </li>
+            <li>
+              <Link href="/cgv" className={styles.lien}>
+                CGV
+              </Link>
+            </li>
+          </ul>
         </div>
+      </div>
+
+      {/* Ligne du bas, sur toute la largeur : maillage vers les pages villes (toutes les pages du site) et © */}
+      <div className={styles.bas}>
+        <nav aria-label="Architecte d’intérieur par ville" className={styles.villes}>
+          <span>Architecte d’intérieur à</span>{" "}
+          {villes.map((v, i) => (
+            <Fragment key={v.slug}>
+              {i > 0 && ", "}
+              <Link href={`/architecte-interieur/${v.slug}`} className={styles.lien}>
+                {v.nom}
+              </Link>
+            </Fragment>
+          ))}
+        </nav>
+        <p className={styles.copy}>© Studio Lixivel {new Date().getFullYear()}</p>
       </div>
     </FooterInteractif>
   );
