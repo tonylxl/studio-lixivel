@@ -3,6 +3,7 @@ titre: "AINA café "
 sousTitre: "coffee shop, coworking beauté dédies aux professionnels  "
 ville: SERRIS 77
 annee: 2026
+couleur: moutarde
 ordre: 3
 cover: /images/aina-cafe-cafe-20260324-000645.jpg
 coverAlt: >-

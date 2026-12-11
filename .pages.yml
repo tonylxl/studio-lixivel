@@ -51,7 +51,7 @@ content:
         type: select
         options:
           values: [rose, sauge, moutarde, lin, doux, ardoise]
-        description: "La couleur de fond en haut de la fiche, avant qu’on fasse défiler. Choisis celle qui va le mieux avec la photo principale."
+        description: "La couleur de fond en haut de la fiche et dans la page Projets. Deux projets qui se suivent (voir « Ordre d’affichage ») ne doivent jamais avoir la même couleur : choisis-en une différente du projet d’avant et de celui d’après."
       - name: cover
         label: Photo principale
         type: image

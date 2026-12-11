@@ -3,6 +3,7 @@ titre: Studio
 sousTitre: Pour location haut de gamme
 ville: Paris
 annee: 2026
+couleur: sauge
 ordre: 2
 cover: /images/photo-2026-09-29-15-01-58-3.jpg
 coverAlt: salon

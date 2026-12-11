@@ -3,6 +3,7 @@ titre: "Évasion japonaise "
 sousTitre: Studio location à courte durée
 ville: Paris
 annee: 2026
+couleur: rose
 ordre: 1
 cover: /images/rectangle-room-2-piece-de-vie-20260902-113443.jpg
 coverAlt: >-
