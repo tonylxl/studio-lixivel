@@ -184,10 +184,7 @@ export default async function VillePage({ params }: { params: Promise<Params> })
           ...(v.faq.length > 0 ? [faqJsonLd(v.faq)] : []),
         ]}
       />
-      <Footer
-        source={`footer-${source}`}
-        bandText={`Que vous soyez à ${v.nom} ou ailleurs, répondez au questionnaire en 5 minutes : vos envies, vos contraintes, votre budget. Nous vous recontactons sous 48 h.`}
-      />
+      <Footer source={`footer-${source}`} />
     </>
   );
 }

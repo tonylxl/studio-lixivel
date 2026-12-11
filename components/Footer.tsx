@@ -18,7 +18,6 @@ type Props = {
   source?: string;
   /** Titre de l'appel, une ligne par élément. */
   bandTitle?: ReactNode[];
-  bandText?: string;
 };
 
 const TITRE_DEFAUT: ReactNode[] = [
@@ -32,7 +31,6 @@ export default function Footer({
   band = true,
   source = "footer",
   bandTitle = TITRE_DEFAUT,
-  bandText = "Répondez au questionnaire en 5 minutes : vos envies, vos contraintes, votre budget. Nous vous recontactons sous 48 h.",
 }: Props) {
   const villes = getVilles();
 
@@ -50,7 +48,6 @@ export default function Footer({
         {band && (
           <section className={styles.rdv} aria-labelledby="rdv-titre">
             <MaskReveal as="h2" id="rdv-titre" className="t-hero" lines={bandTitle} />
-            <p className={`t-serre ${styles.rdvTexte}`}>{bandText}</p>
             <Link href={rdvHref(source)} className="btn">
               <TexteRoule>Prendre rendez-vous</TexteRoule>
             </Link>
