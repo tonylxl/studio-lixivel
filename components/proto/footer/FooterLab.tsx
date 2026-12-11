@@ -31,7 +31,7 @@ type Ville = { slug: string; nom: string };
 
 const VERSIONS = [
   { id: "geantplus", nom: "Géant +", info: "" },
-  { id: "actuel", nom: "Actuel", info: "Le footer en ligne : bandeau rose « Prenons rendez-vous », puis navigation, tabouret qui tourne au centre et mentions à droite." },
+  { id: "actuel", nom: "Actuel", info: "Le footer en ligne : Géant + traînée sur fond rose (choix du 11 déc. 2026)." },
   { id: "rideau", nom: "Rideau", info: "La page remonte comme un rideau (coins arrondis) et découvre un footer bordeaux posé dessous, qui glisse légèrement. « Studio Lixivel » en très grand en bas." },
   { id: "geant", nom: "Nom géant", info: "Footer blanc et aéré, colonnes d’infos, et « Studio Lixivel » qui occupe toute la largeur : les lettres montent une à une, le tabouret tourne entre les deux mots." },
   { id: "arches", nom: "Arches", info: "Rappel du hero : les trois arches rose / moutarde / sauge montent du bas au fil du défilement, avec leur objet ton sur ton. Survol = l’arche s’élargit." },

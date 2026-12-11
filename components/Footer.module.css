@@ -1,157 +1,225 @@
+/* Pied de page « Géant + traînée » sur fond rose (labo /proto/footer) */
+
 .footer {
-  background: var(--fond-page);
+  position: relative;
+  overflow: hidden;
+  padding: var(--section) var(--g) 24px;
+  background: var(--fond-rose);
+  color: var(--texte);
+  --ton: #e7bfc2; /* objets semés, ton sur ton */
 }
 
 .nowrap {
   white-space: nowrap;
 }
 
-/* Bandeau rendez-vous */
-.band {
-  background: var(--fond-rose);
-  padding: var(--section) var(--g);
+/* Haut : appel au rendez-vous à gauche, infos à droite */
+.haut,
+.nom {
+  position: relative;
+  z-index: 1;
 }
 
-.bandText {
+.haut[data-band] {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 40px 24px;
+}
+
+.rdv {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding-top: 15px;
 }
 
-/* Infos : navigation + adresse à gauche, tabouret au centre, réseaux à droite */
+.rdvTexte {
+  max-width: 420px;
+  margin-top: 8px;
+}
+
+/* Infos : 4 colonnes, ou 2 à droite de l'appel (navigation sur deux rangées) */
 .infos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  min-height: min(900px, 100svh);
-  padding: 40px var(--g);
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px 24px;
 }
 
-.left {
+.haut[data-band] .infos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.haut[data-band] .colNav {
+  grid-row: span 2;
+}
+
+.col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
+  gap: 16px;
+}
+
+.colTitre {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--texte-2);
 }
 
 .nav {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-top: 24px;
-}
-
-.navLink {
-  display: inline-block;
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-/* Liens du footer : passage au bordeaux au survol (pas de soulignement) */
-.navLink,
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+/* Liens : passage au bordeaux au survol (pas de soulignement) */
 .lien {
   transition: color 0.25s var(--ease);
 }
 
-.navLink:hover,
-.navLink:focus-visible,
 .lien:hover,
 .lien:focus-visible {
   color: var(--texte-accent);
 }
 
-.address {
+.bas {
+  grid-column: 1 / -1;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-style: normal;
-  line-height: 1.15;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texte-2);
 }
 
 .villes {
-  max-width: 420px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--texte-2);
+  max-width: 560px;
 }
 
-.symbol {
+.copy {
+  white-space: nowrap;
+}
+
+/* Nom géant sur toute la largeur, tabouret entre les deux mots */
+.nom {
+  margin-top: 120px;
+}
+
+.nomLigne {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: 14.6vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  user-select: none;
 }
 
-.stool {
-  width: 274px;
+.nomLigne > span:not(.tabouret) {
+  padding-bottom: 0.06em;
 }
 
-.stool img {
-  width: 100%;
-  height: auto;
+.tabouret {
+  flex: 0 0 auto;
+  width: 0.8em;
+  height: 0.8em;
+  background: currentColor;
+  transform: rotate(8deg);
+  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
+  mask: url("/images/tabouret.webp") center / contain no-repeat;
 }
 
-.legal {
-  align-self: end;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  line-height: 1.15;
-  text-align: right;
+/* Traînée : objets ton sur ton semés par la souris, derrière le texte */
+.semis {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
-@media (max-width: 900px) {
+.seme {
+  position: absolute;
+  width: var(--taille, 160px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--ton);
+  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
+  mask: url("/images/tabouret.webp") center / contain no-repeat;
+  animation: semer 1.6s var(--ease) forwards;
+}
+
+.seme[data-forme="fauteuil"] {
+  -webkit-mask-image: url("/images/fauteuil.webp");
+  mask-image: url("/images/fauteuil.webp");
+}
+
+.seme[data-forme="lampe"] {
+  -webkit-mask-image: url("/images/lampe.webp");
+  mask-image: url("/images/lampe.webp");
+}
+
+@keyframes semer {
+  0% {
+    transform: scale(0.2) rotate(calc(var(--rot) - 40deg));
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1.05) rotate(var(--rot));
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1) rotate(var(--rot));
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.85) rotate(calc(var(--rot) + 12deg)) translateY(30px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .haut[data-band] {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .infos {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .villes {
-  max-width: 420px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--texte-2);
-}
-
-.symbol {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .stool {
-    width: 220px;
-  }
-  .legal {
-    grid-column: 1 / -1;
-    align-items: flex-start;
-    text-align: left;
+  .colNav {
+    grid-row: span 2;
   }
 }
 
 @media (max-width: 640px) {
-  .infos {
+  .infos,
+  .haut[data-band] .infos {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding-bottom: 32px;
   }
-  .navLink {
-    font-size: 34px;
-  }
-  .villes {
-  max-width: 420px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--texte-2);
-}
-
-.symbol {
-    grid-column: 1;
+  .colNav,
+  .haut[data-band] .colNav {
     grid-row: auto;
-    justify-content: flex-start;
-    padding-left: 12px;
   }
-  .stool {
-    width: 170px;
+  .nav {
+    font-size: 28px;
+  }
+  .bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nom {
+    margin-top: 80px;
   }
 }
