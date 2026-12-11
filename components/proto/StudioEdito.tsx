@@ -14,11 +14,21 @@ import styles from "./StudioEdito.module.css";
  * pour rester lisibles). Une fois la photo ouverte (photo de la page Le studio), la photo s'assombrit légèrement et
  * une grande phrase apparaît en blanc, en bas à gauche, avec la signature de Cindy et le lien vers Le studio.
  */
+/** Mises en page du texte blanc sur la photo (test, panneau en bas à gauche). */
+const VARIANTES = [
+  { id: "a", nom: "A · Titre + texte à droite" },
+  { id: "b", nom: "B · Texte en grand" },
+  { id: "c", nom: "C · Coin droit" },
+  { id: "d", nom: "D · Centré" },
+  { id: "e", nom: "E · « Cindy » en grand" },
+] as const;
+type Variante = (typeof VARIANTES)[number]["id"];
+
 type Props = {
-  /** Grande phrase en blanc sur la photo. */
-  phrase: string;
-  /** Petite ligne sous la phrase (qui parle). */
-  signature: string;
+  /** Texte de présentation (texte d'origine de la section Le studio). */
+  texte: string;
+  /** Légende de la photo. */
+  legende: string;
   src: string;
   alt: string;
   /** Cadrage de la photo (object-position), pour garder Cindy dans la vignette. */
@@ -29,7 +39,7 @@ type Props = {
   hauteur?: number;
 };
 
-export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50% 25%", decalage = "0vw", hauteur = 50 }: Props) {
+export default function StudioEdito({ texte, legende, src, alt, cadrage = "50% 25%", decalage = "0vw", hauteur = 50 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const p = useProgres(ref, ["start start", "end end"]);
   const t = useTransform(p, [0, 0.7], [0, 1]);
@@ -42,6 +52,7 @@ export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50
   );
   const scale = useTransform(t, [0, 1], [1.4, 1]);
   // Sur téléphone (photo recadrée en hauteur), le cadrage suffit : pas de décalage.
+  const [v, setV] = useState<Variante>("a");
   const [depart, setDepart] = useState(decalage);
   useEffect(() => {
     if (matchMedia("(max-width: 760px)").matches) setDepart("0vw");
@@ -55,7 +66,7 @@ export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50
   const texteY = useTransform(p, [0.72, 0.9], [40, 0]);
 
   return (
-    <section ref={ref} className={styles.section} aria-labelledby="titre-studio" data-sans-reveal>
+    <section ref={ref} className={styles.section} aria-labelledby="titre-studio" data-sans-reveal data-v={v}>
       <div className={styles.sticky}>
         <motion.div className={styles.cadre} style={{ clipPath }}>
           <motion.div className={styles.remplir} style={{ scale, x, transformOrigin: `50% ${hauteur}%` }}>
@@ -72,17 +83,29 @@ export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50
           </motion.span>
         </div>
         <motion.div className={styles.texte} style={{ opacity: texteOp, y: texteY }}>
-          <h2 id="titre-studio" className={styles.label}>
+          <span className={styles.grandNom} aria-hidden>
+            Cindy
+          </span>
+          <h2 id="titre-studio" className={styles.titre}>
             Le studio
           </h2>
-          <p className={styles.phrase}>{phrase}</p>
+          <p className={styles.para}>{texte}</p>
           <div className={styles.pied}>
-            <span>{signature}</span>
+            <span className={styles.legende}>{legende}</span>
             <Link href="/le-studio" className="link">
               Découvrir le studio
             </Link>
           </div>
         </motion.div>
+      </div>
+      {/* Panneau de test (proto seulement) */}
+      <div className={styles.tests} role="group" aria-label="Mise en page du texte">
+        <span>Texte « Le studio »</span>
+        {VARIANTES.map((x) => (
+          <button key={x.id} type="button" aria-pressed={v === x.id} onClick={() => setV(x.id)}>
+            {x.nom}
+          </button>
+        ))}
       </div>
     </section>
   );

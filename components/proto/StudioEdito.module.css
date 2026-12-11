@@ -64,48 +64,215 @@
   padding-left: 0.12em;
 }
 
+/* ------------------------------------------------ Texte blanc sur la photo */
 .texte {
   position: absolute;
   left: var(--g);
   right: var(--g);
   bottom: 56px;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: calc(var(--col) - var(--g)) minmax(0, 1fr);
+  align-items: end;
   color: #fff;
 }
 
-.label {
-  font-size: 16px;
+.titre {
   font-weight: 500;
-  letter-spacing: 0;
-  opacity: 0.85;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
 }
 
-/* Grande phrase en blanc, serrée, à la façon d'une couverture de magazine */
-.phrase {
-  max-width: 980px;
-  font-size: clamp(40px, 5vw, 76px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+.para {
+  font-size: 18px;
+  line-height: 1.4;
 }
 
 .pied {
   display: flex;
   align-items: baseline;
-  gap: 40px;
-  width: 100%;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  font-size: 16px;
+  gap: 32px;
+  font-size: 15px;
 }
 
-.pied a {
+.legende {
+  opacity: 0.8;
+}
+
+.grandNom {
+  display: none;
+}
+
+/* A · « Le studio » en très grand à gauche, texte + lien à droite (grille du site) */
+.section[data-v="a"] .titre {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-size: clamp(80px, 9vw, 140px);
+}
+
+.section[data-v="a"] .para {
+  grid-column: 2;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.section[data-v="a"] .pied {
+  grid-column: 2;
+}
+
+/* B · Le texte lui-même en grand, sur toute la largeur */
+.section[data-v="b"] .texte {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.section[data-v="b"] .titre {
+  font-size: 16px;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+.section[data-v="b"] .para {
+  max-width: 1120px;
+  font-size: clamp(32px, 3.4vw, 50px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.section[data-v="b"] .pied {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Lien à droite, avant le bouton flottant « Prendre rendez-vous » */
+.section[data-v="b"] .pied {
+  padding-right: 230px;
+}
+
+.section[data-v="b"] .pied a {
   margin-left: auto;
+}
+
+/* C · Bloc discret en bas à droite, sur le fond uni de la photo */
+.section[data-v="c"] .texte {
+  left: auto;
+  width: 400px;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.section[data-v="c"] .titre {
+  font-size: 56px;
+}
+
+.section[data-v="c"] .para {
+  font-size: 17px;
+}
+
+.section[data-v="c"] .pied {
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* D · Centré, comme une couverture */
+.section[data-v="d"] .texte {
+  top: 0;
+  bottom: 0;
+  grid-template-columns: 1fr;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.section[data-v="d"] .titre {
+  font-size: clamp(96px, 12vw, 180px);
+}
+
+.section[data-v="d"] .para {
+  max-width: 620px;
+  font-size: 20px;
+}
+
+.section[data-v="d"] .pied {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.section[data-v="d"] .degrade {
+  background: rgba(36, 26, 24, 0.42);
+}
+
+/* E · « Cindy » en très grand à gauche, « Le studio » + texte à droite */
+.section[data-v="e"] .grandNom {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  font-size: clamp(110px, 14vw, 220px);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.section[data-v="e"] .titre {
+  grid-column: 2;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.section[data-v="e"] .para {
+  grid-column: 2;
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.section[data-v="e"] .pied {
+  grid-column: 2;
+}
+
+/* Panneau de test (proto) */
+.tests {
+  position: fixed;
+  left: 16px;
+  top: calc(var(--header-h) + 16px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--r-s);
+  background: #fff;
+  color: var(--texte);
+  box-shadow: 0 6px 24px rgba(20, 8, 8, 0.18);
+  font-size: 13px;
+}
+
+.tests span {
+  padding: 2px 6px 4px;
+  font-weight: 500;
+}
+
+.tests button {
+  padding: 6px 10px;
+  border: 1px solid var(--bordure-legere);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tests button[aria-pressed="true"] {
+  border-color: var(--texte);
+  background: var(--fond-survol);
 }
 
 @media (max-width: 760px) {
@@ -113,18 +280,57 @@
     height: 240vh;
   }
   .mots {
-    grid-template-columns: 1fr 20% 1fr;
     font-size: 15vw;
   }
-  .texte {
+  .texte,
+  .section[data-v] .texte {
+    left: var(--g);
+    right: var(--g);
+    width: auto;
     bottom: 32px;
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .pied {
+  .section[data-v] .titre,
+  .section[data-v] .para,
+  .section[data-v] .pied,
+  .section[data-v] .grandNom {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .section[data-v="a"] .titre,
+  .section[data-v="d"] .titre {
+    font-size: 64px;
+  }
+  .section[data-v="e"] .grandNom {
+    font-size: 96px;
+  }
+  .section[data-v] .para {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+  .section[data-v="b"] .para {
+    font-size: 24px;
+  }
+  .pied,
+  .section[data-v] .pied {
+    padding-right: 0;
     flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 6px;
   }
-  .pied a {
-    margin-left: 0;
+  .tests {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .tests span {
+    display: none;
+  }
+  .tests button {
+    flex: none;
   }
 }

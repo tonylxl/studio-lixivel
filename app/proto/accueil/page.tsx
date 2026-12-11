@@ -17,8 +17,10 @@ export default function ProtoAccueil() {
           alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
           cadrage="50% 25%"
           hauteur={36}
-          phrase="Des intérieurs élégants, chaleureux et accessibles au plus grand nombre."
-          signature="Cindy Lixivel, architecte d’intérieur et fondatrice du studio"
+          texte={
+            "Cindy, fondatrice de Studio Lixivel\u00a0: architecte d’intérieur passionnée, créatrice de contenus déco et animée par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre."
+          }
+          legende="Cindy, fondatrice"
         />
       }
     />
