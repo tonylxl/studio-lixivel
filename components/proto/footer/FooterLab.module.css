@@ -1,0 +1,642 @@
+/* ---------- Fausse fin de page ---------- */
+
+.page {
+  position: relative;
+  z-index: 2;
+  background: var(--fond-page);
+  padding: calc(var(--header-h) + 80px) var(--g) var(--section);
+}
+
+.pageHaut,
+.pageBas {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.pageTexte {
+  max-width: 420px;
+}
+
+.pagePhoto {
+  position: relative;
+  height: 80svh;
+  margin: 80px 0 var(--section);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+/* Rideau : la page se termine en coins arrondis et remonte sur le footer posé dessous */
+.lab[data-v="rideau"] .page {
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  box-shadow: 0 30px 60px rgba(73, 65, 65, 0.12);
+}
+
+/* ---------- Infos communes ---------- */
+
+.infos {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 40px 24px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colTitre {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.lien {
+  transition: color 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.lien:hover,
+.lien:focus-visible {
+  color: var(--texte-accent);
+}
+
+.basInfos {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.villes {
+  max-width: 560px;
+  opacity: 0.75;
+}
+
+.copy {
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+/* Texte clair (fond bordeaux) */
+.infosClair {
+  color: var(--texte-inverse);
+}
+
+.infosClair .lien:hover,
+.infosClair .lien:focus-visible {
+  color: #fff;
+  opacity: 0.7;
+}
+
+/* ---------- 1. Rideau ---------- */
+
+.rideauEspace {
+  height: 100svh;
+}
+
+.rideau {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fond-accent);
+  color: var(--texte-inverse);
+}
+
+.rideauIn {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: calc(var(--header-h) + 8px) var(--g) 0;
+}
+
+.rideauHaut {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 24px;
+}
+
+.rideauAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 330px;
+  padding-top: 10px;
+}
+
+.rideau .nav {
+  font-size: 24px;
+}
+
+.rideau .col {
+  gap: 12px;
+}
+
+.rideauNom {
+  margin: auto calc(var(--g) * -1) 0;
+  padding-bottom: 1.2vw;
+  font-weight: 500;
+  font-size: 16.2vw;
+  line-height: 0.74;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--fond-rose);
+}
+
+.rideauVoile {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+/* ---------- 2. Nom géant ---------- */
+
+.geant {
+  padding: var(--section) var(--g) 24px;
+  overflow: hidden;
+}
+
+.geantHaut {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 40px 24px;
+}
+
+.geantAction {
+  margin-top: 32px;
+}
+
+.infosGeant {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.infosGeant .col:first-child {
+  grid-row: span 2;
+}
+
+.geantNom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 120px;
+  font-weight: 500;
+  font-size: 15.2vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.mot {
+  display: inline-flex;
+}
+
+.lettreMasque {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.geantTabouret {
+  flex: 0 0 auto;
+  width: 0.85em;
+}
+
+.geantStool {
+  width: 100%;
+}
+
+.geantStool img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 3. Arches ---------- */
+
+.archesFooter {
+  padding-bottom: 32px;
+}
+
+.archesScene {
+  position: relative;
+  height: 100svh;
+  min-height: 720px;
+  overflow: hidden;
+  padding: 0 var(--g);
+}
+
+.archesTexte {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: 40px;
+  text-align: center;
+}
+
+.archesSous {
+  max-width: 380px;
+}
+
+.archesRang {
+  position: absolute;
+  left: var(--g);
+  right: var(--g);
+  bottom: 0;
+  height: 58%;
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.arche {
+  position: relative;
+  flex: 1 1 0;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  transition: flex-grow 0.8s var(--ease);
+}
+
+@media (hover: hover) {
+  .archesRang:hover .arche {
+    flex-grow: 0.75;
+  }
+  .archesRang .arche:hover {
+    flex-grow: 1.8;
+  }
+}
+
+.archeObjet {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: min(80%, 320px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
+  mask: url("/images/tabouret.webp") center / contain no-repeat;
+}
+
+.archeObjet[data-forme="fauteuil"] {
+  -webkit-mask-image: url("/images/fauteuil.webp");
+  mask-image: url("/images/fauteuil.webp");
+}
+
+.archeObjet[data-forme="lampe"] {
+  -webkit-mask-image: url("/images/lampe.webp");
+  mask-image: url("/images/lampe.webp");
+}
+
+.infosArches {
+  padding: 64px var(--g) 0;
+}
+
+/* ---------- 4. Cercle ---------- */
+
+.cercleFooter {
+  background: linear-gradient(to bottom, var(--fond-page) 50%, var(--fond-accent) 50%);
+}
+
+.cercleScene {
+  height: 220svh;
+}
+
+.cercleColle {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fond-page);
+}
+
+.cercleAvant {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.cercleDisque {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--fond-accent);
+  color: var(--texte-inverse);
+}
+
+.cercleTexte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.cercleTitre {
+  font-weight: 500;
+  font-size: clamp(72px, 10vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  margin-bottom: 16px;
+}
+
+.infosCercle {
+  background: var(--fond-accent);
+  padding: 80px var(--g) 32px;
+}
+
+/* ---------- 5. Carte ---------- */
+
+.carteFooter {
+  padding: 0 16px 16px;
+}
+
+.carte {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 80px;
+  padding: 80px calc(var(--g) - 16px) 32px;
+  border-radius: var(--r-xl);
+  background: var(--fond-rose);
+  transform-origin: 50% 100%;
+}
+
+.carteHaut {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 24px;
+}
+
+.carteTitre {
+  font-weight: 500;
+  font-size: clamp(44px, 4.6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.carteAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 330px;
+  padding-top: 14px;
+}
+
+.infosCarte {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+}
+
+.carteTabouret {
+  position: absolute;
+  right: -3%;
+  bottom: -16%;
+  width: min(36vw, 540px);
+  pointer-events: none;
+}
+
+.carteTabouret img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 6. Défilant ---------- */
+
+.defFooter {
+  padding-bottom: 32px;
+}
+
+.defBande {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--fond-rose);
+  padding: 72px 0;
+  cursor: none;
+}
+
+@media (hover: none) {
+  .defBande {
+    cursor: pointer;
+  }
+}
+
+.defPiste {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.defSegment {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: clamp(64px, 9vw, 140px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.defPoint {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.4em;
+  border-radius: 999px;
+}
+
+.defPastille {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: var(--fond-accent);
+  color: var(--texte-inverse);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  scale: 0;
+  transition: scale 0.35s var(--ease);
+}
+
+.defPastille[data-visible] {
+  scale: 1;
+}
+
+@media (hover: none) {
+  .defPastille {
+    display: none;
+  }
+}
+
+.defMilieu {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 80px var(--g);
+}
+
+.defMail {
+  justify-self: start;
+  font-size: clamp(26px, 2.8vw, 40px);
+  letter-spacing: -0.02em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease), color 0.25s var(--ease);
+}
+
+.defMail:hover,
+.defMail:focus-visible {
+  color: var(--texte-accent);
+  background-size: 100% 1px;
+}
+
+.infosDef {
+  padding: 0 var(--g);
+}
+
+/* ---------- Panneau du labo ---------- */
+
+.panneau {
+  position: fixed;
+  z-index: 300;
+  right: 16px;
+  bottom: 16px;
+  width: min(340px, calc(100vw - 32px));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-radius: var(--r-m);
+  box-shadow: 0 12px 40px rgba(73, 65, 65, 0.18);
+  color: var(--texte);
+  font-size: 12px;
+}
+
+.panneauBtn {
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panneauCorps {
+  padding: 0 18px 18px;
+}
+
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.choixBtn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure-legere);
+  background: #fff;
+  cursor: pointer;
+}
+
+.choixBtn:hover {
+  background: var(--fond-survol);
+}
+
+.choixBtn[data-actif] {
+  background: var(--fond-sombre);
+  border-color: var(--fond-sombre);
+  color: #fff;
+}
+
+.info {
+  margin-top: 10px;
+  color: var(--texte-2);
+  line-height: 1.4;
+}
+
+/* ---------- Tablette et téléphone ---------- */
+
+@media (max-width: 1024px) {
+  .infos,
+  .infosCarte {
+    grid-template-columns: repeat(2, 1fr);
+    width: auto;
+  }
+  .carteTabouret {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageHaut,
+  .pageBas,
+  .rideauHaut,
+  .geantHaut,
+  .carteHaut,
+  .defMilieu {
+    grid-template-columns: 1fr;
+  }
+  .infos,
+  .infosGeant,
+  .infosCarte {
+    grid-template-columns: 1fr;
+  }
+  .infosGeant .col:first-child {
+    grid-row: auto;
+  }
+  .basInfos {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav {
+    font-size: 28px;
+  }
+  .archesRang {
+    gap: 8px;
+    height: 48%;
+  }
+  .rideau {
+    overflow-y: auto;
+  }
+  .carte {
+    padding: 56px 20px 24px;
+    border-radius: var(--r-m);
+  }
+}
