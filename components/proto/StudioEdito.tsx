@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useTransform } from "motion/react";
@@ -11,16 +11,35 @@ import styles from "./StudioEdito.module.css";
  * Proto · section « Le studio » de la version Éditorial (/proto/v1), adaptée pour la home (demande de Tony, 11 déc. 2026).
  * Le portrait part en vignette au centre et grandit jusqu'au plein écran. Les mots « Le » et « studio », en brun sur
  * blanc de chaque côté de la vignette, sont poussés vers les bords par la photo (ils ne passent jamais sur la photo,
- * pour rester lisibles). Une fois la photo ouverte, le titre, le texte et le lien apparaissent en clair directement
- * sur la photo, en bas à gauche, sur un dégradé sombre.
+ * pour rester lisibles). Une fois la photo ouverte (photo de la page Le studio), la photo s'assombrit légèrement et
+ * une grande phrase apparaît en blanc, en bas à gauche, avec la signature de Cindy et le lien vers Le studio.
  */
-export default function StudioEdito({ texte }: { texte: string }) {
+type Props = {
+  /** Grande phrase en blanc sur la photo. */
+  phrase: string;
+  /** Petite ligne sous la phrase (qui parle). */
+  signature: string;
+  src: string;
+  alt: string;
+  /** Cadrage de la photo (object-position), pour garder Cindy dans la vignette. */
+  cadrage?: string;
+  /** Décalage de la photo dans la vignette au départ (ex. « -10vw » si la personne n'est pas au centre), ramené à 0 en plein écran. */
+  decalage?: string;
+};
+
+export default function StudioEdito({ phrase, signature, src, alt, cadrage = "50% 25%", decalage = "0vw" }: Props) {
   const ref = useRef<HTMLElement>(null);
   const p = useProgres(ref, ["start start", "end end"]);
   const t = useTransform(p, [0, 0.7], [0, 1]);
   // Vignette : 20 % de large × 40 % de haut au départ, plein écran à l'arrivée.
   const clipPath = useTransform(t, (v) => `inset(${(1 - v) * 30}% ${(1 - v) * 40}% ${(1 - v) * 30}% ${(1 - v) * 40}% round ${(1 - v) * 24}px)`);
   const scale = useTransform(t, [0, 1], [1.4, 1]);
+  // Sur téléphone (photo recadrée en hauteur), le cadrage suffit : pas de décalage.
+  const [depart, setDepart] = useState(decalage);
+  useEffect(() => {
+    if (matchMedia("(max-width: 760px)").matches) setDepart("0vw");
+  }, []);
+  const x = useTransform(t, [0, 1], [depart, "0vw"]);
   // Les mots suivent le bord de la photo (le bord avance de 40 vw sur la course).
   const xG = useTransform(t, [0, 1], ["0vw", "-40vw"]);
   const xD = useTransform(t, [0, 1], ["0vw", "40vw"]);
@@ -32,13 +51,8 @@ export default function StudioEdito({ texte }: { texte: string }) {
     <section ref={ref} className={styles.section} aria-labelledby="titre-studio" data-sans-reveal>
       <div className={styles.sticky}>
         <motion.div className={styles.cadre} style={{ clipPath }}>
-          <motion.div className={styles.remplir} style={{ scale }}>
-            <Image
-              src="/images/cindy-portrait-beige.webp"
-              alt="Portrait de Cindy Lixivel, architecte d’intérieur et fondatrice de Studio Lixivel"
-              fill
-              sizes="100vw"
-            />
+          <motion.div className={styles.remplir} style={{ scale, x }}>
+            <Image src={src} alt={alt} fill sizes="100vw" quality={90} style={{ objectPosition: cadrage }} />
           </motion.div>
           <motion.div className={styles.degrade} style={{ opacity: degrade }} aria-hidden />
         </motion.div>
@@ -51,13 +65,16 @@ export default function StudioEdito({ texte }: { texte: string }) {
           </motion.span>
         </div>
         <motion.div className={styles.texte} style={{ opacity: texteOp, y: texteY }}>
-          <h2 id="titre-studio" className={styles.titre}>
+          <h2 id="titre-studio" className={styles.label}>
             Le studio
           </h2>
-          <p>{texte}</p>
-          <Link href="/le-studio" className="link">
-            Découvrir le studio
-          </Link>
+          <p className={styles.phrase}>{phrase}</p>
+          <div className={styles.pied}>
+            <span>{signature}</span>
+            <Link href="/le-studio" className="link">
+              Découvrir le studio
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

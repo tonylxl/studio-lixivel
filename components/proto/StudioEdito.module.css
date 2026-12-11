@@ -26,14 +26,15 @@
 
 .remplir img {
   object-fit: cover;
-  object-position: 50% 25%;
 }
 
 /* Dégradé sombre en bas à gauche, pour lire le texte clair sur la photo */
 .degrade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(40, 28, 26, 0.72) 0%, rgba(40, 28, 26, 0.35) 32%, rgba(40, 28, 26, 0) 58%);
+  background:
+    linear-gradient(to top, rgba(36, 26, 24, 0.7) 0%, rgba(36, 26, 24, 0.3) 40%, rgba(36, 26, 24, 0) 70%),
+    rgba(36, 26, 24, 0.22);
 }
 
 /* « Le » à gauche de la vignette, « studio » à droite, en brun sur blanc */
@@ -66,23 +67,45 @@
 .texte {
   position: absolute;
   left: var(--g);
+  right: var(--g);
   bottom: 56px;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  max-width: 520px;
-  color: var(--texte-inverse);
-  font-size: 18px;
-  line-height: 1.4;
+  gap: 28px;
+  color: #fff;
 }
 
-.titre {
-  font-size: clamp(40px, 4.45vw, 64px);
+.label {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+/* Grande phrase en blanc, serrée, à la façon d'une couverture de magazine */
+.phrase {
+  max-width: 980px;
+  font-size: clamp(40px, 5vw, 76px);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.pied {
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 16px;
+}
+
+.pied a {
+  margin-left: auto;
 }
 
 @media (max-width: 760px) {
@@ -94,8 +117,14 @@
     font-size: 15vw;
   }
   .texte {
-    right: var(--g);
     bottom: 32px;
-    font-size: 16px;
+    gap: 20px;
+  }
+  .pied {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pied a {
+    margin-left: 0;
   }
 }

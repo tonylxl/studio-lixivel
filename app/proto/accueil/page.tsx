@@ -8,9 +8,19 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const TEXTE =
-  "Cindy, fondatrice de Studio Lixivel : architecte d’intérieur passionnée, créatrice de contenus déco et animée par l’envie d’imaginer des intérieurs élégants, chaleureux et accessibles au plus grand nombre.";
-
 export default function ProtoAccueil() {
-  return <Accueil studio={<StudioEdito texte={TEXTE} />} />;
+  return (
+    <Accueil
+      studio={
+        <StudioEdito
+          src="/images/portrait.jpg"
+          alt="Portrait de Cindy dans son bureau"
+          cadrage="58% 40%"
+          decalage="-10vw"
+          phrase="Des intérieurs élégants, chaleureux et accessibles au plus grand nombre."
+          signature="Cindy Lixivel, architecte d’intérieur et fondatrice du studio"
+        />
+      }
+    />
+  );
 }
