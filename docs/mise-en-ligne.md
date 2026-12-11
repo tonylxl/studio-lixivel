@@ -47,7 +47,7 @@ Décision : hébergement définitif sur **Cloudflare Pages** (gratuit, usage com
 ## 4. Après
 
 - Google Search Console (propriété « Domaine », vérification DNS dans Cloudflare) → envoyer `sitemap.xml`. Idem Bing Webmaster Tools.
-- Supprimer les projets Vercel (`studio-lixivel` et le doublon `tonylxl-studio-lixivel`).
+- Supprimer le projet Vercel `studio-lixivel` (le doublon `tonylxl-studio-lixivel` est déjà supprimé).
 - Surveiller les 404 dans la Search Console pendant 2–3 semaines et ajouter les redirections manquantes dans `public/_redirects`.
 
 ## Points d’attention
