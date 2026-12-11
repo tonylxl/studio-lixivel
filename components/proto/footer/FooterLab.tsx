@@ -19,6 +19,7 @@ import { useProgres } from "@/lib/useProgres";
 import FooterStool from "@/components/FooterStool";
 import TexteRoule from "@/components/TexteRoule";
 import styles from "./FooterLab.module.css";
+import GeantPlus, { FONDS, INTERACTIONS, type Fond, type Inter } from "./GeantPlus";
 
 /**
  * Proto : labo du pied de page (hors menu, noindex). Une fausse fin de page, puis la version choisie
@@ -29,6 +30,7 @@ import styles from "./FooterLab.module.css";
 type Ville = { slug: string; nom: string };
 
 const VERSIONS = [
+  { id: "geantplus", nom: "Géant +", info: "" },
   { id: "actuel", nom: "Actuel", info: "Le footer en ligne : bandeau rose « Prenons rendez-vous », puis navigation, tabouret qui tourne au centre et mentions à droite." },
   { id: "rideau", nom: "Rideau", info: "La page remonte comme un rideau (coins arrondis) et découvre un footer bordeaux posé dessous, qui glisse légèrement. « Studio Lixivel » en très grand en bas." },
   { id: "geant", nom: "Nom géant", info: "Footer blanc et aéré, colonnes d’infos, et « Studio Lixivel » qui occupe toute la largeur : les lettres montent une à une, le tabouret tourne entre les deux mots." },
@@ -41,18 +43,28 @@ const VERSIONS = [
 type V = (typeof VERSIONS)[number]["id"];
 
 export default function FooterLab({ villes, actuel }: { villes: Ville[]; actuel: ReactNode }) {
-  const [v, setV] = useState<V>("rideau");
+  const [v, setV] = useState<V>("geantplus");
+  const [inter, setInter] = useState<Inter>("aimant");
+  const [fond, setFond] = useState<Fond>("rose");
   const [panneau, setPanneau] = useState(true);
   const fin = useRef<HTMLDivElement>(null);
   const premier = useRef(true);
 
   useEffect(() => {
-    const h = new URLSearchParams(window.location.hash.slice(1)).get("v");
+    const q = new URLSearchParams(window.location.hash.slice(1));
+    const h = q.get("v");
     if (h && VERSIONS.some((x) => x.id === h)) setV(h as V);
+    const i = q.get("i");
+    if (i && INTERACTIONS.some((x) => x.id === i)) setInter(i as Inter);
+    const c = q.get("c");
+    if (c && c in FONDS) setFond(c as Fond);
   }, []);
 
   useEffect(() => {
-    history.replaceState(null, "", `#v=${v}`);
+    history.replaceState(null, "", v === "geantplus" ? `#v=${v}&i=${inter}&c=${fond}` : `#v=${v}`);
+  }, [v, inter, fond]);
+
+  useEffect(() => {
     if (premier.current) {
       premier.current = false;
       return;
@@ -85,6 +97,14 @@ export default function FooterLab({ villes, actuel }: { villes: Ville[]; actuel:
         </div>
       </main>
 
+      {v === "geantplus" && (
+        <GeantPlus
+          fond={fond}
+          inter={inter}
+          infos={<Infos villes={villes} className={styles.infosGeant} />}
+          bouton={(clair) => <BoutonRdv clair={clair} source="footer" />}
+        />
+      )}
       {v === "actuel" && actuel}
       {v === "rideau" && <Rideau villes={villes} />}
       {v === "geant" && <Geant villes={villes} />}
@@ -106,7 +126,30 @@ export default function FooterLab({ villes, actuel }: { villes: Ville[]; actuel:
                 </button>
               ))}
             </div>
-            <p className={styles.info}>{version.info}</p>
+            {v === "geantplus" ? (
+              <>
+                <p className={styles.sousTitre}>Interaction à la souris</p>
+                <div className={styles.choix}>
+                  {INTERACTIONS.map((x) => (
+                    <button key={x.id} type="button" className={styles.choixBtn} data-actif={x.id === inter ? "" : undefined} onClick={() => setInter(x.id)}>
+                      {x.nom}
+                    </button>
+                  ))}
+                </div>
+                <p className={styles.sousTitre}>Fond</p>
+                <div className={styles.choix}>
+                  {(Object.keys(FONDS) as Fond[]).map((k) => (
+                    <button key={k} type="button" className={styles.choixBtn} data-actif={k === fond ? "" : undefined} onClick={() => setFond(k)}>
+                      <span className={styles.pastille} style={{ background: FONDS[k].fond }} />
+                      {FONDS[k].nom}
+                    </button>
+                  ))}
+                </div>
+                <p className={styles.info}>{INTERACTIONS.find((x) => x.id === inter)!.info}</p>
+              </>
+            ) : (
+              <p className={styles.info}>{version.info}</p>
+            )}
           </div>
         )}
       </aside>

@@ -1,0 +1,193 @@
+.pied {
+  position: relative;
+  overflow: hidden;
+  padding: var(--section) var(--g) 24px;
+  background: var(--gp-fond);
+  color: var(--gp-texte);
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+}
+
+/* Liens : sur fond de couleur, le bordeaux ne se voit pas toujours → on joue sur l'opacité */
+.pied a:not(:global(.btn)):hover,
+.pied a:not(:global(.btn)):focus-visible {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.haut,
+.scene {
+  position: relative;
+  z-index: 1;
+}
+
+.haut {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  gap: 40px 24px;
+}
+
+/* Colonnes d'infos sur deux colonnes à droite du titre (comme « Nom géant ») */
+.haut > :last-child {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.haut > :last-child > :first-child {
+  grid-row: span 2;
+}
+
+.action {
+  margin-top: 32px;
+}
+
+/* ---------- Le nom ---------- */
+
+.scene {
+  margin-top: 120px;
+  perspective: 1200px;
+}
+
+.plateau {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nom {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: 14.6vw;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.mot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lettre {
+  display: inline-block;
+  padding-bottom: 0.06em;
+  will-change: transform;
+}
+
+.tabouret {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.8em;
+  height: 0.8em;
+  background: currentColor;
+  transform: rotate(8deg);
+  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
+  mask: url("/images/tabouret.webp") center / contain no-repeat;
+}
+
+/* Projecteur : nom au trait, rond de lumière qui remplit les lettres */
+.coucheContour > .mot {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.12vw) var(--gp-texte);
+}
+
+.coucheContour > .tabouret {
+  background: var(--gp-texte);
+  opacity: 0.3;
+}
+
+.couchePleine {
+  position: absolute;
+  inset: 0;
+  color: var(--gp-texte);
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle var(--rayon, 0px) at var(--mx, 50%) var(--my, 50%), #000 98%, transparent 100%);
+  mask-image: radial-gradient(circle var(--rayon, 0px) at var(--mx, 50%) var(--my, 50%), #000 98%, transparent 100%);
+}
+
+.halo {
+  position: absolute;
+  z-index: -1;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: calc(var(--rayon, 0px) * 2.6);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: var(--gp-ton);
+  pointer-events: none;
+}
+
+/* Relief 3D : copie du nom en couleur ton sur ton, derrière, décalée à l'opposé de la souris */
+.coucheRelief {
+  position: absolute;
+  inset: 0;
+  color: var(--gp-ton);
+  transform: translate(0.04em, 0.04em);
+}
+
+/* ---------- Traînée ---------- */
+
+.semis {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.seme {
+  position: absolute;
+  width: var(--taille, 160px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--gp-ton);
+  -webkit-mask: url("/images/tabouret.webp") center / contain no-repeat;
+  mask: url("/images/tabouret.webp") center / contain no-repeat;
+  animation: semer 1.6s var(--ease) forwards;
+}
+
+.seme[data-forme="fauteuil"] {
+  -webkit-mask-image: url("/images/fauteuil.webp");
+  mask-image: url("/images/fauteuil.webp");
+}
+
+.seme[data-forme="lampe"] {
+  -webkit-mask-image: url("/images/lampe.webp");
+  mask-image: url("/images/lampe.webp");
+}
+
+@keyframes semer {
+  0% {
+    transform: scale(0.2) rotate(calc(var(--rot) - 40deg));
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1.05) rotate(var(--rot));
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1) rotate(var(--rot));
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.85) rotate(calc(var(--rot) + 12deg)) translateY(30px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .haut,
+  .haut > :last-child {
+    grid-template-columns: 1fr;
+  }
+  .haut > :last-child > :first-child {
+    grid-row: auto;
+  }
+  .scene {
+    margin-top: 80px;
+  }
+}
