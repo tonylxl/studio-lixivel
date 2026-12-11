@@ -53,39 +53,23 @@
   margin-bottom: 8px;
 }
 
-/* ---------- Infos, sur blanc, séparées du cercle rose par un filet ---------- */
+/* ---------- Infos, sur blanc ---------- */
 
 .infosBloc {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 40px;
   min-height: min(100svh, 960px);
-  padding: 96px var(--g) 32px;
+  padding: 80px var(--g) 32px;
   background: var(--fond-page);
   font-size: 18px;
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
-/* Séparation : filet sur la largeur du contenu (entre les gouttières), un peu sous le rose du cercle */
-.infosBloc::before {
-  content: "";
-  position: absolute;
-  top: 40px;
-  left: var(--g);
-  right: var(--g);
-  height: 1px;
-  background: var(--bordure);
-}
-
 /* Sans cercle (band={false}) : un peu plus d'air en haut */
 .footer > .infosBloc:first-child {
   padding-top: 56px;
-}
-
-.footer > .infosBloc:first-child::before {
-  top: 0;
 }
 
 .gauche,
@@ -170,7 +154,7 @@
     position: relative;
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding-top: 72px;
+    padding-top: 56px;
     font-size: 16px;
   }
   .contact {
@@ -185,7 +169,7 @@
   }
   .tabouret {
     position: absolute;
-    top: 64px;
+    top: 48px;
     right: var(--g);
     width: 56px;
   }
